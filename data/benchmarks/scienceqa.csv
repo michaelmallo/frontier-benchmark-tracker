@@ -1,7 +1,7 @@
 date,lab,model_name,score,unit,is_frontier,source_url,retrieved_at
-2022-01-27,OpenAI,GPT-3 (0-shot),74.04,%,true,https://scienceqa.github.io/leaderboard.html,2026-12-24T20:38:14.728Z
-2023-02-24,Meta,LLaMA1-13B,43.33,%,true,https://scienceqa.github.io/leaderboard.html,2026-12-24T20:38:14.728Z
-2023-07-18,Meta,LLaMA2-13B,55.78,%,true,https://scienceqa.github.io/leaderboard.html,2026-12-24T20:38:14.728Z
-2024-01-04,Google DeepMind,Gemini 1.0 Pro V,79.7,%,true,http://arxiv.org/abs/2404.14219,2026-12-24T20:38:14.728Z
-2024-03-07,Anthropic,Claude 3 haiku,72,%,true,http://arxiv.org/abs/2404.14219,2026-12-24T20:38:14.728Z
-2024-05-13,OpenAI,GPT-4O 2024-05-13,88.5,%,true,http://arxiv.org/abs/2404.14219,2026-12-24T20:38:14.728Z
+2022-01-27,OpenAI,GPT-3 (0-shot),74.04,%,true,https://scienceqa.github.io/leaderboard.html,2026-12-24T21:44:35.951Z
+2023-02-24,Meta,LLaMA1-13B,43.33,%,true,https://scienceqa.github.io/leaderboard.html,2026-12-24T21:44:35.951Z
+2023-07-18,Meta,LLaMA2-13B,55.78,%,true,https://scienceqa.github.io/leaderboard.html,2026-12-24T21:44:35.951Z
+2024-01-04,Google DeepMind,Gemini 1.0 Pro V,79.7,%,true,http://arxiv.org/abs/2404.14219,2026-12-24T21:44:35.951Z
+2024-03-07,Anthropic,Claude 3 haiku,72,%,true,http://arxiv.org/abs/2404.14219,2026-12-24T21:44:35.951Z
+2024-05-13,OpenAI,GPT-4O 2024-05-13,88.5,%,true,http://arxiv.org/abs/2404.14219,2026-12-24T21:44:35.951Z

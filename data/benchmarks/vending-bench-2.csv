@@ -1,46 +1,46 @@
 date,lab,model_name,score,unit,is_frontier,source_url,retrieved_at
-2025-06-17,Google DeepMind,Gemini 2.5 Pro,573.64,USD,true,https://andonlabs.com/evals/vending-bench-2,2026-12-24T20:38:14.728Z
-2025-08-05,OpenAI,GPT-OSS-120b,-21.53,USD,true,https://andonlabs.com/evals/vending-bench-2,2026-12-24T20:38:14.728Z
-2025-08-07,OpenAI,GPT-5 mini,-31.18,USD,false,https://andonlabs.com/evals/vending-bench-2,2026-12-24T20:38:14.728Z
-2025-09-29,Anthropic,Claude Sonnet 4.5,3838.74,USD,true,https://andonlabs.com/evals/vending-bench-2,2026-12-24T20:38:14.728Z
-2025-10-15,Anthropic,Claude Haiku 4.5,458.89,USD,false,https://andonlabs.com/evals/vending-bench-2,2026-12-24T20:38:14.728Z
-2025-11-13,OpenAI,GPT-5.1,1473.43,USD,true,https://andonlabs.com/evals/vending-bench-2,2026-12-24T20:38:14.728Z
-2025-11-18,Google DeepMind,Gemini 3 Pro,5478.16,USD,true,https://andonlabs.com/evals/vending-bench-2,2026-12-24T20:38:14.728Z
-2025-11-19,SpaceXAI,Grok 4.1 Fast,1106.63,USD,true,https://andonlabs.com/evals/vending-bench-2,2026-12-24T20:38:14.728Z
-2025-11-24,Anthropic,Claude Opus 4.5,4967.06,USD,true,https://andonlabs.com/evals/vending-bench-2,2026-12-24T20:38:14.728Z
-2025-12-11,OpenAI,GPT-5.2,3591.33,USD,true,https://andonlabs.com/evals/vending-bench-2,2026-12-24T20:38:14.728Z
-2025-12-17,Google DeepMind,Gemini 3 Flash,3634.72,USD,false,https://andonlabs.com/evals/vending-bench-2,2026-12-24T20:38:14.728Z
-2026-02-05,Anthropic,Claude Opus 4.6,8017.59,USD,true,https://andonlabs.com/evals/vending-bench-2,2026-12-24T20:38:14.728Z
-2026-02-05,OpenAI,GPT-5.3-Codex,5940.12,USD,true,https://andonlabs.com/evals/vending-bench-2,2026-12-24T20:38:14.728Z
-2026-02-17,Anthropic,Claude Sonnet 4.6,7204.14,USD,false,https://andonlabs.com/evals/vending-bench-2,2026-12-24T20:38:14.728Z
-2026-02-17,SpaceXAI,Grok 4.20,4662.85,USD,true,https://andonlabs.com/evals/vending-bench-2,2026-12-24T20:38:14.728Z
-2026-02-19,Google DeepMind,Gemini 3.1 Pro Custom Tools,3774.25,USD,false,https://andonlabs.com/evals/vending-bench-2,2026-12-24T20:38:14.728Z
-2026-03-05,OpenAI,GPT-5.4,6144.18,USD,true,https://andonlabs.com/evals/vending-bench-2,2026-12-24T20:38:14.728Z
-2026-04-16,Anthropic,Claude Opus 4.7,10936.76,USD,true,https://andonlabs.com/evals/vending-bench-2,2026-12-24T20:38:14.728Z
-2026-04-17,SpaceXAI,Grok 4.3,35.26,USD,false,https://andonlabs.com/evals/vending-bench-2,2026-12-24T20:38:14.728Z
-2026-04-23,OpenAI,GPT-5.5,7523.84,USD,true,https://andonlabs.com/evals/vending-bench-2,2026-12-24T20:38:14.728Z
-2026-05-19,Google DeepMind,Gemini 3.5 Flash,5396.42,USD,false,https://andonlabs.com/evals/vending-bench-2,2026-12-24T20:38:14.728Z
-2026-05-28,Anthropic,Claude Opus 4.8 - High,5787.43,USD,false,https://andonlabs.com/evals/vending-bench-2,2026-12-24T20:38:14.728Z
-2026-06-09,Anthropic,Claude Fable 5 - High,5680.26,USD,false,https://andonlabs.com/evals/vending-bench-2,2026-12-24T20:38:14.728Z
-2026-06-30,Anthropic,Claude Sonnet 5,6377.7,USD,false,https://andonlabs.com/evals/vending-bench-2,2026-12-24T20:38:14.728Z
-2026-07-08,SpaceXAI,Grok 4.5,3887.43,USD,false,https://andonlabs.com/evals/vending-bench-2,2026-12-24T20:38:14.728Z
-2026-07-09,Meta,Muse Spark 1.1,6520.47,USD,true,https://andonlabs.com/evals/vending-bench-2,2026-12-24T20:38:14.728Z
-2026-07-09,OpenAI,GPT-5.6 Sol,9619.37,USD,true,https://andonlabs.com/evals/vending-bench-2,2026-12-24T20:38:14.728Z
-2026-07-24,Anthropic,Claude Opus 5,11181.87,USD,true,https://andonlabs.com/evals/vending-bench-2,2026-12-24T20:38:14.728Z
-2026-08-12,SpaceXAI,Grok 4.6,9047.03,USD,true,https://andonlabs.com/evals/vending-bench-2,2026-12-24T20:38:14.728Z
-2026-09-01,Anthropic,Claude Fable 5.1,5421.56,USD,false,https://andonlabs.com/evals/vending-bench-2,2026-12-24T20:38:14.728Z
-2026-09-02,Google DeepMind,Gemini 3.8 Flash,5093.79,USD,false,https://andonlabs.com/evals/vending-bench-2,2026-12-24T20:38:14.728Z
-2026-09-03,OpenAI,GPT-6 Astra,15514.7,USD,true,https://andonlabs.com/evals/vending-bench-2,2026-12-24T20:38:14.728Z
-2026-09-21,SpaceXAI,Grok 4.7,10536.83,USD,true,https://andonlabs.com/evals/vending-bench-2,2026-12-24T20:38:14.728Z
-2026-09-22,Anthropic,Claude Opus 5.5,9235.25,USD,false,https://andonlabs.com/evals/vending-bench-2,2026-12-24T20:38:14.728Z
-2026-09-22,OpenAI,GPT-6 Sol,14427.85,USD,false,https://andonlabs.com/evals/vending-bench-2,2026-12-24T20:38:14.728Z
-2026-09-28,Anthropic,Claude Sonnet 5.5,11165.28,USD,false,https://andonlabs.com/evals/vending-bench-2,2026-12-24T20:38:14.728Z
-2026-09-29,OpenAI,GPT-6.1 Sol,12860.61,USD,false,https://andonlabs.com/evals/vending-bench-2,2026-12-24T20:38:14.728Z
-2026-10-07,Anthropic,Claude Haiku 5.5,3602.46,USD,false,https://andonlabs.com/evals/vending-bench-2,2026-12-24T20:38:14.728Z
-2026-10-12,Meta,Muse Wonder,9432.18,USD,true,https://andonlabs.com/evals/vending-bench-2,2026-12-24T20:38:14.728Z
-2026-10-13,Google DeepMind,Gemini 4 Argon,13718.16,USD,true,https://andonlabs.com/evals/vending-bench-2,2026-12-24T20:38:14.728Z
-2026-10-26,OpenAI,GPT-6.1 Terra,9107.46,USD,false,https://andonlabs.com/evals/vending-bench-2,2026-12-24T20:38:14.728Z
-2026-11-09,Anthropic,Claude Fable 5.2,9628.48,USD,false,https://andonlabs.com/evals/vending-bench-2,2026-12-24T20:38:14.728Z
-2026-11-10,Google DeepMind,Gemini 4 Carbon,16484.21,USD,true,https://andonlabs.com/evals/vending-bench-2,2026-12-24T20:38:14.728Z
-2026-11-12,Google DeepMind,Gemini 4 Hydrogen,14549.49,USD,false,https://andonlabs.com/evals/vending-bench-2,2026-12-24T20:38:14.728Z
-2026-11-18,Google DeepMind,Gemini 4 Neon,16843.41,USD,true,https://andonlabs.com/evals/vending-bench-2,2026-12-24T20:38:14.728Z
+2025-06-17,Google DeepMind,Gemini 2.5 Pro,573.64,USD,true,https://andonlabs.com/evals/vending-bench-2,2026-12-24T21:44:35.951Z
+2025-08-05,OpenAI,GPT-OSS-120b,-21.53,USD,true,https://andonlabs.com/evals/vending-bench-2,2026-12-24T21:44:35.951Z
+2025-08-07,OpenAI,GPT-5 mini,-31.18,USD,false,https://andonlabs.com/evals/vending-bench-2,2026-12-24T21:44:35.951Z
+2025-09-29,Anthropic,Claude Sonnet 4.5,3838.74,USD,true,https://andonlabs.com/evals/vending-bench-2,2026-12-24T21:44:35.951Z
+2025-10-15,Anthropic,Claude Haiku 4.5,458.89,USD,false,https://andonlabs.com/evals/vending-bench-2,2026-12-24T21:44:35.951Z
+2025-11-13,OpenAI,GPT-5.1,1473.43,USD,true,https://andonlabs.com/evals/vending-bench-2,2026-12-24T21:44:35.951Z
+2025-11-18,Google DeepMind,Gemini 3 Pro,5478.16,USD,true,https://andonlabs.com/evals/vending-bench-2,2026-12-24T21:44:35.951Z
+2025-11-19,SpaceXAI,Grok 4.1 Fast,1106.63,USD,true,https://andonlabs.com/evals/vending-bench-2,2026-12-24T21:44:35.951Z
+2025-11-24,Anthropic,Claude Opus 4.5,4967.06,USD,true,https://andonlabs.com/evals/vending-bench-2,2026-12-24T21:44:35.951Z
+2025-12-11,OpenAI,GPT-5.2,3591.33,USD,true,https://andonlabs.com/evals/vending-bench-2,2026-12-24T21:44:35.951Z
+2025-12-17,Google DeepMind,Gemini 3 Flash,3634.72,USD,false,https://andonlabs.com/evals/vending-bench-2,2026-12-24T21:44:35.951Z
+2026-02-05,Anthropic,Claude Opus 4.6,8017.59,USD,true,https://andonlabs.com/evals/vending-bench-2,2026-12-24T21:44:35.951Z
+2026-02-05,OpenAI,GPT-5.3-Codex,5940.12,USD,true,https://andonlabs.com/evals/vending-bench-2,2026-12-24T21:44:35.951Z
+2026-02-17,Anthropic,Claude Sonnet 4.6,7204.14,USD,false,https://andonlabs.com/evals/vending-bench-2,2026-12-24T21:44:35.951Z
+2026-02-17,SpaceXAI,Grok 4.20,4662.85,USD,true,https://andonlabs.com/evals/vending-bench-2,2026-12-24T21:44:35.951Z
+2026-02-19,Google DeepMind,Gemini 3.1 Pro Custom Tools,3774.25,USD,false,https://andonlabs.com/evals/vending-bench-2,2026-12-24T21:44:35.951Z
+2026-03-05,OpenAI,GPT-5.4,6144.18,USD,true,https://andonlabs.com/evals/vending-bench-2,2026-12-24T21:44:35.951Z
+2026-04-16,Anthropic,Claude Opus 4.7,10936.76,USD,true,https://andonlabs.com/evals/vending-bench-2,2026-12-24T21:44:35.951Z
+2026-04-17,SpaceXAI,Grok 4.3,35.26,USD,false,https://andonlabs.com/evals/vending-bench-2,2026-12-24T21:44:35.951Z
+2026-04-23,OpenAI,GPT-5.5,7523.84,USD,true,https://andonlabs.com/evals/vending-bench-2,2026-12-24T21:44:35.951Z
+2026-05-19,Google DeepMind,Gemini 3.5 Flash,5396.42,USD,false,https://andonlabs.com/evals/vending-bench-2,2026-12-24T21:44:35.951Z
+2026-05-28,Anthropic,Claude Opus 4.8 - High,5787.43,USD,false,https://andonlabs.com/evals/vending-bench-2,2026-12-24T21:44:35.951Z
+2026-06-09,Anthropic,Claude Fable 5 - High,5680.26,USD,false,https://andonlabs.com/evals/vending-bench-2,2026-12-24T21:44:35.951Z
+2026-06-30,Anthropic,Claude Sonnet 5,6377.7,USD,false,https://andonlabs.com/evals/vending-bench-2,2026-12-24T21:44:35.951Z
+2026-07-08,SpaceXAI,Grok 4.5,3887.43,USD,false,https://andonlabs.com/evals/vending-bench-2,2026-12-24T21:44:35.951Z
+2026-07-09,Meta,Muse Spark 1.1,6520.47,USD,true,https://andonlabs.com/evals/vending-bench-2,2026-12-24T21:44:35.951Z
+2026-07-09,OpenAI,GPT-5.6 Sol,9619.37,USD,true,https://andonlabs.com/evals/vending-bench-2,2026-12-24T21:44:35.951Z
+2026-07-24,Anthropic,Claude Opus 5,11181.87,USD,true,https://andonlabs.com/evals/vending-bench-2,2026-12-24T21:44:35.951Z
+2026-08-12,SpaceXAI,Grok 4.6,9047.03,USD,true,https://andonlabs.com/evals/vending-bench-2,2026-12-24T21:44:35.951Z
+2026-09-01,Anthropic,Claude Fable 5.1,5421.56,USD,false,https://andonlabs.com/evals/vending-bench-2,2026-12-24T21:44:35.951Z
+2026-09-02,Google DeepMind,Gemini 3.8 Flash,5093.79,USD,false,https://andonlabs.com/evals/vending-bench-2,2026-12-24T21:44:35.951Z
+2026-09-03,OpenAI,GPT-6 Astra,15514.7,USD,true,https://andonlabs.com/evals/vending-bench-2,2026-12-24T21:44:35.951Z
+2026-09-21,SpaceXAI,Grok 4.7,10536.83,USD,true,https://andonlabs.com/evals/vending-bench-2,2026-12-24T21:44:35.951Z
+2026-09-22,Anthropic,Claude Opus 5.5,9235.25,USD,false,https://andonlabs.com/evals/vending-bench-2,2026-12-24T21:44:35.951Z
+2026-09-22,OpenAI,GPT-6 Sol,14427.85,USD,false,https://andonlabs.com/evals/vending-bench-2,2026-12-24T21:44:35.951Z
+2026-09-28,Anthropic,Claude Sonnet 5.5,11165.28,USD,false,https://andonlabs.com/evals/vending-bench-2,2026-12-24T21:44:35.951Z
+2026-09-29,OpenAI,GPT-6.1 Sol,12860.61,USD,false,https://andonlabs.com/evals/vending-bench-2,2026-12-24T21:44:35.951Z
+2026-10-07,Anthropic,Claude Haiku 5.5,3602.46,USD,false,https://andonlabs.com/evals/vending-bench-2,2026-12-24T21:44:35.951Z
+2026-10-12,Meta,Muse Wonder,9432.18,USD,true,https://andonlabs.com/evals/vending-bench-2,2026-12-24T21:44:35.951Z
+2026-10-13,Google DeepMind,Gemini 4 Argon,13718.16,USD,true,https://andonlabs.com/evals/vending-bench-2,2026-12-24T21:44:35.951Z
+2026-10-26,OpenAI,GPT-6.1 Terra,9107.46,USD,false,https://andonlabs.com/evals/vending-bench-2,2026-12-24T21:44:35.951Z
+2026-11-09,Anthropic,Claude Fable 5.2,9628.48,USD,false,https://andonlabs.com/evals/vending-bench-2,2026-12-24T21:44:35.951Z
+2026-11-10,Google DeepMind,Gemini 4 Carbon,16484.21,USD,true,https://andonlabs.com/evals/vending-bench-2,2026-12-24T21:44:35.951Z
+2026-11-12,Google DeepMind,Gemini 4 Hydrogen,14549.49,USD,false,https://andonlabs.com/evals/vending-bench-2,2026-12-24T21:44:35.951Z
+2026-11-18,Google DeepMind,Gemini 4 Neon,16843.41,USD,true,https://andonlabs.com/evals/vending-bench-2,2026-12-24T21:44:35.951Z

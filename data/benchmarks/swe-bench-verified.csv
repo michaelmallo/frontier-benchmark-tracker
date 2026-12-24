@@ -1,23 +1,23 @@
 date,lab,model_name,score,unit,is_frontier,source_url,retrieved_at
-2024-11-20,OpenAI,gpt-4o-2024-11-20,30.99,%,true,https://epoch.ai/benchmarks/swe-bench-verified,2026-12-24T20:38:14.728Z
-2025-02-24,Anthropic,claude-3-7-sonnet-20250219,60.95,%,true,https://epoch.ai/benchmarks/swe-bench-verified,2026-12-24T20:38:14.728Z
-2025-04-14,OpenAI,gpt-4.1-2025-04-14,48.54,%,true,https://epoch.ai/benchmarks/swe-bench-verified,2026-12-24T20:38:14.728Z
-2025-04-16,OpenAI,o3-2025-04-16_medium,62.32,%,true,https://epoch.ai/benchmarks/swe-bench-verified,2026-12-24T20:38:14.728Z
-2025-05-22,Anthropic,claude-opus-4-20250514,70.66,%,true,https://epoch.ai/benchmarks/swe-bench-verified,2026-12-24T20:38:14.728Z
-2025-06-17,Google DeepMind,gemini-2.5-pro,57.56,%,true,https://epoch.ai/benchmarks/swe-bench-verified,2026-12-24T20:38:14.728Z
-2025-08-05,Anthropic,claude-opus-4-1-20250805,73.35,%,true,https://epoch.ai/benchmarks/swe-bench-verified,2026-12-24T20:38:14.728Z
-2025-08-07,OpenAI,gpt-5-2025-08-07_high,73.55,%,true,https://epoch.ai/benchmarks/swe-bench-verified,2026-12-24T20:38:14.728Z
-2025-09-29,Anthropic,claude-sonnet-4-5-20250929,71.28,%,false,https://epoch.ai/benchmarks/swe-bench-verified,2026-12-24T20:38:14.728Z
-2025-11-13,OpenAI,gpt-5.1-2025-11-13_high,67.98,%,false,https://epoch.ai/benchmarks/swe-bench-verified,2026-12-24T20:38:14.728Z
-2025-11-18,Google DeepMind,gemini-3-pro-preview,72.93,%,true,https://epoch.ai/benchmarks/swe-bench-verified,2026-12-24T20:38:14.728Z
-2025-11-24,Anthropic,claude-opus-4-5-20251101,76.65,%,true,https://epoch.ai/benchmarks/swe-bench-verified,2026-12-24T20:38:14.728Z
-2025-12-11,OpenAI,gpt-5.2-2025-12-11_high,73.76,%,true,https://epoch.ai/benchmarks/swe-bench-verified,2026-12-24T20:38:14.728Z
-2025-12-17,Google DeepMind,gemini-3-flash-preview,75.41,%,true,https://epoch.ai/benchmarks/swe-bench-verified,2026-12-24T20:38:14.728Z
-2026-02-05,Anthropic,claude-opus-4-6,78.72,%,true,https://epoch.ai/benchmarks/swe-bench-verified,2026-12-24T20:38:14.728Z
-2026-02-05,OpenAI,gpt-5.3-codex_high,74.79,%,true,https://epoch.ai/benchmarks/swe-bench-verified,2026-12-24T20:38:14.728Z
-2026-02-17,Anthropic,claude-sonnet-4-6,75.21,%,false,https://epoch.ai/benchmarks/swe-bench-verified,2026-12-24T20:38:14.728Z
-2026-02-19,Google DeepMind,gemini-3.1-pro-preview-customtools,75.62,%,true,https://epoch.ai/benchmarks/swe-bench-verified,2026-12-24T20:38:14.728Z
-2026-03-05,OpenAI,gpt-5.4-2026-03-05_high,76.86,%,true,https://epoch.ai/benchmarks/swe-bench-verified,2026-12-24T20:38:14.728Z
-2026-04-16,Anthropic,claude-opus-4-7_max,83.47,%,true,https://epoch.ai/benchmarks/swe-bench-verified,2026-12-24T20:38:14.728Z
-2026-04-23,OpenAI,gpt-5.5-pre-release_xhigh,80.58,%,true,https://epoch.ai/benchmarks/swe-bench-verified,2026-12-24T20:38:14.728Z
-2026-05-19,Google DeepMind,gemini-3.5-flash_high,79.34,%,true,https://epoch.ai/benchmarks/swe-bench-verified,2026-12-24T20:38:14.728Z
+2024-11-20,OpenAI,gpt-4o-2024-11-20,30.99,%,true,https://epoch.ai/benchmarks/swe-bench-verified,2026-12-24T21:44:35.951Z
+2025-02-24,Anthropic,claude-3-7-sonnet-20250219,60.95,%,true,https://epoch.ai/benchmarks/swe-bench-verified,2026-12-24T21:44:35.951Z
+2025-04-14,OpenAI,gpt-4.1-2025-04-14,48.54,%,true,https://epoch.ai/benchmarks/swe-bench-verified,2026-12-24T21:44:35.951Z
+2025-04-16,OpenAI,o3-2025-04-16_medium,62.32,%,true,https://epoch.ai/benchmarks/swe-bench-verified,2026-12-24T21:44:35.951Z
+2025-05-22,Anthropic,claude-opus-4-20250514,70.66,%,true,https://epoch.ai/benchmarks/swe-bench-verified,2026-12-24T21:44:35.951Z
+2025-06-17,Google DeepMind,gemini-2.5-pro,57.56,%,true,https://epoch.ai/benchmarks/swe-bench-verified,2026-12-24T21:44:35.951Z
+2025-08-05,Anthropic,claude-opus-4-1-20250805,73.35,%,true,https://epoch.ai/benchmarks/swe-bench-verified,2026-12-24T21:44:35.951Z
+2025-08-07,OpenAI,gpt-5-2025-08-07_high,73.55,%,true,https://epoch.ai/benchmarks/swe-bench-verified,2026-12-24T21:44:35.951Z
+2025-09-29,Anthropic,claude-sonnet-4-5-20250929,71.28,%,false,https://epoch.ai/benchmarks/swe-bench-verified,2026-12-24T21:44:35.951Z
+2025-11-13,OpenAI,gpt-5.1-2025-11-13_high,67.98,%,false,https://epoch.ai/benchmarks/swe-bench-verified,2026-12-24T21:44:35.951Z
+2025-11-18,Google DeepMind,gemini-3-pro-preview,72.93,%,true,https://epoch.ai/benchmarks/swe-bench-verified,2026-12-24T21:44:35.951Z
+2025-11-24,Anthropic,claude-opus-4-5-20251101,76.65,%,true,https://epoch.ai/benchmarks/swe-bench-verified,2026-12-24T21:44:35.951Z
+2025-12-11,OpenAI,gpt-5.2-2025-12-11_high,73.76,%,true,https://epoch.ai/benchmarks/swe-bench-verified,2026-12-24T21:44:35.951Z
+2025-12-17,Google DeepMind,gemini-3-flash-preview,75.41,%,true,https://epoch.ai/benchmarks/swe-bench-verified,2026-12-24T21:44:35.951Z
+2026-02-05,Anthropic,claude-opus-4-6,78.72,%,true,https://epoch.ai/benchmarks/swe-bench-verified,2026-12-24T21:44:35.951Z
+2026-02-05,OpenAI,gpt-5.3-codex_high,74.79,%,true,https://epoch.ai/benchmarks/swe-bench-verified,2026-12-24T21:44:35.951Z
+2026-02-17,Anthropic,claude-sonnet-4-6,75.21,%,false,https://epoch.ai/benchmarks/swe-bench-verified,2026-12-24T21:44:35.951Z
+2026-02-19,Google DeepMind,gemini-3.1-pro-preview-customtools,75.62,%,true,https://epoch.ai/benchmarks/swe-bench-verified,2026-12-24T21:44:35.951Z
+2026-03-05,OpenAI,gpt-5.4-2026-03-05_high,76.86,%,true,https://epoch.ai/benchmarks/swe-bench-verified,2026-12-24T21:44:35.951Z
+2026-04-16,Anthropic,claude-opus-4-7_max,83.47,%,true,https://epoch.ai/benchmarks/swe-bench-verified,2026-12-24T21:44:35.951Z
+2026-04-23,OpenAI,gpt-5.5-pre-release_xhigh,80.58,%,true,https://epoch.ai/benchmarks/swe-bench-verified,2026-12-24T21:44:35.951Z
+2026-05-19,Google DeepMind,gemini-3.5-flash_high,79.34,%,true,https://epoch.ai/benchmarks/swe-bench-verified,2026-12-24T21:44:35.951Z

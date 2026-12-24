@@ -10,6 +10,7 @@ const DATA_DIR = path.join(ROOT_DIR, 'data');
 const BENCHMARKS_DIR = path.join(DATA_DIR, 'benchmarks');
 const CATALOG_CSV_PATH = path.join(DATA_DIR, 'ai_benchmarks_saturated_vs_unsaturated_2026.csv');
 const MANIFEST_PATH = path.join(BENCHMARKS_DIR, 'manifest.json');
+const FRONTIER_CACHE_PATH = path.join(BENCHMARKS_DIR, 'frontier-cache.json');
 
 const EPOCH_ZIP_URL = 'https://epoch.ai/data/benchmark_data.zip';
 const TRACKED_LABS = ['OpenAI', 'Anthropic', 'Google DeepMind', 'Meta', 'SpaceXAI'];
@@ -500,6 +501,7 @@ async function main() {
   }
 
   const manifestEntries = [];
+  const frontierCacheSeries = {};
   let populatedCount = 0;
   let totalPoints = 0;
 
@@ -542,6 +544,19 @@ async function main() {
     const frontierPoints = points.filter((p) => p.is_frontier);
     const labsPresent = [...new Set(frontierPoints.map((p) => p.lab))];
 
+    if (frontierPoints.length > 0) {
+      frontierCacheSeries[slug] = frontierPoints.map((p) => ({
+        date: p.date,
+        lab: p.lab,
+        modelName: p.model_name,
+        score: p.score,
+        unit: p.unit,
+        isFrontier: true,
+        sourceUrl: p.source_url,
+        retrievedAt: p.retrieved_at,
+      }));
+    }
+
     manifestEntries.push({
       name,
       slug,
@@ -580,8 +595,13 @@ async function main() {
   };
 
   fs.writeFileSync(MANIFEST_PATH, JSON.stringify(manifest, null, 2) + '\n', 'utf-8');
+  const frontierCache = {
+    generatedAt: retrievedAt,
+    series: frontierCacheSeries,
+  };
+  fs.writeFileSync(FRONTIER_CACHE_PATH, JSON.stringify(frontierCache) + '\n', 'utf-8');
   console.log(
-    `Done! Wrote ${manifestEntries.length} benchmark CSVs (${populatedCount} with automated data, ${totalPoints} total points).`
+    `Done! Wrote ${manifestEntries.length} benchmark CSVs (${populatedCount} with automated data, ${totalPoints} total points) and frontier-cache.json.`
   );
 }
 

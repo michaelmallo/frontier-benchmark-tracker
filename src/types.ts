@@ -56,3 +56,19 @@ export interface BenchmarkDataPoint {
   sourceUrl: string;
   retrievedAt: string;
 }
+
+export interface FrontierCachePoint {
+  date: string;
+  lab: LabName;
+  modelName: string;
+  score: number;
+  unit: string;
+  isFrontier: boolean;
+  sourceUrl: string;
+  retrievedAt: string;
+}
+
+export interface FrontierCache {
+  generatedAt: string;
+  series: Record<string, FrontierCachePoint[]>;
+}
