@@ -1,0 +1,37 @@
+date,lab,model_name,score,unit,is_frontier,source_url,retrieved_at
+2024-09-24,Google DeepMind,Gemini-1.5-Pro-002,4.6,%,true,https://lastexam.ai/,2026-12-24T20:38:14.728Z
+2024-10-22,Anthropic,Claude 3.5 Sonnet (October 2024),4.08,%,true,https://lastexam.ai/,2026-12-24T20:38:14.728Z
+2024-11-20,OpenAI,GPT-4o (November 2024),2.72,%,true,https://lastexam.ai/,2026-12-24T20:38:14.728Z
+2024-12-17,OpenAI,o1 (December 2024),7.96,%,true,https://lastexam.ai/,2026-12-24T20:38:14.728Z
+2025-01-21,Google DeepMind,Gemini 2.0 Flash Thinking (January 2025),6.56,%,true,https://lastexam.ai/,2026-12-24T20:38:14.728Z
+2025-02-24,Anthropic,Claude 3.7 Sonnet (Thinking),8.04,%,true,https://lastexam.ai/,2026-12-24T20:38:14.728Z
+2025-02-27,OpenAI,GPT 4.5 Preview,5.44,%,false,https://lastexam.ai/,2026-12-24T20:38:14.728Z
+2025-03-19,OpenAI,o1 Pro,8.12,%,true,https://lastexam.ai/,2026-12-24T20:38:14.728Z
+2025-03-25,Google DeepMind,Gemini 2.5 Pro Experimental (March 2025),18.16,%,true,https://lastexam.ai/,2026-12-24T20:38:14.728Z
+2025-04-05,Meta,Llama 4 Maverick,5.68,%,true,https://lastexam.ai/,2026-12-24T20:38:14.728Z
+2025-04-14,OpenAI,GPT-4.1,5.4,%,false,https://lastexam.ai/,2026-12-24T20:38:14.728Z
+2025-04-16,OpenAI,o3 (high) (April 2025),20.32,%,true,https://lastexam.ai/,2026-12-24T20:38:14.728Z
+2025-04-17,Google DeepMind,Gemini 2.5 Flash (April 2025),12.08,%,false,https://lastexam.ai/,2026-12-24T20:38:14.728Z
+2025-05-06,Google DeepMind,Gemini 2.5 Pro Preview (May 06 2025),17.8,%,false,https://lastexam.ai/,2026-12-24T20:38:14.728Z
+2025-05-20,Google DeepMind,Gemini 2.5 Flash Preview (May 2025),10.96,%,false,https://lastexam.ai/,2026-12-24T20:38:14.728Z
+2025-05-22,Anthropic,Claude Opus 4 (Thinking),10.72,%,true,https://lastexam.ai/,2026-12-24T20:38:14.728Z
+2025-06-05,Google DeepMind,gemini-2.5-pro-preview-06-05,21.64,%,true,https://lastexam.ai/,2026-12-24T20:38:14.728Z
+2025-08-05,Anthropic,claude-opus-4-1-20250805-thinking,11.52,%,true,https://lastexam.ai/,2026-12-24T20:38:14.728Z
+2025-08-07,OpenAI,gpt-5-2025-08-07,25.32,%,true,https://lastexam.ai/,2026-12-24T20:38:14.728Z
+2025-09-29,Anthropic,claude-sonnet-4-5-20250929-thinking,13.72,%,true,https://lastexam.ai/,2026-12-24T20:38:14.728Z
+2025-10-07,OpenAI,gpt-5-pro-2025-10-06,31.64,%,true,https://lastexam.ai/,2026-12-24T20:38:14.728Z
+2025-11-13,OpenAI,gpt-5.1-thinking,23.68,%,false,https://lastexam.ai/,2026-12-24T20:38:14.728Z
+2025-11-18,Google DeepMind,gemini-3-pro-preview,37.52,%,true,https://lastexam.ai/,2026-12-24T20:38:14.728Z
+2025-11-24,Anthropic,claude-opus-4-5-20251101-thinking,25.2,%,true,https://lastexam.ai/,2026-12-24T20:38:14.728Z
+2025-12-11,OpenAI,gpt-5.2-2025-12-11,27.8,%,false,https://lastexam.ai/,2026-12-24T20:38:14.728Z
+2026-02-05,Anthropic,claude-opus-4-6-thinking-max,34.44,%,true,https://lastexam.ai/,2026-12-24T20:38:14.728Z
+2026-02-19,Google DeepMind,gemini-3.1-pro-preview (thinking high),46.44,%,true,https://lastexam.ai/,2026-12-24T20:38:14.728Z
+2026-03-03,Google DeepMind,gemini-3.1-flash-lite-preview,8.64,%,false,https://lastexam.ai/,2026-12-24T20:38:14.728Z
+2026-03-05,OpenAI,gpt-5.4-pro-2026-03-05,44.32,%,true,https://lastexam.ai/,2026-12-24T20:38:14.728Z
+2026-04-08,Meta,Muse Spark,40.56,%,true,https://lastexam.ai/,2026-12-24T20:38:14.728Z
+2026-04-16,Anthropic,claude-opus-4-7,36.2,%,true,https://lastexam.ai/,2026-12-24T20:38:14.728Z
+2026-09-01,Anthropic,Fable 5.1 (xhigh),46.5,%,true,https://lastexam.ai/,2026-12-24T20:38:14.728Z
+2026-09-02,Google DeepMind,Gemini 3.8 Flash,44.52,%,false,https://lastexam.ai/,2026-12-24T20:38:14.728Z
+2026-09-03,OpenAI,GPT 6 Astra,54.8,%,true,https://lastexam.ai/,2026-12-24T20:38:14.728Z
+2026-09-28,Anthropic,Sonnet 5.5 (xhigh),46.12,%,false,https://lastexam.ai/,2026-12-24T20:38:14.728Z
+2026-10-07,Anthropic,Claude Haiku 5.5,30.12,%,false,https://lastexam.ai/,2026-12-24T20:38:14.728Z

@@ -1,0 +1,19 @@
+date,lab,model_name,score,unit,is_frontier,source_url,retrieved_at
+2019-11-05,OpenAI,GPT2-XL-1.5B,61.8,%,true,http://arxiv.org/abs/2309.05463,2026-12-24T20:38:14.728Z
+2020-06-22,OpenAI,babbage (1.3B),57.4,%,false,https://crfm.stanford.edu/helm/classic/latest/#/groups/boolq,2026-12-24T20:38:14.728Z
+2021-12-08,Google DeepMind,Gopher,79.4,%,true,http://arxiv.org/abs/2311.16867,2026-12-24T20:38:14.728Z
+2022-01-27,OpenAI,GPT-3 (175B),77.5,%,true,http://arxiv.org/abs/2112.06905,2026-12-24T20:38:14.728Z
+2022-03-15,OpenAI,text-davinci-002,87.7,%,true,https://crfm.stanford.edu/helm/classic/latest/#/groups/boolq,2026-12-24T20:38:14.728Z
+2022-03-29,Google DeepMind,Chinchilla 70B,83.7,%,true,http://arxiv.org/abs/2302.13971,2026-12-24T20:38:14.728Z
+2022-04-04,Google DeepMind,PalM,88.7,%,true,http://arxiv.org/abs/2311.16867,2026-12-24T20:38:14.728Z
+2022-05-02,Meta,OPT (175B),79.3,%,true,https://crfm.stanford.edu/helm/classic/latest/#/groups/boolq,2026-12-24T20:38:14.728Z
+2022-05-03,Meta,OPT (66B),76,%,false,https://crfm.stanford.edu/helm/classic/latest/#/groups/boolq,2026-12-24T20:38:14.728Z
+2022-05-11,Meta,OPT-1.3B,59.6,%,false,http://arxiv.org/abs/2309.05463,2026-12-24T20:38:14.728Z
+2022-11-28,OpenAI,text-davinci-003,88.1,%,true,https://crfm.stanford.edu/helm/classic/latest/#/groups/boolq,2026-12-24T20:38:14.728Z
+2023-02-24,Meta,LLaMA (65B),87.1,%,true,https://crfm.stanford.edu/helm/classic/latest/#/groups/boolq,2026-12-24T20:38:14.728Z
+2023-06-13,OpenAI,gpt-3.5-turbo-0613,87,%,false,https://crfm.stanford.edu/helm/classic/latest/#/groups/boolq,2026-12-24T20:38:14.728Z
+2023-07-18,Meta,Llama 2 (70B),88.6,%,true,https://crfm.stanford.edu/helm/classic/latest/#/groups/boolq,2026-12-24T20:38:14.728Z
+2024-02-21,Google DeepMind,gemma-7b,83.2,%,false,http://arxiv.org/abs/2403.08295,2026-12-24T20:38:14.728Z
+2024-05-23,Google DeepMind,Gemini-1.5 Flash,85.8,%,false,http://arxiv.org/abs/2404.14219,2026-12-24T20:38:14.728Z
+2024-07-18,OpenAI,GPT-4o-mini,88.7,%,true,http://arxiv.org/abs/2404.14219,2026-12-24T20:38:14.728Z
+2024-07-23,Meta,Llama-3.1-In 8B,82.8,%,false,http://arxiv.org/abs/2404.14219,2026-12-24T20:38:14.728Z

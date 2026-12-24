@@ -1,0 +1,379 @@
+import { useMemo, useState } from 'react';
+import { LABS, LAB_MAP } from '../lib/labs';
+import type { BenchmarkDataPoint, LabName } from '../types';
+
+interface BenchmarkChartProps {
+  benchmarkName: string;
+  points: BenchmarkDataPoint[];
+  unit: string;
+  activeLabs: Set<LabName>;
+  saturationDate: string | null;
+}
+
+const CHART_WIDTH = 640;
+const CHART_HEIGHT = 270;
+const PAD_LEFT = 54;
+const PAD_RIGHT = 20;
+const PAD_TOP = 18;
+const PAD_BOTTOM = 38;
+const PLOT_W = CHART_WIDTH - PAD_LEFT - PAD_RIGHT;
+const PLOT_H = CHART_HEIGHT - PAD_TOP - PAD_BOTTOM;
+
+function formatScore(score: number, unit: string): string {
+  if (unit === '%') return `${score.toFixed(1)}%`;
+  if (unit === 'USD') {
+    return new Intl.NumberFormat('en-US', {
+      style: 'currency',
+      currency: 'USD',
+      maximumFractionDigits: 0,
+    }).format(score);
+  }
+  if (unit === 'Elo') return `${Math.round(score)} Elo`;
+  return `${score.toFixed(1)} ${unit}`.trim();
+}
+
+function formatAxisScore(value: number, unit: string): string {
+  if (unit === '%') return `${Math.round(value)}%`;
+  if (unit === 'USD') {
+    if (Math.abs(value) >= 1000) return `$${(value / 1000).toFixed(0)}k`;
+    return `$${Math.round(value)}`;
+  }
+  return `${Math.round(value)}`;
+}
+
+function formatAxisDate(ts: number): string {
+  const d = new Date(ts);
+  const year = d.getUTCFullYear();
+  const month = d.toLocaleString('en-US', { month: 'short', timeZone: 'UTC' });
+  return `${month} ${String(year).slice(-2)}`;
+}
+
+function parseSaturationTs(raw: string | null): number | null {
+  if (!raw) return null;
+  const cleaned = raw.replace(/^~/, '').trim();
+  const ym = cleaned.match(/^(\d{4})-(\d{2})$/);
+  if (ym) return Date.parse(`${ym[1]}-${ym[2]}-15T00:00:00Z`);
+  const y = cleaned.match(/^(\d{4})$/);
+  if (y) return Date.parse(`${y[1]}-06-15T00:00:00Z`);
+  const full = Date.parse(cleaned);
+  return Number.isFinite(full) ? full : null;
+}
+
+function renderMarker(
+  marker: 'circle' | 'diamond' | 'square' | 'triangle' | 'pentagon',
+  cx: number,
+  cy: number,
+  size: number,
+  color: string
+) {
+  switch (marker) {
+    case 'circle':
+      return <circle cx={cx} cy={cy} r={size} fill={color} stroke="var(--surface-card)" strokeWidth={1.5} />;
+    case 'square':
+      return (
+        <rect
+          x={cx - size * 0.85}
+          y={cy - size * 0.85}
+          width={size * 1.7}
+          height={size * 1.7}
+          rx={1.5}
+          fill={color}
+          stroke="var(--surface-card)"
+          strokeWidth={1.5}
+        />
+      );
+    case 'diamond':
+      return (
+        <polygon
+          points={`${cx},${cy - size * 1.2} ${cx + size * 1.2},${cy} ${cx},${cy + size * 1.2} ${cx - size * 1.2},${cy}`}
+          fill={color}
+          stroke="var(--surface-card)"
+          strokeWidth={1.5}
+        />
+      );
+    case 'triangle':
+      return (
+        <polygon
+          points={`${cx},${cy - size * 1.2} ${cx + size * 1.15},${cy + size * 0.95} ${cx - size * 1.15},${cy + size * 0.95}`}
+          fill={color}
+          stroke="var(--surface-card)"
+          strokeWidth={1.5}
+        />
+      );
+    case 'pentagon': {
+      const pts: string[] = [];
+      for (let i = 0; i < 5; i++) {
+        const angle = (Math.PI * 2 * i) / 5 - Math.PI / 2;
+        pts.push(`${(cx + Math.cos(angle) * size * 1.15).toFixed(1)},${(cy + Math.sin(angle) * size * 1.15).toFixed(1)}`);
+      }
+      return <polygon points={pts.join(' ')} fill={color} stroke="var(--surface-card)" strokeWidth={1.5} />;
+    }
+  }
+}
+
+export function BenchmarkChart({
+  benchmarkName,
+  points,
+  unit,
+  activeLabs,
+  saturationDate,
+}: BenchmarkChartProps) {
+  const [hovered, setHovered] = useState<BenchmarkDataPoint | null>(null);
+
+  const frontierPoints = useMemo(
+    () => points.filter((p) => p.isFrontier && activeLabs.has(p.lab)),
+    [points, activeLabs]
+  );
+
+  const { minTs, maxTs, minScore, maxScore, seriesByLab, yTicks, xTicks } = useMemo(() => {
+    if (frontierPoints.length === 0) {
+      return {
+        minTs: 0,
+        maxTs: 1,
+        minScore: 0,
+        maxScore: 100,
+        seriesByLab: new Map<LabName, BenchmarkDataPoint[]>(),
+        yTicks: [0, 25, 50, 75, 100],
+        xTicks: [] as number[],
+      };
+    }
+
+    const timestamps = frontierPoints.map((p) => p.timestamp);
+    let tMin = Math.min(...timestamps);
+    let tMax = Math.max(...timestamps);
+    if (tMin === tMax) {
+      const monthMs = 30 * 24 * 60 * 60 * 1000;
+      tMin -= monthMs * 2;
+      tMax += monthMs * 2;
+    } else {
+      const pad = (tMax - tMin) * 0.05;
+      tMin -= pad;
+      tMax += pad;
+    }
+
+    const scores = frontierPoints.map((p) => p.score);
+    let sMin = Math.min(...scores);
+    let sMax = Math.max(...scores);
+
+    if (unit === '%') {
+      sMin = 0;
+      sMax = 100;
+    } else {
+      const range = sMax - sMin || Math.abs(sMax) * 0.2 || 10;
+      sMin = Math.max(0, Math.floor((sMin - range * 0.1) / 10) * 10);
+      sMax = Math.ceil((sMax + range * 0.12) / 10) * 10;
+      if (sMax <= sMin) sMax = sMin + 10;
+    }
+
+    const grouped = new Map<LabName, BenchmarkDataPoint[]>();
+    for (const lab of LABS) {
+      const labPts = frontierPoints
+        .filter((p) => p.lab === lab.id)
+        .sort((a, b) => a.timestamp - b.timestamp);
+      if (labPts.length > 0) {
+        grouped.set(lab.id, labPts);
+      }
+    }
+
+    const yTickCount = 4;
+    const computedYTicks: number[] = [];
+    for (let i = 0; i <= yTickCount; i++) {
+      computedYTicks.push(sMin + ((sMax - sMin) * i) / yTickCount);
+    }
+
+    const xTickCount = 4;
+    const computedXTicks: number[] = [];
+    for (let i = 0; i <= xTickCount; i++) {
+      computedXTicks.push(tMin + ((tMax - tMin) * i) / xTickCount);
+    }
+
+    return {
+      minTs: tMin,
+      maxTs: tMax,
+      minScore: sMin,
+      maxScore: sMax,
+      seriesByLab: grouped,
+      yTicks: computedYTicks,
+      xTicks: computedXTicks,
+    };
+  }, [frontierPoints, unit]);
+
+  if (frontierPoints.length === 0) {
+    return (
+      <div className="chart-empty-inline">
+        No frontier points match the currently selected lab filters.
+      </div>
+    );
+  }
+
+  const xScale = (ts: number) => PAD_LEFT + ((ts - minTs) / (maxTs - minTs)) * PLOT_W;
+  const yScale = (score: number) =>
+    PAD_TOP + PLOT_H - ((score - minScore) / (maxScore - minScore)) * PLOT_H;
+
+  const satTs = parseSaturationTs(saturationDate);
+  const showSatLine = satTs !== null && satTs >= minTs && satTs <= maxTs;
+
+  const hoveredCoords = hovered
+    ? {
+        x: xScale(hovered.timestamp),
+        y: yScale(hovered.score),
+      }
+    : null;
+
+  return (
+    <div className="chart-shell">
+      <svg
+        className="benchmark-svg"
+        viewBox={`0 0 ${CHART_WIDTH} ${CHART_HEIGHT}`}
+        role="img"
+        aria-label={`Frontier model scores over time for ${benchmarkName}`}
+        onMouseLeave={() => setHovered(null)}
+      >
+        {/* Horizontal gridlines & Y-axis labels */}
+        {yTicks.map((tick, idx) => {
+          const y = yScale(tick);
+          return (
+            <g key={`y-${idx}`}>
+              <line
+                x1={PAD_LEFT}
+                y1={y}
+                x2={CHART_WIDTH - PAD_RIGHT}
+                y2={y}
+                className="chart-grid-line"
+              />
+              <text x={PAD_LEFT - 8} y={y + 4} textAnchor="end" className="chart-axis-text">
+                {formatAxisScore(tick, unit)}
+              </text>
+            </g>
+          );
+        })}
+
+        {/* X-axis ticks & labels */}
+        {xTicks.map((ts, idx) => {
+          const x = xScale(ts);
+          return (
+            <g key={`x-${idx}`}>
+              <line
+                x1={x}
+                y1={PAD_TOP + PLOT_H}
+                x2={x}
+                y2={PAD_TOP + PLOT_H + 5}
+                className="chart-axis-tick"
+              />
+              <text
+                x={x}
+                y={CHART_HEIGHT - 12}
+                textAnchor={idx === 0 ? 'start' : idx === xTicks.length - 1 ? 'end' : 'middle'}
+                className="chart-axis-text"
+              >
+                {formatAxisDate(ts)}
+              </text>
+            </g>
+          );
+        })}
+
+        {/* Saturation reference line */}
+        {showSatLine && satTs !== null && (
+          <g className="chart-saturation-marker">
+            <line
+              x1={xScale(satTs)}
+              y1={PAD_TOP}
+              x2={xScale(satTs)}
+              y2={PAD_TOP + PLOT_H}
+              strokeDasharray="4 4"
+              className="chart-saturation-line"
+            />
+            <text
+              x={Math.min(xScale(satTs) + 4, CHART_WIDTH - PAD_RIGHT - 4)}
+              y={PAD_TOP + 12}
+              textAnchor={xScale(satTs) > CHART_WIDTH - 120 ? 'end' : 'start'}
+              className="chart-saturation-label"
+            >
+              Sat. {saturationDate}
+            </text>
+          </g>
+        )}
+
+        {/* Frontier lines per lab */}
+        {[...seriesByLab.entries()].map(([labId, labPoints]) => {
+          const labCfg = LAB_MAP[labId];
+          const pathD = labPoints
+            .map((p, i) => `${i === 0 ? 'M' : 'L'} ${xScale(p.timestamp).toFixed(1)} ${yScale(p.score).toFixed(1)}`)
+            .join(' ');
+
+          return (
+            <g key={labId}>
+              {labPoints.length > 1 && (
+                <path
+                  d={pathD}
+                  fill="none"
+                  stroke={labCfg.cssVar}
+                  strokeWidth={2.5}
+                  strokeLinejoin="round"
+                  strokeLinecap="round"
+                />
+              )}
+              {labPoints.map((p) => {
+                const cx = xScale(p.timestamp);
+                const cy = yScale(p.score);
+                const isActive =
+                  hovered !== null &&
+                  hovered.lab === p.lab &&
+                  hovered.date === p.date &&
+                  hovered.modelName === p.modelName;
+
+                return (
+                  <g
+                    key={`${p.lab}-${p.date}-${p.modelName}`}
+                    className="chart-point"
+                    tabIndex={0}
+                    role="button"
+                    aria-label={`${p.lab} ${p.modelName} on ${p.date}: ${formatScore(p.score, unit)}`}
+                    onMouseEnter={() => setHovered(p)}
+                    onFocus={() => setHovered(p)}
+                    onBlur={() => setHovered(null)}
+                  >
+                    <circle cx={cx} cy={cy} r={10} fill="transparent" />
+                    {renderMarker(labCfg.marker, cx, cy, isActive ? 5.5 : 4.2, labCfg.cssVar)}
+                  </g>
+                );
+              })}
+            </g>
+          );
+        })}
+
+        {/* Hover crosshair */}
+        {hoveredCoords && (
+          <line
+            x1={hoveredCoords.x}
+            y1={PAD_TOP}
+            x2={hoveredCoords.x}
+            y2={PAD_TOP + PLOT_H}
+            className="chart-crosshair"
+          />
+        )}
+      </svg>
+
+      {/* Interactive readout bar below chart (no clipping, accessible on mobile & desktop) */}
+      <div className="chart-readout" aria-live="polite">
+        {hovered ? (
+          <div className="chart-readout-active">
+            <span
+              className="lab-dot"
+              style={{ backgroundColor: LAB_MAP[hovered.lab].cssVar }}
+              aria-hidden="true"
+            />
+            <strong>{hovered.lab}</strong>
+            <span className="readout-model">{hovered.modelName}</span>
+            <span className="readout-score">{formatScore(hovered.score, unit)}</span>
+            <span className="readout-date">{hovered.date}</span>
+          </div>
+        ) : (
+          <div className="chart-readout-hint">
+            Hover or focus any frontier data point to inspect model name, score, and release date.
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}

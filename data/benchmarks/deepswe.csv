@@ -1,0 +1,19 @@
+date,lab,model_name,score,unit,is_frontier,source_url,retrieved_at
+2026-02-17,Anthropic,claude-sonnet-4-6 (high),29.93,%,true,https://deepswe.datacurve.ai/,2026-12-24T20:38:14.728Z
+2026-02-19,Google DeepMind,gemini-3-1-pro-preview (high),11.73,%,true,https://deepswe.datacurve.ai/,2026-12-24T20:38:14.728Z
+2026-03-05,OpenAI,gpt-5-4 (xhigh),51.77,%,true,https://deepswe.datacurve.ai/,2026-12-24T20:38:14.728Z
+2026-04-23,OpenAI,gpt-5-5 (xhigh),67.04,%,true,https://deepswe.datacurve.ai/,2026-12-24T20:38:14.728Z
+2026-05-19,Google DeepMind,gemini-3-5-flash (medium),37.39,%,true,https://deepswe.datacurve.ai/,2026-12-24T20:38:14.728Z
+2026-05-28,Anthropic,claude-opus-4-8 (max),58.97,%,true,https://deepswe.datacurve.ai/,2026-12-24T20:38:14.728Z
+2026-06-09,Anthropic,claude-fable-5 (xhigh),69.91,%,true,https://deepswe.datacurve.ai/,2026-12-24T20:38:14.728Z
+2026-06-30,Anthropic,claude-sonnet-5 (max),53.85,%,false,https://deepswe.datacurve.ai/,2026-12-24T20:38:14.728Z
+2026-07-08,SpaceXAI,grok-4-5 (high),53.76,%,true,https://deepswe.datacurve.ai/,2026-12-24T20:38:14.728Z
+2026-07-09,Meta,muse-spark-1-1 (xhigh),53.32,%,true,https://deepswe.datacurve.ai/,2026-12-24T20:38:14.728Z
+2026-07-09,OpenAI,gpt-5-6-sol (max),72.67,%,true,https://deepswe.datacurve.ai/,2026-12-24T20:38:14.728Z
+2026-07-21,Google DeepMind,gemini-3-6-flash (high),46.68,%,true,https://deepswe.datacurve.ai/,2026-12-24T20:38:14.728Z
+2026-07-24,Anthropic,claude-opus-5 (max),73.65,%,true,https://deepswe.datacurve.ai/,2026-12-24T20:38:14.728Z
+2026-08-05,Meta,muse-spark-1-2 (xhigh),54.87,%,true,https://deepswe.datacurve.ai/,2026-12-24T20:38:14.728Z
+2026-08-12,SpaceXAI,grok-4-6 (medium),67.48,%,true,https://deepswe.datacurve.ai/,2026-12-24T20:38:14.728Z
+2026-08-13,Google DeepMind,gemini-3-7-flash (medium),65.49,%,true,https://deepswe.datacurve.ai/,2026-12-24T20:38:14.728Z
+2026-09-02,Google DeepMind,gemini-3-8-flash (high),73.83,%,true,https://deepswe.datacurve.ai/,2026-12-24T20:38:14.728Z
+2026-09-03,OpenAI,gpt-6-astra (xhigh),74.12,%,true,https://deepswe.datacurve.ai/,2026-12-24T20:38:14.728Z

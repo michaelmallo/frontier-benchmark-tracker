@@ -1,0 +1,44 @@
+date,lab,model_name,score,unit,is_frontier,source_url,retrieved_at
+2025-08-07,OpenAI,openai/gpt-5-2025-08-07,18,%,true,https://www.vals.ai/benchmarks/proof_bench,2026-12-24T20:38:14.728Z
+2025-09-29,Anthropic,anthropic/claude-sonnet-4-5-20250929-thinking,19,%,true,https://www.vals.ai/benchmarks/proof_bench,2026-12-24T20:38:14.728Z
+2025-11-18,Google DeepMind,google/gemini-3-pro-preview,20,%,true,https://www.vals.ai/benchmarks/proof_bench,2026-12-24T20:38:14.728Z
+2025-11-19,OpenAI,openai/gpt-5.1-codex-max,9,%,false,https://www.vals.ai/benchmarks/proof_bench,2026-12-24T20:38:14.728Z
+2025-11-19,SpaceXAI,grok/grok-4-1-fast-reasoning,4,%,true,https://www.vals.ai/benchmarks/proof_bench,2026-12-24T20:38:14.728Z
+2025-11-24,Anthropic,anthropic/claude-opus-4-5-20251101-thinking,36,%,true,https://www.vals.ai/benchmarks/proof_bench,2026-12-24T20:38:14.728Z
+2025-12-11,OpenAI,openai/gpt-5.2-2025-12-11,15,%,false,https://www.vals.ai/benchmarks/proof_bench,2026-12-24T20:38:14.728Z
+2025-12-17,Google DeepMind,google/gemini-3-flash-preview,15,%,false,https://www.vals.ai/benchmarks/proof_bench,2026-12-24T20:38:14.728Z
+2026-02-05,Anthropic,anthropic/claude-opus-4-6-thinking,50,%,true,https://www.vals.ai/benchmarks/proof_bench,2026-12-24T20:38:14.728Z
+2026-02-17,Anthropic,anthropic/claude-sonnet-4-6,45,%,false,https://www.vals.ai/benchmarks/proof_bench,2026-12-24T20:38:14.728Z
+2026-02-17,SpaceXAI,grok/grok-4.20-0309-reasoning,14,%,true,https://www.vals.ai/benchmarks/proof_bench,2026-12-24T20:38:14.728Z
+2026-02-19,Google DeepMind,google/gemini-3.1-pro-preview,26,%,true,https://www.vals.ai/benchmarks/proof_bench,2026-12-24T20:38:14.728Z
+2026-03-05,OpenAI,openai/gpt-5.4-2026-03-05,56,%,true,https://www.vals.ai/benchmarks/proof_bench,2026-12-24T20:38:14.728Z
+2026-03-17,OpenAI,openai/gpt-5.4-mini-2026-03-17,21,%,false,https://www.vals.ai/benchmarks/proof_bench,2026-12-24T20:38:14.728Z
+2026-04-08,Meta,meta/muse_spark,17,%,true,https://www.vals.ai/benchmarks/proof_bench,2026-12-24T20:38:14.728Z
+2026-04-16,Anthropic,anthropic/claude-opus-4-7,54,%,true,https://www.vals.ai/benchmarks/proof_bench,2026-12-24T20:38:14.728Z
+2026-04-17,SpaceXAI,grok/grok-4.3,11,%,false,https://www.vals.ai/benchmarks/proof_bench,2026-12-24T20:38:14.728Z
+2026-04-23,OpenAI,openai/gpt-5.5,50,%,false,https://www.vals.ai/benchmarks/proof_bench,2026-12-24T20:38:14.728Z
+2026-05-19,Google DeepMind,google/gemini-3.5-flash,31,%,true,https://www.vals.ai/benchmarks/proof_bench,2026-12-24T20:38:14.728Z
+2026-05-28,Anthropic,anthropic/claude-opus-4-8,69,%,true,https://www.vals.ai/benchmarks/proof_bench,2026-12-24T20:38:14.728Z
+2026-06-09,Anthropic,anthropic/claude-fable-5,95,%,true,https://www.vals.ai/benchmarks/proof_bench,2026-12-24T20:38:14.728Z
+2026-06-30,Anthropic,anthropic/claude-sonnet-5,77,%,false,https://www.vals.ai/benchmarks/proof_bench,2026-12-24T20:38:14.728Z
+2026-07-08,SpaceXAI,grok/grok-4.5,31,%,true,https://www.vals.ai/benchmarks/proof_bench,2026-12-24T20:38:14.728Z
+2026-07-09,Meta,meta/muse_spark_1_1,39,%,true,https://www.vals.ai/benchmarks/proof_bench,2026-12-24T20:38:14.728Z
+2026-07-09,OpenAI,openai/gpt-5.6-sol,83,%,true,https://www.vals.ai/benchmarks/proof_bench,2026-12-24T20:38:14.728Z
+2026-07-21,Google DeepMind,google/gemini-3.6-flash,36,%,true,https://www.vals.ai/benchmarks/proof_bench,2026-12-24T20:38:14.728Z
+2026-07-24,Anthropic,anthropic/claude-opus-5,99,%,true,https://www.vals.ai/benchmarks/proof_bench,2026-12-24T20:38:14.728Z
+2026-08-05,Meta,meta/muse_spark_1_2,43,%,true,https://www.vals.ai/benchmarks/proof_bench,2026-12-24T20:38:14.728Z
+2026-08-12,SpaceXAI,grok/grok-4.6,51,%,true,https://www.vals.ai/benchmarks/proof_bench,2026-12-24T20:38:14.728Z
+2026-08-13,Google DeepMind,google/gemini-3.7-flash,58,%,true,https://www.vals.ai/benchmarks/proof_bench,2026-12-24T20:38:14.728Z
+2026-09-01,Anthropic,anthropic/claude-fable-5-1,100,%,true,https://www.vals.ai/benchmarks/proof_bench,2026-12-24T20:38:14.728Z
+2026-09-02,Google DeepMind,google/gemini-3.8-flash,48,%,false,https://www.vals.ai/benchmarks/proof_bench,2026-12-24T20:38:14.728Z
+2026-09-02,Meta,meta/muse_spark_1_3_max,58,%,true,https://www.vals.ai/benchmarks/proof_bench,2026-12-24T20:38:14.728Z
+2026-09-03,OpenAI,openai/gpt-6-astra,99,%,true,https://www.vals.ai/benchmarks/proof_bench,2026-12-24T20:38:14.728Z
+2026-09-21,SpaceXAI,grok/grok-4.7,26,%,false,https://www.vals.ai/benchmarks/proof_bench,2026-12-24T20:38:14.728Z
+2026-09-22,Anthropic,anthropic/claude-opus-5-5,100,%,false,https://www.vals.ai/benchmarks/proof_bench,2026-12-24T20:38:14.728Z
+2026-09-22,OpenAI,openai/gpt-6-sol,83,%,false,https://www.vals.ai/benchmarks/proof_bench,2026-12-24T20:38:14.728Z
+2026-09-28,Anthropic,anthropic/claude-sonnet-5-5,100,%,false,https://www.vals.ai/benchmarks/proof_bench,2026-12-24T20:38:14.728Z
+2026-09-29,OpenAI,openai/gpt-6.1-sol,99,%,false,https://www.vals.ai/benchmarks/proof_bench,2026-12-24T20:38:14.728Z
+2026-10-07,Anthropic,anthropic/claude-haiku-5-5,89,%,false,https://www.vals.ai/benchmarks/proof_bench,2026-12-24T20:38:14.728Z
+2026-10-12,Meta,meta/muse-wonder,84,%,true,https://www.vals.ai/benchmarks/proof_bench,2026-12-24T20:38:14.728Z
+2026-10-13,Google DeepMind,google/gemini-4-argon,99,%,true,https://www.vals.ai/benchmarks/proof_bench,2026-12-24T20:38:14.728Z
+2026-11-09,Anthropic,anthropic/claude-fable-5-2,100,%,false,https://www.vals.ai/benchmarks/proof_bench,2026-12-24T20:38:14.728Z
