@@ -1,0 +1,80 @@
+# Frontier Benchmark Tracker
+
+An interactive web application and automated data pipeline tracking **saturated and unsaturated AI model benchmarks** over time for five leading AI labs:
+
+- **OpenAI** (Emerald)
+- **Anthropic** (Terracotta)
+- **Google DeepMind** (Blue)
+- **Meta** (Violet)
+- **SpaceXAI** (Crimson)
+
+Each benchmark is plotted as a single time-series chart showing each lab's **frontier model envelope over time** (strictly advancing best score per lab), organized by domain category with category descriptions, benchmark descriptions, source links, and downloadable local CSV datasets.
+
+## Features
+
+- **96 AI Benchmarks across 15 Domain Categories** (49 Saturated, 47 Unsaturated), reproduced from `data/ai_benchmarks_saturated_vs_unsaturated_2026.csv`.
+- **Automated Benchmark Data Pipeline (`npm run fetch-data`)**:
+  - Downloads and extracts upstream evaluation series (including [Epoch AI's Capabilities & Benchmarking archive](https://epoch.ai/benchmarks/use-this-data), CC-BY 4.0).
+  - Normalizes lab attributions across `OpenAI`, `Anthropic`, `Google DeepMind`, `Meta`, and `SpaceXAI` (mapping `xAI` → `SpaceXAI`).
+  - Computes the monotonic frontier model trajectory per lab over time.
+  - Updates one local CSV file per benchmark in `data/benchmarks/<slug>.csv` and regenerates `data/benchmarks/manifest.json`.
+- **Interactive Visualization Web App**:
+  - Single plot per benchmark with one frontier line per lab, deconflicted brand-aligned colors, and distinct point markers.
+  - Hover or keyboard-focus any frontier point to inspect exact model name, score, and release date.
+  - Domain category sidebar navigation with category descriptions, search, saturation status filter, lab toggles, and local CSV download links.
+  - Built-in **Refresh Data** button when running locally via `npm run dev`.
+- **Scheduled Updates**: Includes `.github/workflows/update-benchmarks.yml` to automatically refresh local CSVs weekly or on manual dispatch.
+
+## Project Structure
+
+```text
+frontier-benchmark-tracker/
+├── data/
+│   ├── ai_benchmarks_saturated_vs_unsaturated_2026.csv  # Master benchmark catalog
+│   ├── categories.json                                  # Domain category descriptions
+│   └── benchmarks/
+│       ├── manifest.json                                # Generated index & summary stats
+│       └── <benchmark-slug>.csv                         # Local CSV per benchmark (96 files)
+├── scripts/
+│   └── fetch-benchmarks.mjs                             # Automated data fetcher & frontier calculator
+├── src/
+│   ├── components/
+│   │   ├── BenchmarkCard.tsx
+│   │   └── BenchmarkChart.tsx
+│   ├── lib/
+│   │   ├── csv.ts
+│   │   └── labs.ts
+│   ├── App.tsx
+│   ├── styles.css
+│   └── types.ts
+└── .github/workflows/
+    └── update-benchmarks.yml
+```
+
+## Quick Start
+
+```bash
+npm install
+npm run fetch-data   # Refresh local data/benchmarks/*.csv files
+npm run dev          # Start local dev server with live /api/refresh support
+```
+
+To build the static production bundle:
+
+```bash
+npm run build
+```
+
+## Local CSV Schema
+
+Every benchmark in `data/benchmarks/<slug>.csv` uses the following schema:
+
+```csv
+date,lab,model_name,score,unit,is_frontier,source_url,retrieved_at
+```
+
+Benchmarks that do not yet have an open machine-readable upstream leaderboard feed are initialized with a valid empty CSV header so additional connectors or manual updates can be added cleanly.
+
+## Attribution
+
+- Automated evaluation series are sourced from [Epoch AI Capabilities & Benchmarking Data](https://epoch.ai/benchmarks/use-this-data) under the Creative Commons Attribution (CC-BY 4.0) license.
