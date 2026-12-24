@@ -1,5 +1,15 @@
 import { useEffect, useMemo, useState } from 'react';
-import { RefreshCw, Search, Layers, CheckCircle2, Flame, Database } from 'lucide-react';
+import {
+  RefreshCw,
+  Search,
+  Layers,
+  CheckCircle2,
+  Flame,
+  Database,
+  SlidersHorizontal,
+  ChevronDown,
+  ChevronUp,
+} from 'lucide-react';
 import { LABS } from './lib/labs';
 import { BenchmarkCard } from './components/BenchmarkCard';
 import type {
@@ -30,6 +40,12 @@ export function App() {
   const [refreshNonce, setRefreshNonce] = useState(0);
   const [isRefreshing, setIsRefreshing] = useState(false);
   const [refreshMessage, setRefreshMessage] = useState<string | null>(null);
+  const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
+
+  const activeFilterCount =
+    (statusFilter !== 'All' ? 1 : 0) +
+    (onlyWithData ? 1 : 0) +
+    (activeLabs.size < LABS.length ? 1 : 0);
 
   useEffect(() => {
     let cancelled = false;
@@ -251,7 +267,7 @@ export function App() {
       </header>
 
       <section className="controls-bar" aria-label="Filter benchmarks and labs">
-        <div className="controls-inner">
+        <div className="controls-primary-row">
           <div className="search-box">
             <Search size={16} className="search-icon" aria-hidden="true" />
             <input
@@ -263,51 +279,100 @@ export function App() {
             />
           </div>
 
-          <div className="filter-group" role="group" aria-label="Benchmark saturation status">
-            {(['All', 'Unsaturated', 'Saturated'] as StatusFilter[]).map((status) => (
-              <button
-                key={status}
-                type="button"
-                className={`filter-pill ${statusFilter === status ? 'active' : ''}`}
-                aria-pressed={statusFilter === status}
-                onClick={() => setStatusFilter(status)}
-              >
-                {status}
-              </button>
-            ))}
+          <div className="mobile-domain-select-wrap">
+            <label htmlFor="mobile-domain-select" className="sr-only">
+              Filter by domain category
+            </label>
+            <select
+              id="mobile-domain-select"
+              className="mobile-domain-select"
+              value={selectedCategory}
+              onChange={(e) => setSelectedCategory(e.target.value)}
+            >
+              <option value="All">
+                All Domains ({manifest?.summary.totalBenchmarks ?? 0})
+              </option>
+              {allCategories.map((cat) => (
+                <option key={cat.name} value={cat.name}>
+                  {cat.name} ({cat.total})
+                </option>
+              ))}
+            </select>
           </div>
 
-          <label className="data-toggle">
-            <input
-              type="checkbox"
-              checked={onlyWithData}
-              onChange={(e) => setOnlyWithData(e.target.checked)}
-            />
-            <span>Plots with data only</span>
-          </label>
+          <button
+            type="button"
+            className={`mobile-filters-toggle ${mobileFiltersOpen ? 'open' : ''}`}
+            aria-expanded={mobileFiltersOpen}
+            aria-controls="collapsible-filters"
+            onClick={() => setMobileFiltersOpen((open) => !open)}
+          >
+            <SlidersHorizontal size={15} aria-hidden="true" />
+            <span>Filters</span>
+            {activeFilterCount > 0 && (
+              <span className="filter-badge" aria-label={`${activeFilterCount} active filters`}>
+                {activeFilterCount}
+              </span>
+            )}
+            {mobileFiltersOpen ? (
+              <ChevronUp size={15} aria-hidden="true" />
+            ) : (
+              <ChevronDown size={15} aria-hidden="true" />
+            )}
+          </button>
         </div>
 
-        <div className="lab-legend-row" role="group" aria-label="Filter tracked frontier labs">
-          <span className="legend-label">Frontier Labs:</span>
-          {LABS.map((lab) => {
-            const active = activeLabs.has(lab.id);
-            return (
-              <button
-                key={lab.id}
-                type="button"
-                className={`lab-toggle ${active ? 'active' : ''}`}
-                aria-pressed={active}
-                onClick={() => toggleLab(lab.id)}
-              >
-                <span
-                  className={`lab-swatch marker-${lab.marker}`}
-                  style={{ backgroundColor: lab.cssVar }}
-                  aria-hidden="true"
-                />
-                {lab.id}
-              </button>
-            );
-          })}
+        <div
+          id="collapsible-filters"
+          className={`collapsible-filters ${mobileFiltersOpen ? 'is-open' : ''}`}
+        >
+          <div className="controls-inner">
+            <div className="filter-group" role="group" aria-label="Benchmark saturation status">
+              {(['All', 'Unsaturated', 'Saturated'] as StatusFilter[]).map((status) => (
+                <button
+                  key={status}
+                  type="button"
+                  className={`filter-pill ${statusFilter === status ? 'active' : ''}`}
+                  aria-pressed={statusFilter === status}
+                  onClick={() => setStatusFilter(status)}
+                >
+                  {status}
+                </button>
+              ))}
+            </div>
+
+            <label className="data-toggle">
+              <input
+                type="checkbox"
+                checked={onlyWithData}
+                onChange={(e) => setOnlyWithData(e.target.checked)}
+              />
+              <span>Plots with data only</span>
+            </label>
+          </div>
+
+          <div className="lab-legend-row" role="group" aria-label="Filter tracked frontier labs">
+            <span className="legend-label">Frontier Labs:</span>
+            {LABS.map((lab) => {
+              const active = activeLabs.has(lab.id);
+              return (
+                <button
+                  key={lab.id}
+                  type="button"
+                  className={`lab-toggle ${active ? 'active' : ''}`}
+                  aria-pressed={active}
+                  onClick={() => toggleLab(lab.id)}
+                >
+                  <span
+                    className={`lab-swatch marker-${lab.marker}`}
+                    style={{ backgroundColor: lab.cssVar }}
+                    aria-hidden="true"
+                  />
+                  {lab.id}
+                </button>
+              );
+            })}
+          </div>
         </div>
       </section>
 

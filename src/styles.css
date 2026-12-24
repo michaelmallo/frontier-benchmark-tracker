@@ -87,6 +87,17 @@
   }
 
   accent-color: var(--accent);
+  --target-size: 24px;
+}
+
+@media (pointer: coarse) {
+  :root {
+    --target-size: 44px;
+  }
+}
+
+html {
+  scroll-padding-block-start: calc(9.5rem + env(safe-area-inset-top, 0px));
 }
 
 *,
@@ -101,7 +112,44 @@ body {
   background-color: var(--bg-page);
   color: var(--text-primary);
   line-height: 1.5;
+  overflow-wrap: break-word;
   -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+
+p,
+li {
+  text-wrap: pretty;
+}
+
+:where(a, code) {
+  overflow-wrap: anywhere;
+}
+
+:where(
+  button,
+  select,
+  input:not([type='checkbox'], [type='radio']),
+  label:has(input[type='checkbox'], input[type='radio'])
+) {
+  min-block-size: var(--target-size);
+}
+
+.sr-only {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
 }
 
 code {
@@ -123,8 +171,9 @@ code {
 .top-header {
   background: var(--surface-card);
   border-block-end: 1px solid var(--border-color);
-  padding-block: 1.5rem 1.25rem;
-  padding-inline: clamp(1rem, 3vw, 2.25rem);
+  padding-block: max(1.25rem, env(safe-area-inset-top, 0px)) 1.15rem;
+  padding-inline: max(clamp(1rem, 3vw, 2.25rem), env(safe-area-inset-left, 0px))
+    max(clamp(1rem, 3vw, 2.25rem), env(safe-area-inset-right, 0px));
 }
 
 .header-inner {
@@ -252,10 +301,12 @@ code {
   z-index: 20;
   background: var(--surface-card);
   border-block-end: 1px solid var(--border-color);
-  padding-block: 0.85rem;
-  padding-inline: clamp(1rem, 3vw, 2.25rem);
+  padding-block: 0.75rem;
+  padding-inline: max(clamp(1rem, 3vw, 2.25rem), env(safe-area-inset-left, 0px))
+    max(clamp(1rem, 3vw, 2.25rem), env(safe-area-inset-right, 0px));
 }
 
+.controls-primary-row,
 .controls-inner,
 .lab-legend-row {
   max-inline-size: 1480px;
@@ -263,7 +314,58 @@ code {
   display: flex;
   flex-wrap: wrap;
   align-items: safe center;
-  gap: 0.75rem;
+  gap: 0.65rem;
+}
+
+.controls-inner {
+  margin-block-start: 0.65rem;
+}
+
+.mobile-domain-select-wrap {
+  display: none;
+  flex: 1 1 200px;
+  min-inline-size: 0;
+}
+
+.mobile-domain-select {
+  inline-size: 100%;
+  padding-block: 0.5rem;
+  padding-inline: 0.75rem;
+  border-radius: 8px;
+  border: 1px solid var(--border-color);
+  background: var(--bg-page);
+  color: var(--text-primary);
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.mobile-filters-toggle {
+  display: none;
+  align-items: center;
+  gap: 0.4rem;
+  padding-block: 0.45rem;
+  padding-inline: 0.85rem;
+  border-radius: 8px;
+  border: 1px solid var(--border-color);
+  background: var(--surface-subtle);
+  color: var(--text-primary);
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.filter-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-inline-size: 1.25rem;
+  block-size: 1.25rem;
+  padding-inline: 0.3rem;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #ffffff;
+  font-size: 0.72rem;
+  font-weight: 700;
 }
 
 .lab-legend-row {
@@ -400,6 +502,56 @@ code {
 @media (max-width: 960px) {
   .workspace-layout {
     grid-template-columns: minmax(0, 1fr);
+    padding-block: 1rem 2rem;
+  }
+
+  .category-sidebar {
+    display: none;
+  }
+
+  .mobile-domain-select-wrap {
+    display: block;
+  }
+}
+
+@media (max-width: 640px) {
+  .header-actions {
+    inline-size: 100%;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .mobile-filters-toggle {
+    display: inline-flex;
+  }
+
+  .collapsible-filters {
+    display: none;
+  }
+
+  .collapsible-filters.is-open {
+    display: block;
+  }
+
+  .data-toggle {
+    margin-inline-start: 0;
+  }
+
+  .benchmark-card {
+    padding: 0.9rem;
+  }
+
+  .benchmark-plot-region {
+    padding: 0.45rem;
+  }
+
+  .chart-axis-text {
+    font-size: 12px;
+  }
+
+  .site-footer {
+    padding-block-end: max(1.15rem, env(safe-area-inset-bottom, 0px));
   }
 }
 
@@ -634,6 +786,7 @@ code {
   display: block;
   inline-size: 100%;
   block-size: auto;
+  touch-action: pan-y;
 }
 
 .chart-grid-line {
