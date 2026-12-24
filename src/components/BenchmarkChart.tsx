@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useMemo, useRef, useState } from 'react';
 import { LABS, LAB_MAP } from '../lib/labs';
 import type { BenchmarkDataPoint, LabName } from '../types';
 
@@ -119,6 +119,7 @@ export function BenchmarkChart({
   saturationDate,
 }: BenchmarkChartProps) {
   const [hovered, setHovered] = useState<BenchmarkDataPoint | null>(null);
+  const svgRef = useRef<SVGSVGElement | null>(null);
 
   const frontierPoints = useMemo(
     () => points.filter((p) => p.isFrontier && activeLabs.has(p.lab)),
@@ -220,13 +221,44 @@ export function BenchmarkChart({
       }
     : null;
 
+  const selectNearestPoint = (clientX: number, clientY: number) => {
+    const svg = svgRef.current;
+    if (!svg || frontierPoints.length === 0) return;
+    const rect = svg.getBoundingClientRect();
+    if (rect.width === 0 || rect.height === 0) return;
+    const svgX = ((clientX - rect.left) / rect.width) * CHART_WIDTH;
+    const svgY = ((clientY - rect.top) / rect.height) * CHART_HEIGHT;
+
+    let nearest: BenchmarkDataPoint | null = null;
+    let bestDistSq = Infinity;
+    for (const pt of frontierPoints) {
+      const dx = xScale(pt.timestamp) - svgX;
+      const dy = yScale(pt.score) - svgY;
+      const distSq = dx * dx + dy * dy;
+      if (distSq < bestDistSq) {
+        bestDistSq = distSq;
+        nearest = pt;
+      }
+    }
+    if (nearest && bestDistSq <= 90 * 90) {
+      setHovered(nearest);
+    }
+  };
+
   return (
     <div className="chart-shell">
       <svg
+        ref={svgRef}
         className="benchmark-svg"
         viewBox={`0 0 ${CHART_WIDTH} ${CHART_HEIGHT}`}
         role="img"
         aria-label={`Frontier model scores over time for ${benchmarkName}`}
+        onPointerDown={(e) => selectNearestPoint(e.clientX, e.clientY)}
+        onPointerMove={(e) => {
+          if (e.pointerType === 'mouse' || e.buttons > 0) {
+            selectNearestPoint(e.clientX, e.clientY);
+          }
+        }}
         onMouseLeave={() => setHovered(null)}
       >
         {/* Horizontal gridlines & Y-axis labels */}
@@ -370,7 +402,7 @@ export function BenchmarkChart({
           </div>
         ) : (
           <div className="chart-readout-hint">
-            Hover or focus any frontier data point to inspect model name, score, and release date.
+            Tap or hover any frontier point to inspect model name, score, and release date.
           </div>
         )}
       </div>
