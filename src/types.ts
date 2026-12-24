@@ -1,0 +1,58 @@
+export type LabName = 'OpenAI' | 'Anthropic' | 'Google DeepMind' | 'Meta' | 'SpaceXAI';
+
+export type BenchmarkStatus = 'Saturated' | 'Unsaturated';
+
+export interface BenchmarkManifestEntry {
+  name: string;
+  slug: string;
+  status: BenchmarkStatus;
+  category: string;
+  creator: string;
+  releaseDate: string;
+  saturationDate: string | null;
+  description: string;
+  website: string;
+  csvPath: string;
+  unit: string;
+  dataAvailable: boolean;
+  dataSource: string | null;
+  pointCount: number;
+  frontierPointCount: number;
+  labsPresent: LabName[];
+  lastUpdated: string | null;
+}
+
+export interface BenchmarkManifest {
+  generatedAt: string;
+  trackedLabs: LabName[];
+  attribution: {
+    epochAi: string;
+  };
+  summary: {
+    totalBenchmarks: number;
+    saturatedCount: number;
+    unsaturatedCount: number;
+    benchmarksWithData: number;
+    totalDataPoints: number;
+  };
+  benchmarks: BenchmarkManifestEntry[];
+}
+
+export interface CategoryInfo {
+  slug: string;
+  description: string;
+}
+
+export type CategoriesMap = Record<string, CategoryInfo>;
+
+export interface BenchmarkDataPoint {
+  date: string;
+  timestamp: number;
+  lab: LabName;
+  modelName: string;
+  score: number;
+  unit: string;
+  isFrontier: boolean;
+  sourceUrl: string;
+  retrievedAt: string;
+}

@@ -1,0 +1,13 @@
+date,lab,model_name,score,unit,is_frontier,source_url,retrieved_at
+2019-11-05,OpenAI,GPT2-XL-1.5B,70.5,%,true,http://arxiv.org/abs/2309.05463,2026-12-24T20:38:14.728Z
+2021-12-08,Google DeepMind,Gopher,81.8,%,true,https://arxiv.org/pdf/2201.11990,2026-12-24T20:38:14.728Z
+2022-01-27,OpenAI,GPT-3 (175B),82.3,%,true,http://arxiv.org/abs/2112.06905,2026-12-24T20:38:14.728Z
+2022-03-29,Google DeepMind,Chinchilla 70B,81.8,%,false,http://arxiv.org/abs/2302.13971,2026-12-24T20:38:14.728Z
+2022-04-04,Google DeepMind,PaLM 540B,82.3,%,true,http://arxiv.org/abs/2302.13971,2026-12-24T20:38:14.728Z
+2022-05-11,Meta,OPT-1.3B,69,%,true,http://arxiv.org/abs/2309.05463,2026-12-24T20:38:14.728Z
+2023-02-24,Meta,LLaMA-65B,82.8,%,true,https://arxiv.org/abs/2309.16609,2026-12-24T20:38:14.728Z
+2023-07-18,Meta,Llama-2-70b-hf,82.8,%,false,https://arxiv.org/abs/2309.16609,2026-12-24T20:38:14.728Z
+2024-02-21,Google DeepMind,gemma-7b,81.2,%,false,http://arxiv.org/abs/2403.08295,2026-12-24T20:38:14.728Z
+2024-07-18,OpenAI,GPT-4o-mini,88.7,%,true,http://arxiv.org/abs/2404.14219,2026-12-24T20:38:14.728Z
+2024-07-23,Meta,LLaMA-3.1 405B Base,85.9,%,true,http://arxiv.org/abs/2412.19437,2026-12-24T20:38:14.728Z
+2024-09-24,Google DeepMind,Gemini-1.5 Flash,87.5,%,true,http://arxiv.org/abs/2404.14219,2026-12-24T20:38:14.728Z

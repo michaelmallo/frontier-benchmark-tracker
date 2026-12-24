@@ -1,0 +1,8 @@
+date,lab,model_name,score,unit,is_frontier,source_url,retrieved_at
+2023-02-24,Meta,LLaMA 65B,58.4,%,true,https://arxiv.org/pdf/2309.16609,2026-12-24T20:38:14.728Z
+2023-06-13,OpenAI,GPT-4,75.12,%,true,http://arxiv.org/abs/2309.10305,2026-12-24T20:38:14.728Z
+2023-07-18,Meta,LLaMA 2 70B,64.9,%,true,https://arxiv.org/pdf/2309.16609,2026-12-24T20:38:14.728Z
+2024-02-15,Google DeepMind,Gemini 1.5 Pro (Feb 2024),84,%,true,https://storage.googleapis.com/deepmind-media/gemini/gemini_v1_5_report.pdf,2026-12-24T20:38:14.728Z
+2024-02-21,Google DeepMind,Gemma 7B,55.1,%,false,https://arxiv.org/pdf/2403.08295,2026-12-24T20:38:14.728Z
+2024-05-14,Google DeepMind,Gemini 1.5 Pro (May 2024),89.2,%,true,https://storage.googleapis.com/deepmind-media/gemini/gemini_v1_5_report.pdf,2026-12-24T20:38:14.728Z
+2024-07-23,Meta,LLaMA-3.1 405B Base,82.9,%,true,https://arxiv.org/pdf/2412.19437,2026-12-24T20:38:14.728Z

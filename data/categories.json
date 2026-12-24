@@ -1,0 +1,62 @@
+{
+  "Agents & Tool Use": {
+    "slug": "agents-and-tool-use",
+    "description": "Evaluates autonomous AI agents operating across multi-step workflows, external APIs, web browsers, desktop GUIs, and containerized command-line environments. These benchmarks measure planning, tool selection, schema adherence, error recovery, and end-to-end task completion reliability."
+  },
+  "Computer Vision & Multimodal": {
+    "slug": "computer-vision-and-multimodal",
+    "description": "Measures visual perception and cross-modal reasoning across photographs, scientific diagrams, charts, scanned documents, analog instruments, and complex interleaved text-image puzzles. Tracks progress from classic image classification to frontier multimodal deduction."
+  },
+  "Creative Writing, Design & Preference": {
+    "slug": "creative-writing-design-and-preference",
+    "description": "Assesses open-ended generation quality where correctness is judged by human preference arenas, Elo ratings, or rubric-based evaluation—covering fiction writing, stylistic originality, UI/web application design, and general conversational quality."
+  },
+  "Cybersecurity": {
+    "slug": "cybersecurity",
+    "description": "Tests offensive and defensive security capabilities, including vulnerability discovery, proof-of-concept exploit reproduction, and automated analysis of real-world software repositories."
+  },
+  "Factuality & Hallucination": {
+    "slug": "factuality-and-hallucination",
+    "description": "Evaluates parametric knowledge accuracy, confidence calibration, and abstention behavior—measuring whether frontier models provide verified facts and decline to answer when uncertain rather than fabricating plausible-sounding falsehoods."
+  },
+  "General Knowledge & NLU": {
+    "slug": "general-knowledge-and-nlu",
+    "description": "Covers broad natural language understanding, reading comprehension, and multi-domain academic knowledge from foundational NLP suites (GLUE, SQuAD, MMLU) to expert-authored, Google-proof frontier exams (Humanity's Last Exam)."
+  },
+  "Instruction Following": {
+    "slug": "instruction-following",
+    "description": "Measures how faithfully and consistently models obey complex system prompts, formatting rules, behavioral constraints, and multi-turn instructions without drifting or violating user specifications."
+  },
+  "Knowledge Work & Business Automation": {
+    "slug": "knowledge-work-and-business-automation",
+    "description": "Benchmarks economically valuable, long-horizon professional workflows across real occupations—producing spreadsheets, memos, presentations, freelance deliverables, and running simulated business operations."
+  },
+  "Long-Context Reasoning": {
+    "slug": "long-context-reasoning",
+    "description": "Tests comprehension, retrieval, and multi-hop reasoning across tens of thousands to millions of tokens—spanning multi-document legal/financial corpora, multi-page multimodal PDFs, large codebases, and synthetic graph traversals."
+  },
+  "Mathematics & Formal Proof": {
+    "slug": "mathematics-and-formal-proof",
+    "description": "Evaluates quantitative reasoning from grade-school word problems and high-school Olympiad competitions (GSM8K, MATH, AIME) to research-level problems (FrontierMath) and machine-verified formal proofs in Lean."
+  },
+  "Reasoning & Commonsense": {
+    "slug": "reasoning-and-commonsense",
+    "description": "Probes fluid intelligence, abstract pattern induction, algorithmic deduction, and physical or social commonsense—from early NLI benchmarks (HellaSwag, WinoGrande) to novel grid-transformation and interactive exploration challenges (ARC-AGI)."
+  },
+  "Science & Medicine": {
+    "slug": "science-and-medicine",
+    "description": "Assesses graduate- and research-level mastery across physics, chemistry, biology, bioinformatics, and clinical medicine—combining PhD-authored Q&A, medical board exams, numerical scientific coding, and real-world research workflows."
+  },
+  "Software Engineering & Coding": {
+    "slug": "software-engineering-and-coding",
+    "description": "Measures code synthesis, repository-scale bug fixing, machine learning engineering, cleanroom software reconstruction, and long-horizon code maintainability across realistic multi-file, multi-language software projects."
+  },
+  "Spatial Reasoning, Physics & Robotics": {
+    "slug": "spatial-reasoning-physics-and-robotics",
+    "description": "Evaluates 3D spatial mental modeling, intuitive physics, video world-model understanding, and embodied robotic manipulation and navigation across simulated household and physical environments."
+  },
+  "Speech & Audio": {
+    "slug": "speech-and-audio",
+    "description": "Measures automatic speech recognition (ASR) accuracy and conversational audio understanding on read speech corpora and spontaneous telephone conversations, typically tracked via Word Error Rate (WER)."
+  }
+}

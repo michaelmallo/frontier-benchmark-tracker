@@ -1,0 +1,11 @@
+date,lab,model_name,score,unit,is_frontier,source_url,retrieved_at
+2019-11-05,OpenAI,GPT2-XL-1.5B,22.4,%,true,http://arxiv.org/abs/2309.05463,2026-12-24T20:38:14.728Z
+2021-12-13,Google DeepMind,GLaM,63,%,true,http://arxiv.org/abs/2112.06905,2026-12-24T20:38:14.728Z
+2022-01-27,OpenAI,GPT-3 (175B),65.4,%,true,http://arxiv.org/abs/2112.06905,2026-12-24T20:38:14.728Z
+2022-04-04,Google DeepMind,PaLM 540B,68,%,true,https://www.jmlr.org/papers/volume24/22-1144/22-1144.pdf,2026-12-24T20:38:14.728Z
+2022-05-11,Meta,OPT-1.3B,24,%,true,http://arxiv.org/abs/2309.05463,2026-12-24T20:38:14.728Z
+2023-02-24,Meta,LLAMA 1 65B,60.2,%,true,http://arxiv.org/abs/2307.09288,2026-12-24T20:38:14.728Z
+2023-07-18,Meta,LLAMA 2 70B,60.2,%,false,http://arxiv.org/abs/2307.09288,2026-12-24T20:38:14.728Z
+2023-11-06,OpenAI,GPT-3.5 version 1106,86,%,true,http://arxiv.org/abs/2404.14219,2026-12-24T20:38:14.728Z
+2024-02-21,Google DeepMind,Gemma 7b,78.6,%,true,http://arxiv.org/abs/2404.14219,2026-12-24T20:38:14.728Z
+2024-04-18,Meta,Llama-3-In 8b,82.6,%,true,http://arxiv.org/abs/2404.14219,2026-12-24T20:38:14.728Z

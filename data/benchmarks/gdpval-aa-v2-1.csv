@@ -1,0 +1,11 @@
+date,lab,model_name,score,unit,is_frontier,source_url,retrieved_at
+2024-11-20,OpenAI,GPT-4o,9.9,%,true,https://artificialanalysis.ai/evaluations/gdpval-aa,2026-12-24T20:38:14.728Z
+2025-04-16,OpenAI,o3,30.8,%,true,https://artificialanalysis.ai/evaluations/gdpval-aa,2026-12-24T20:38:14.728Z
+2025-06-17,Google DeepMind,Gemini 2.5 Pro,23.3,%,true,https://artificialanalysis.ai/evaluations/gdpval-aa,2026-12-24T20:38:14.728Z
+2025-07-09,SpaceXAI,Grok 4,21.1,%,true,https://artificialanalysis.ai/evaluations/gdpval-aa,2026-12-24T20:38:14.728Z
+2025-08-05,Anthropic,Claude Opus 4.1,43.6,%,true,https://artificialanalysis.ai/evaluations/gdpval-aa,2026-12-24T20:38:14.728Z
+2025-08-07,OpenAI,GPT-5,34.8,%,true,https://artificialanalysis.ai/evaluations/gdpval-aa,2026-12-24T20:38:14.728Z
+2025-09-29,Anthropic,Claude Sonnet 4.5,42.5,%,false,https://artificialanalysis.ai/evaluations/gdpval-aa,2026-12-24T20:38:14.728Z
+2025-11-18,Google DeepMind,Gemini 3 Pro,40.3,%,true,https://artificialanalysis.ai/evaluations/gdpval-aa,2026-12-24T20:38:14.728Z
+2025-11-24,Anthropic,Claude Opus 4.5,45.5,%,true,https://artificialanalysis.ai/evaluations/gdpval-aa,2026-12-24T20:38:14.728Z
+2025-12-11,OpenAI,GPT-5.2,49.7,%,true,https://artificialanalysis.ai/evaluations/gdpval-aa,2026-12-24T20:38:14.728Z
