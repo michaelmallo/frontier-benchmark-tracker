@@ -7,18 +7,28 @@ import { BenchmarkChart } from './BenchmarkChart';
 
 interface BenchmarkCardProps {
   benchmark: BenchmarkManifestEntry;
+  cachedPoints?: BenchmarkDataPoint[];
   activeLabs: Set<LabName>;
   refreshNonce: number;
 }
 
-export function BenchmarkCard({ benchmark, activeLabs, refreshNonce }: BenchmarkCardProps) {
+export function BenchmarkCard({
+  benchmark,
+  cachedPoints,
+  activeLabs,
+  refreshNonce,
+}: BenchmarkCardProps) {
   const cardRef = useRef<HTMLElement | null>(null);
   const [inView, setInView] = useState(false);
-  const [points, setPoints] = useState<BenchmarkDataPoint[] | null>(null);
+  const [fetchedPoints, setFetchedPoints] = useState<BenchmarkDataPoint[] | null>(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
+  const hasCached = cachedPoints !== undefined;
+  const points = hasCached ? cachedPoints : fetchedPoints;
+
   useEffect(() => {
+    if (hasCached) return;
     const el = cardRef.current;
     if (!el || inView) return;
     if (typeof IntersectionObserver === 'undefined') {
@@ -36,10 +46,10 @@ export function BenchmarkCard({ benchmark, activeLabs, refreshNonce }: Benchmark
     );
     observer.observe(el);
     return () => observer.disconnect();
-  }, [inView]);
+  }, [hasCached, inView]);
 
   useEffect(() => {
-    if (!inView || !benchmark.dataAvailable) return;
+    if (hasCached || !inView || !benchmark.dataAvailable) return;
     let cancelled = false;
     setLoading(true);
     setError(null);
@@ -51,7 +61,7 @@ export function BenchmarkCard({ benchmark, activeLabs, refreshNonce }: Benchmark
       })
       .then((text) => {
         if (cancelled) return;
-        setPoints(parseBenchmarkCsv(text));
+        setFetchedPoints(parseBenchmarkCsv(text));
         setLoading(false);
       })
       .catch((err: unknown) => {
@@ -63,7 +73,7 @@ export function BenchmarkCard({ benchmark, activeLabs, refreshNonce }: Benchmark
     return () => {
       cancelled = true;
     };
-  }, [inView, benchmark.dataAvailable, benchmark.csvPath, refreshNonce]);
+  }, [hasCached, inView, benchmark.dataAvailable, benchmark.csvPath, refreshNonce]);
 
   return (
     <article ref={cardRef} className="benchmark-card" id={`bench-${benchmark.slug}`}>

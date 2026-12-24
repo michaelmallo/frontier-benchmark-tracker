@@ -1,21 +1,21 @@
 date,lab,model_name,score,unit,is_frontier,source_url,retrieved_at
-2025-06-05,Google DeepMind,gemini-2.5-pro-preview-06-05,0.83,%,true,https://www.remotelabor.ai/,2026-12-24T20:38:14.728Z
-2025-08-07,OpenAI,gpt-5-2025-08-07,1.67,%,true,https://www.remotelabor.ai/,2026-12-24T20:38:14.728Z
-2025-09-29,Anthropic,claude-4-5-Sonnet,2.08,%,true,https://www.remotelabor.ai/,2026-12-24T20:38:14.728Z
-2025-11-18,Google DeepMind,gemini-3-pro-preview,1.25,%,true,https://www.remotelabor.ai/,2026-12-24T20:38:14.728Z
-2025-11-24,Anthropic,claude-opus-4-5-20251101-thinking,3.75,%,true,https://www.remotelabor.ai/,2026-12-24T20:38:14.728Z
-2025-12-11,OpenAI,gpt-5.2-2025-12-11 (medium),2.5,%,true,https://www.remotelabor.ai/,2026-12-24T20:38:14.728Z
-2026-02-05,Anthropic,claude-opus-4-6 (CoWork),4.17,%,true,https://www.remotelabor.ai/,2026-12-24T20:38:14.728Z
-2026-04-23,OpenAI,Codex GPT 5.5,6.25,%,true,https://www.remotelabor.ai/,2026-12-24T20:38:14.728Z
-2026-05-28,Anthropic,Opus 4.8,8.33,%,true,https://www.remotelabor.ai/,2026-12-24T20:38:14.728Z
-2026-06-09,Anthropic,Fable 5,15.83,%,true,https://www.remotelabor.ai/,2026-12-24T20:38:14.728Z
-2026-08-13,Google DeepMind,Gemini 3.7 Flash,5,%,true,https://www.remotelabor.ai/,2026-12-24T20:38:14.728Z
-2026-09-01,Anthropic,Fable 5.1,17.92,%,true,https://www.remotelabor.ai/,2026-12-24T20:38:14.728Z
-2026-09-02,Google DeepMind,Gemini 3.8 Flash,5.83,%,true,https://www.remotelabor.ai/,2026-12-24T20:38:14.728Z
-2026-09-03,OpenAI,GPT 6 Astra,20.83,%,true,https://www.remotelabor.ai/,2026-12-24T20:38:14.728Z
-2026-09-22,Anthropic,Opus 5.5,21.25,%,true,https://www.remotelabor.ai/,2026-12-24T20:38:14.728Z
-2026-10-13,Google DeepMind,Gemini Argon 4,17.08,%,true,https://www.remotelabor.ai/,2026-12-24T20:38:14.728Z
-2026-11-09,Anthropic,Fable 5.2,41.25,%,true,https://www.remotelabor.ai/,2026-12-24T20:38:14.728Z
-2026-11-10,Google DeepMind,Gemini 4 Carbon,20,%,true,https://www.remotelabor.ai/,2026-12-24T20:38:14.728Z
-2026-11-12,Google DeepMind,Gemini 4 Hydrogen,15,%,false,https://www.remotelabor.ai/,2026-12-24T20:38:14.728Z
-2026-11-18,Google DeepMind,Gemini 4 Neon,23.33,%,true,https://www.remotelabor.ai/,2026-12-24T20:38:14.728Z
+2025-06-05,Google DeepMind,gemini-2.5-pro-preview-06-05,0.83,%,true,https://www.remotelabor.ai/,2026-12-24T21:44:35.951Z
+2025-08-07,OpenAI,gpt-5-2025-08-07,1.67,%,true,https://www.remotelabor.ai/,2026-12-24T21:44:35.951Z
+2025-09-29,Anthropic,claude-4-5-Sonnet,2.08,%,true,https://www.remotelabor.ai/,2026-12-24T21:44:35.951Z
+2025-11-18,Google DeepMind,gemini-3-pro-preview,1.25,%,true,https://www.remotelabor.ai/,2026-12-24T21:44:35.951Z
+2025-11-24,Anthropic,claude-opus-4-5-20251101-thinking,3.75,%,true,https://www.remotelabor.ai/,2026-12-24T21:44:35.951Z
+2025-12-11,OpenAI,gpt-5.2-2025-12-11 (medium),2.5,%,true,https://www.remotelabor.ai/,2026-12-24T21:44:35.951Z
+2026-02-05,Anthropic,claude-opus-4-6 (CoWork),4.17,%,true,https://www.remotelabor.ai/,2026-12-24T21:44:35.951Z
+2026-04-23,OpenAI,Codex GPT 5.5,6.25,%,true,https://www.remotelabor.ai/,2026-12-24T21:44:35.951Z
+2026-05-28,Anthropic,Opus 4.8,8.33,%,true,https://www.remotelabor.ai/,2026-12-24T21:44:35.951Z
+2026-06-09,Anthropic,Fable 5,15.83,%,true,https://www.remotelabor.ai/,2026-12-24T21:44:35.951Z
+2026-08-13,Google DeepMind,Gemini 3.7 Flash,5,%,true,https://www.remotelabor.ai/,2026-12-24T21:44:35.951Z
+2026-09-01,Anthropic,Fable 5.1,17.92,%,true,https://www.remotelabor.ai/,2026-12-24T21:44:35.951Z
+2026-09-02,Google DeepMind,Gemini 3.8 Flash,5.83,%,true,https://www.remotelabor.ai/,2026-12-24T21:44:35.951Z
+2026-09-03,OpenAI,GPT 6 Astra,20.83,%,true,https://www.remotelabor.ai/,2026-12-24T21:44:35.951Z
+2026-09-22,Anthropic,Opus 5.5,21.25,%,true,https://www.remotelabor.ai/,2026-12-24T21:44:35.951Z
+2026-10-13,Google DeepMind,Gemini Argon 4,17.08,%,true,https://www.remotelabor.ai/,2026-12-24T21:44:35.951Z
+2026-11-09,Anthropic,Fable 5.2,41.25,%,true,https://www.remotelabor.ai/,2026-12-24T21:44:35.951Z
+2026-11-10,Google DeepMind,Gemini 4 Carbon,20,%,true,https://www.remotelabor.ai/,2026-12-24T21:44:35.951Z
+2026-11-12,Google DeepMind,Gemini 4 Hydrogen,15,%,false,https://www.remotelabor.ai/,2026-12-24T21:44:35.951Z
+2026-11-18,Google DeepMind,Gemini 4 Neon,23.33,%,true,https://www.remotelabor.ai/,2026-12-24T21:44:35.951Z

@@ -1,64 +1,64 @@
 date,lab,model_name,score,unit,is_frontier,source_url,retrieved_at
-2024-07-23,Meta,Llama 3.1 Instruct 8B,0,%,true,https://github.com/CritPt-Benchmark/CritPt,2026-12-24T20:38:14.728Z
-2024-09-24,Meta,Llama 3.2 Instruct 11B (Vision),0,%,false,https://github.com/CritPt-Benchmark/CritPt,2026-12-24T20:38:14.728Z
-2024-10-22,Anthropic,Claude 3.5 Haiku,0,%,true,https://github.com/CritPt-Benchmark/CritPt,2026-12-24T20:38:14.728Z
-2024-11-20,OpenAI,GPT-4o,0,%,true,https://github.com/CritPt-Benchmark/CritPt,2026-12-24T20:38:14.728Z
-2024-12-06,Meta,Llama 3.3 Instruct 70B,0,%,false,https://github.com/CritPt-Benchmark/CritPt,2026-12-24T20:38:14.728Z
-2025-01-31,OpenAI,o3-mini (High),0.29,%,true,https://github.com/CritPt-Benchmark/CritPt,2026-12-24T20:38:14.728Z
-2025-03-12,Google DeepMind,Gemma 3 27B Instruct,0,%,true,https://github.com/CritPt-Benchmark/CritPt,2026-12-24T20:38:14.728Z
-2025-04-05,Meta,Llama 4 Scout,0,%,false,https://github.com/CritPt-Benchmark/CritPt,2026-12-24T20:38:14.728Z
-2025-04-06,Meta,Llama-4 Maverick,0,%,false,https://github.com/CritPt-Benchmark/CritPt,2026-12-24T20:38:14.728Z
-2025-04-14,OpenAI,GPT-4.1 nano,0,%,false,https://github.com/CritPt-Benchmark/CritPt,2026-12-24T20:38:14.728Z
-2025-04-16,OpenAI,o3,1.14,%,true,https://github.com/CritPt-Benchmark/CritPt,2026-12-24T20:38:14.728Z
-2025-05-22,Anthropic,Claude Opus 4,0.3,%,true,https://github.com/CritPt-Benchmark/CritPt,2026-12-24T20:38:14.728Z
-2025-06-17,Google DeepMind,Gemini-2.5 Pro,2,%,true,https://github.com/CritPt-Benchmark/CritPt,2026-12-24T20:38:14.728Z
-2025-08-05,OpenAI,gpt-oss-20b (High),1.43,%,true,https://github.com/CritPt-Benchmark/CritPt,2026-12-24T20:38:14.728Z
-2025-08-07,OpenAI,"GPT-5 (high, code & web)",12.6,%,true,https://github.com/CritPt-Benchmark/CritPt,2026-12-24T20:38:14.728Z
-2025-08-14,Google DeepMind,Gemma 3 270M,0,%,false,https://github.com/CritPt-Benchmark/CritPt,2026-12-24T20:38:14.728Z
-2025-09-29,Anthropic,Claude 4.5 Sonnet (Reasoning),1.14,%,true,https://github.com/CritPt-Benchmark/CritPt,2026-12-24T20:38:14.728Z
-2025-10-15,Anthropic,Claude 4.5 Haiku (Reasoning),0,%,false,https://github.com/CritPt-Benchmark/CritPt,2026-12-24T20:38:14.728Z
-2025-11-13,OpenAI,GPT-5.1 (high),4.86,%,false,https://github.com/CritPt-Benchmark/CritPt,2026-12-24T20:38:14.728Z
-2025-11-18,Google DeepMind,Gemini-3 Pro,6.9,%,true,https://github.com/CritPt-Benchmark/CritPt,2026-12-24T20:38:14.728Z
-2026-02-05,OpenAI,GPT-5.3 Codex (Xhigh),16.86,%,true,https://github.com/CritPt-Benchmark/CritPt,2026-12-24T20:38:14.728Z
-2026-02-12,Google DeepMind,Gemini 3 Deep Think,25.71,%,true,https://github.com/CritPt-Benchmark/CritPt,2026-12-24T20:38:14.728Z
-2026-02-17,Anthropic,"Claude Sonnet 4.6 (Adaptive Reasoning, Max Effort)",3.14,%,true,https://github.com/CritPt-Benchmark/CritPt,2026-12-24T20:38:14.728Z
-2026-02-19,Google DeepMind,Gemini 3.1 Pro Preview,17.71,%,false,https://github.com/CritPt-Benchmark/CritPt,2026-12-24T20:38:14.728Z
-2026-03-03,Google DeepMind,Gemini 3.1 Flash-Lite,1.14,%,false,https://github.com/CritPt-Benchmark/CritPt,2026-12-24T20:38:14.728Z
-2026-03-05,OpenAI,GPT-5.4 Pro (Xhigh),30,%,true,https://github.com/CritPt-Benchmark/CritPt,2026-12-24T20:38:14.728Z
-2026-03-17,OpenAI,GPT-5.4 mini (Xhigh),10,%,false,https://github.com/CritPt-Benchmark/CritPt,2026-12-24T20:38:14.728Z
-2026-04-02,Google DeepMind,Gemma 4 31B (Reasoning),1.43,%,false,https://github.com/CritPt-Benchmark/CritPt,2026-12-24T20:38:14.728Z
-2026-04-08,Meta,Muse Spark,11.33,%,true,https://github.com/CritPt-Benchmark/CritPt,2026-12-24T20:38:14.728Z
-2026-04-16,Anthropic,"Claude Opus 4.7 (Adaptive Reasoning, Max Effort)",12,%,true,https://github.com/CritPt-Benchmark/CritPt,2026-12-24T20:38:14.728Z
-2026-04-17,SpaceXAI,Grok 4.3 (High),8,%,true,https://github.com/CritPt-Benchmark/CritPt,2026-12-24T20:38:14.728Z
-2026-04-23,OpenAI,GPT-5.5 Pro (Xhigh),30.57,%,true,https://github.com/CritPt-Benchmark/CritPt,2026-12-24T20:38:14.728Z
-2026-05-05,OpenAI,GPT-5.5 Instant (June 2026),0,%,false,https://github.com/CritPt-Benchmark/CritPt,2026-12-24T20:38:14.728Z
-2026-05-19,Google DeepMind,Gemini 3.5 Flash (High),13.14,%,false,https://github.com/CritPt-Benchmark/CritPt,2026-12-24T20:38:14.728Z
-2026-05-28,Anthropic,"Claude Opus 4.8 (Adaptive Reasoning, Max Effort)",20.86,%,true,https://github.com/CritPt-Benchmark/CritPt,2026-12-24T20:38:14.728Z
-2026-05-29,SpaceXAI,Grok Build 0.1 0616,9.14,%,true,https://github.com/CritPt-Benchmark/CritPt,2026-12-24T20:38:14.728Z
-2026-06-09,Anthropic,"Claude Fable 5 (Adaptive Reasoning, Max Effort, Opus 4.8 Fallback)",28.57,%,true,https://github.com/CritPt-Benchmark/CritPt,2026-12-24T20:38:14.728Z
-2026-06-30,Anthropic,"Claude Sonnet 5 (Adaptive Reasoning, Max Effort)",16.86,%,false,https://github.com/CritPt-Benchmark/CritPt,2026-12-24T20:38:14.728Z
-2026-07-08,SpaceXAI,Grok 4.5 (High),15.43,%,true,https://github.com/CritPt-Benchmark/CritPt,2026-12-24T20:38:14.728Z
-2026-07-09,Meta,Muse Spark 1.1 (Xhigh),15.14,%,true,https://github.com/CritPt-Benchmark/CritPt,2026-12-24T20:38:14.728Z
-2026-07-09,OpenAI,GPT-5.6 Sol (Max),32.29,%,true,https://github.com/CritPt-Benchmark/CritPt,2026-12-24T20:38:14.728Z
-2026-07-21,Google DeepMind,Gemini 3.6 Flash (High),10.57,%,false,https://github.com/CritPt-Benchmark/CritPt,2026-12-24T20:38:14.728Z
-2026-07-24,Anthropic,"Claude Opus 5 (Adaptive Reasoning, Max Effort)",29.14,%,true,https://github.com/CritPt-Benchmark/CritPt,2026-12-24T20:38:14.728Z
-2026-08-05,Meta,Muse Spark 1.2 (Xhigh),17.71,%,true,https://github.com/CritPt-Benchmark/CritPt,2026-12-24T20:38:14.728Z
-2026-08-10,Meta,Muse Glimmer (High),2.57,%,false,https://github.com/CritPt-Benchmark/CritPt,2026-12-24T20:38:14.728Z
-2026-08-12,SpaceXAI,Grok 4.6 (Xhigh),19.71,%,true,https://github.com/CritPt-Benchmark/CritPt,2026-12-24T20:38:14.728Z
-2026-08-13,Google DeepMind,Gemini 3.7 Flash (High),14.29,%,false,https://github.com/CritPt-Benchmark/CritPt,2026-12-24T20:38:14.728Z
-2026-09-01,Anthropic,"Claude Fable 5.1 (Xhigh, Default Fallback)",31.14,%,true,https://github.com/CritPt-Benchmark/CritPt,2026-12-24T20:38:14.728Z
-2026-09-02,Google DeepMind,Gemini 3.8 Flash (High),18.29,%,false,https://github.com/CritPt-Benchmark/CritPt,2026-12-24T20:38:14.728Z
-2026-09-02,Meta,Muse Spark 1.3 (Xhigh),26,%,true,https://github.com/CritPt-Benchmark/CritPt,2026-12-24T20:38:14.728Z
-2026-09-03,OpenAI,GPT-6 Astra (Max),31.71,%,false,https://github.com/CritPt-Benchmark/CritPt,2026-12-24T20:38:14.728Z
-2026-09-21,SpaceXAI,Grok 4.7 (High),18,%,false,https://github.com/CritPt-Benchmark/CritPt,2026-12-24T20:38:14.728Z
-2026-09-22,Anthropic,"Claude Opus 5.5 (Max, Default Fallback)",31.71,%,true,https://github.com/CritPt-Benchmark/CritPt,2026-12-24T20:38:14.728Z
-2026-09-22,OpenAI,GPT-6 Sol (Max),30.86,%,false,https://github.com/CritPt-Benchmark/CritPt,2026-12-24T20:38:14.728Z
-2026-09-28,Anthropic,"Claude Sonnet 5.5 (Max, Default Fallback)",31.43,%,false,https://github.com/CritPt-Benchmark/CritPt,2026-12-24T20:38:14.728Z
-2026-09-29,OpenAI,GPT-6.1 Sol (Max),31.71,%,false,https://github.com/CritPt-Benchmark/CritPt,2026-12-24T20:38:14.728Z
-2026-10-07,Anthropic,Claude Haiku 5.5 (Xhigh),22.57,%,false,https://github.com/CritPt-Benchmark/CritPt,2026-12-24T20:38:14.728Z
-2026-10-12,Meta,Muse Wonder (Max),28.29,%,true,https://github.com/CritPt-Benchmark/CritPt,2026-12-24T20:38:14.728Z
-2026-10-13,Google DeepMind,Gemini 4 Argon (High),27.14,%,true,https://github.com/CritPt-Benchmark/CritPt,2026-12-24T20:38:14.728Z
-2026-10-15,Meta,Muse Spark Open (Xhigh),14.86,%,false,https://github.com/CritPt-Benchmark/CritPt,2026-12-24T20:38:14.728Z
-2026-10-26,OpenAI,GPT-6.1 Terra (Max),28,%,false,https://github.com/CritPt-Benchmark/CritPt,2026-12-24T20:38:14.728Z
-2026-11-09,Anthropic,"Claude Fable 5.2 (Xhigh, Default Fallback)",35.71,%,true,https://github.com/CritPt-Benchmark/CritPt,2026-12-24T20:38:14.728Z
-2026-11-10,Google DeepMind,Gemini 4 Carbon (High),36,%,true,https://github.com/CritPt-Benchmark/CritPt,2026-12-24T20:38:14.728Z
+2024-07-23,Meta,Llama 3.1 Instruct 8B,0,%,true,https://github.com/CritPt-Benchmark/CritPt,2026-12-24T21:44:35.951Z
+2024-09-24,Meta,Llama 3.2 Instruct 11B (Vision),0,%,false,https://github.com/CritPt-Benchmark/CritPt,2026-12-24T21:44:35.951Z
+2024-10-22,Anthropic,Claude 3.5 Haiku,0,%,true,https://github.com/CritPt-Benchmark/CritPt,2026-12-24T21:44:35.951Z
+2024-11-20,OpenAI,GPT-4o,0,%,true,https://github.com/CritPt-Benchmark/CritPt,2026-12-24T21:44:35.951Z
+2024-12-06,Meta,Llama 3.3 Instruct 70B,0,%,false,https://github.com/CritPt-Benchmark/CritPt,2026-12-24T21:44:35.951Z
+2025-01-31,OpenAI,o3-mini (High),0.29,%,true,https://github.com/CritPt-Benchmark/CritPt,2026-12-24T21:44:35.951Z
+2025-03-12,Google DeepMind,Gemma 3 27B Instruct,0,%,true,https://github.com/CritPt-Benchmark/CritPt,2026-12-24T21:44:35.951Z
+2025-04-05,Meta,Llama 4 Scout,0,%,false,https://github.com/CritPt-Benchmark/CritPt,2026-12-24T21:44:35.951Z
+2025-04-06,Meta,Llama-4 Maverick,0,%,false,https://github.com/CritPt-Benchmark/CritPt,2026-12-24T21:44:35.951Z
+2025-04-14,OpenAI,GPT-4.1 nano,0,%,false,https://github.com/CritPt-Benchmark/CritPt,2026-12-24T21:44:35.951Z
+2025-04-16,OpenAI,o3,1.14,%,true,https://github.com/CritPt-Benchmark/CritPt,2026-12-24T21:44:35.951Z
+2025-05-22,Anthropic,Claude Opus 4,0.3,%,true,https://github.com/CritPt-Benchmark/CritPt,2026-12-24T21:44:35.951Z
+2025-06-17,Google DeepMind,Gemini-2.5 Pro,2,%,true,https://github.com/CritPt-Benchmark/CritPt,2026-12-24T21:44:35.951Z
+2025-08-05,OpenAI,gpt-oss-20b (High),1.43,%,true,https://github.com/CritPt-Benchmark/CritPt,2026-12-24T21:44:35.951Z
+2025-08-07,OpenAI,"GPT-5 (high, code & web)",12.6,%,true,https://github.com/CritPt-Benchmark/CritPt,2026-12-24T21:44:35.951Z
+2025-08-14,Google DeepMind,Gemma 3 270M,0,%,false,https://github.com/CritPt-Benchmark/CritPt,2026-12-24T21:44:35.951Z
+2025-09-29,Anthropic,Claude 4.5 Sonnet (Reasoning),1.14,%,true,https://github.com/CritPt-Benchmark/CritPt,2026-12-24T21:44:35.951Z
+2025-10-15,Anthropic,Claude 4.5 Haiku (Reasoning),0,%,false,https://github.com/CritPt-Benchmark/CritPt,2026-12-24T21:44:35.951Z
+2025-11-13,OpenAI,GPT-5.1 (high),4.86,%,false,https://github.com/CritPt-Benchmark/CritPt,2026-12-24T21:44:35.951Z
+2025-11-18,Google DeepMind,Gemini-3 Pro,6.9,%,true,https://github.com/CritPt-Benchmark/CritPt,2026-12-24T21:44:35.951Z
+2026-02-05,OpenAI,GPT-5.3 Codex (Xhigh),16.86,%,true,https://github.com/CritPt-Benchmark/CritPt,2026-12-24T21:44:35.951Z
+2026-02-12,Google DeepMind,Gemini 3 Deep Think,25.71,%,true,https://github.com/CritPt-Benchmark/CritPt,2026-12-24T21:44:35.951Z
+2026-02-17,Anthropic,"Claude Sonnet 4.6 (Adaptive Reasoning, Max Effort)",3.14,%,true,https://github.com/CritPt-Benchmark/CritPt,2026-12-24T21:44:35.951Z
+2026-02-19,Google DeepMind,Gemini 3.1 Pro Preview,17.71,%,false,https://github.com/CritPt-Benchmark/CritPt,2026-12-24T21:44:35.951Z
+2026-03-03,Google DeepMind,Gemini 3.1 Flash-Lite,1.14,%,false,https://github.com/CritPt-Benchmark/CritPt,2026-12-24T21:44:35.951Z
+2026-03-05,OpenAI,GPT-5.4 Pro (Xhigh),30,%,true,https://github.com/CritPt-Benchmark/CritPt,2026-12-24T21:44:35.951Z
+2026-03-17,OpenAI,GPT-5.4 mini (Xhigh),10,%,false,https://github.com/CritPt-Benchmark/CritPt,2026-12-24T21:44:35.951Z
+2026-04-02,Google DeepMind,Gemma 4 31B (Reasoning),1.43,%,false,https://github.com/CritPt-Benchmark/CritPt,2026-12-24T21:44:35.951Z
+2026-04-08,Meta,Muse Spark,11.33,%,true,https://github.com/CritPt-Benchmark/CritPt,2026-12-24T21:44:35.951Z
+2026-04-16,Anthropic,"Claude Opus 4.7 (Adaptive Reasoning, Max Effort)",12,%,true,https://github.com/CritPt-Benchmark/CritPt,2026-12-24T21:44:35.951Z
+2026-04-17,SpaceXAI,Grok 4.3 (High),8,%,true,https://github.com/CritPt-Benchmark/CritPt,2026-12-24T21:44:35.951Z
+2026-04-23,OpenAI,GPT-5.5 Pro (Xhigh),30.57,%,true,https://github.com/CritPt-Benchmark/CritPt,2026-12-24T21:44:35.951Z
+2026-05-05,OpenAI,GPT-5.5 Instant (June 2026),0,%,false,https://github.com/CritPt-Benchmark/CritPt,2026-12-24T21:44:35.951Z
+2026-05-19,Google DeepMind,Gemini 3.5 Flash (High),13.14,%,false,https://github.com/CritPt-Benchmark/CritPt,2026-12-24T21:44:35.951Z
+2026-05-28,Anthropic,"Claude Opus 4.8 (Adaptive Reasoning, Max Effort)",20.86,%,true,https://github.com/CritPt-Benchmark/CritPt,2026-12-24T21:44:35.951Z
+2026-05-29,SpaceXAI,Grok Build 0.1 0616,9.14,%,true,https://github.com/CritPt-Benchmark/CritPt,2026-12-24T21:44:35.951Z
+2026-06-09,Anthropic,"Claude Fable 5 (Adaptive Reasoning, Max Effort, Opus 4.8 Fallback)",28.57,%,true,https://github.com/CritPt-Benchmark/CritPt,2026-12-24T21:44:35.951Z
+2026-06-30,Anthropic,"Claude Sonnet 5 (Adaptive Reasoning, Max Effort)",16.86,%,false,https://github.com/CritPt-Benchmark/CritPt,2026-12-24T21:44:35.951Z
+2026-07-08,SpaceXAI,Grok 4.5 (High),15.43,%,true,https://github.com/CritPt-Benchmark/CritPt,2026-12-24T21:44:35.951Z
+2026-07-09,Meta,Muse Spark 1.1 (Xhigh),15.14,%,true,https://github.com/CritPt-Benchmark/CritPt,2026-12-24T21:44:35.951Z
+2026-07-09,OpenAI,GPT-5.6 Sol (Max),32.29,%,true,https://github.com/CritPt-Benchmark/CritPt,2026-12-24T21:44:35.951Z
+2026-07-21,Google DeepMind,Gemini 3.6 Flash (High),10.57,%,false,https://github.com/CritPt-Benchmark/CritPt,2026-12-24T21:44:35.951Z
+2026-07-24,Anthropic,"Claude Opus 5 (Adaptive Reasoning, Max Effort)",29.14,%,true,https://github.com/CritPt-Benchmark/CritPt,2026-12-24T21:44:35.951Z
+2026-08-05,Meta,Muse Spark 1.2 (Xhigh),17.71,%,true,https://github.com/CritPt-Benchmark/CritPt,2026-12-24T21:44:35.951Z
+2026-08-10,Meta,Muse Glimmer (High),2.57,%,false,https://github.com/CritPt-Benchmark/CritPt,2026-12-24T21:44:35.951Z
+2026-08-12,SpaceXAI,Grok 4.6 (Xhigh),19.71,%,true,https://github.com/CritPt-Benchmark/CritPt,2026-12-24T21:44:35.951Z
+2026-08-13,Google DeepMind,Gemini 3.7 Flash (High),14.29,%,false,https://github.com/CritPt-Benchmark/CritPt,2026-12-24T21:44:35.951Z
+2026-09-01,Anthropic,"Claude Fable 5.1 (Xhigh, Default Fallback)",31.14,%,true,https://github.com/CritPt-Benchmark/CritPt,2026-12-24T21:44:35.951Z
+2026-09-02,Google DeepMind,Gemini 3.8 Flash (High),18.29,%,false,https://github.com/CritPt-Benchmark/CritPt,2026-12-24T21:44:35.951Z
+2026-09-02,Meta,Muse Spark 1.3 (Xhigh),26,%,true,https://github.com/CritPt-Benchmark/CritPt,2026-12-24T21:44:35.951Z
+2026-09-03,OpenAI,GPT-6 Astra (Max),31.71,%,false,https://github.com/CritPt-Benchmark/CritPt,2026-12-24T21:44:35.951Z
+2026-09-21,SpaceXAI,Grok 4.7 (High),18,%,false,https://github.com/CritPt-Benchmark/CritPt,2026-12-24T21:44:35.951Z
+2026-09-22,Anthropic,"Claude Opus 5.5 (Max, Default Fallback)",31.71,%,true,https://github.com/CritPt-Benchmark/CritPt,2026-12-24T21:44:35.951Z
+2026-09-22,OpenAI,GPT-6 Sol (Max),30.86,%,false,https://github.com/CritPt-Benchmark/CritPt,2026-12-24T21:44:35.951Z
+2026-09-28,Anthropic,"Claude Sonnet 5.5 (Max, Default Fallback)",31.43,%,false,https://github.com/CritPt-Benchmark/CritPt,2026-12-24T21:44:35.951Z
+2026-09-29,OpenAI,GPT-6.1 Sol (Max),31.71,%,false,https://github.com/CritPt-Benchmark/CritPt,2026-12-24T21:44:35.951Z
+2026-10-07,Anthropic,Claude Haiku 5.5 (Xhigh),22.57,%,false,https://github.com/CritPt-Benchmark/CritPt,2026-12-24T21:44:35.951Z
+2026-10-12,Meta,Muse Wonder (Max),28.29,%,true,https://github.com/CritPt-Benchmark/CritPt,2026-12-24T21:44:35.951Z
+2026-10-13,Google DeepMind,Gemini 4 Argon (High),27.14,%,true,https://github.com/CritPt-Benchmark/CritPt,2026-12-24T21:44:35.951Z
+2026-10-15,Meta,Muse Spark Open (Xhigh),14.86,%,false,https://github.com/CritPt-Benchmark/CritPt,2026-12-24T21:44:35.951Z
+2026-10-26,OpenAI,GPT-6.1 Terra (Max),28,%,false,https://github.com/CritPt-Benchmark/CritPt,2026-12-24T21:44:35.951Z
+2026-11-09,Anthropic,"Claude Fable 5.2 (Xhigh, Default Fallback)",35.71,%,true,https://github.com/CritPt-Benchmark/CritPt,2026-12-24T21:44:35.951Z
+2026-11-10,Google DeepMind,Gemini 4 Carbon (High),36,%,true,https://github.com/CritPt-Benchmark/CritPt,2026-12-24T21:44:35.951Z

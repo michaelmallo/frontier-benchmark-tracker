@@ -1,51 +1,51 @@
 date,lab,model_name,score,unit,is_frontier,source_url,retrieved_at
-2025-06-17,Google DeepMind,gemini-2.5-pro,1225.73,Elo,true,https://arena.ai/leaderboard,2026-12-24T20:38:14.728Z
-2025-08-05,Anthropic,claude-opus-4-1-20250805,1388.97,Elo,true,https://arena.ai/leaderboard,2026-12-24T20:38:14.728Z
-2025-08-07,OpenAI,gpt-5-2025-08-07_medium,1419.52,Elo,true,https://arena.ai/leaderboard,2026-12-24T20:38:14.728Z
-2025-09-19,SpaceXAI,grok-4-fast,1149,Elo,true,https://arena.ai/,2026-12-24T20:38:14.728Z
-2025-09-29,Anthropic,claude-sonnet-4-5-20250929_32K,1391,Elo,true,https://arena.ai/,2026-12-24T20:38:14.728Z
-2025-10-15,Anthropic,claude-haiku-4-5-20251001,1329.31,Elo,false,https://arena.ai/leaderboard,2026-12-24T20:38:14.728Z
-2025-11-12,OpenAI,gpt-5.1-codex,1336.28,Elo,false,https://arena.ai/leaderboard,2026-12-24T20:38:14.728Z
-2025-11-13,OpenAI,gpt-5.1-2025-11-13_medium,1392.03,Elo,false,https://arena.ai/leaderboard,2026-12-24T20:38:14.728Z
-2025-11-17,SpaceXAI,grok-4-1,1210.95,Elo,true,https://arena.ai/leaderboard,2026-12-24T20:38:14.728Z
-2025-11-18,Google DeepMind,gemini-3-pro-preview,1438.77,Elo,true,https://arena.ai/leaderboard,2026-12-24T20:38:14.728Z
-2025-11-19,SpaceXAI,grok-4-1-fast-reasoning,1223,Elo,true,https://arena.ai/,2026-12-24T20:38:14.728Z
-2025-11-24,Anthropic,claude-opus-4-5-20251101_32K,1494.89,Elo,true,https://arena.ai/leaderboard,2026-12-24T20:38:14.728Z
-2025-12-11,OpenAI,gpt-5.2-2025-12-11_high,1480,Elo,true,https://arena.ai/,2026-12-24T20:38:14.728Z
-2025-12-17,Google DeepMind,gemini-3-flash-preview,1383.12,Elo,false,https://arena.ai/leaderboard,2026-12-24T20:38:14.728Z
-2025-12-18,OpenAI,gpt-5.2-codex,1338.7,Elo,false,https://arena.ai/leaderboard,2026-12-24T20:38:14.728Z
-2026-02-05,Anthropic,claude-opus-4-6,1556.29,Elo,true,https://arena.ai/,2026-12-24T20:38:14.728Z
-2026-02-05,OpenAI,gpt-5.3-codex,1369.86,Elo,false,https://arena.ai/leaderboard,2026-12-24T20:38:14.728Z
-2026-02-17,Anthropic,claude-sonnet-4-6,1520.99,Elo,false,https://arena.ai/leaderboard,2026-12-24T20:38:14.728Z
-2026-02-17,SpaceXAI,grok-4-20,1373.76,Elo,true,https://arena.ai/leaderboard,2026-12-24T20:38:14.728Z
-2026-02-19,Google DeepMind,gemini-3.1-pro-preview,1446.64,Elo,true,https://arena.ai/leaderboard,2026-12-24T20:38:14.728Z
-2026-03-03,Google DeepMind,gemini-3.1-flash-lite,1254.27,Elo,false,https://arena.ai/leaderboard,2026-12-24T20:38:14.728Z
-2026-03-05,OpenAI,gpt-5.4-2026-03-05_high,1462.99,Elo,false,https://arena.ai/leaderboard,2026-12-24T20:38:14.728Z
-2026-03-17,OpenAI,gpt-5.4-mini-2026-03-17_high,1397.18,Elo,false,https://arena.ai/leaderboard,2026-12-24T20:38:14.728Z
-2026-04-02,Google DeepMind,gemma-4-31b-it,1364.13,Elo,false,https://arena.ai/leaderboard,2026-12-24T20:38:14.728Z
-2026-04-08,Meta,muse-spark,1512.53,Elo,true,https://arena.ai/leaderboard,2026-12-24T20:38:14.728Z
-2026-04-16,Anthropic,claude-opus-4-7,1566.85,Elo,true,https://arena.ai/leaderboard,2026-12-24T20:38:14.728Z
-2026-04-17,SpaceXAI,grok-4.3,1357.17,Elo,false,https://arena.ai/leaderboard,2026-12-24T20:38:14.728Z
-2026-04-23,OpenAI,gpt-5.5_xhigh,1510.15,Elo,true,https://arena.ai/leaderboard,2026-12-24T20:38:14.728Z
-2026-05-19,Google DeepMind,gemini-3.5-flash,1506.38,Elo,true,https://arena.ai/leaderboard,2026-12-24T20:38:14.728Z
-2026-05-28,Anthropic,claude-opus-4-8_high,1558.83,Elo,false,https://arena.ai/leaderboard,2026-12-24T20:38:14.728Z
-2026-06-09,Anthropic,claude-fable-5_high,1627.98,Elo,true,https://arena.ai/leaderboard,2026-12-24T20:38:14.728Z
-2026-06-30,Anthropic,claude-sonnet-5_high,1536.72,Elo,false,https://arena.ai/leaderboard,2026-12-24T20:38:14.728Z
-2026-07-08,SpaceXAI,grok-4.5,1555.1,Elo,true,https://arena.ai/leaderboard,2026-12-24T20:38:14.728Z
-2026-07-09,Meta,muse-spark-1.1,1541.55,Elo,true,https://arena.ai/leaderboard,2026-12-24T20:38:14.728Z
-2026-07-09,OpenAI,gpt-5.6-sol_xhigh,1617.32,Elo,true,https://arena.ai/leaderboard,2026-12-24T20:38:14.728Z
-2026-07-21,Google DeepMind,gemini-3.6-flash_high,1536.95,Elo,true,https://arena.ai/leaderboard,2026-12-24T20:38:14.728Z
-2026-07-24,Anthropic,claude-opus-5_max,1686.99,Elo,true,https://arena.ai/leaderboard,2026-12-24T20:38:14.728Z
-2026-08-05,Meta,muse-spark-1.2_xhigh,1534.38,Elo,false,https://arena.ai/leaderboard,2026-12-24T20:38:14.728Z
-2026-08-12,SpaceXAI,grok-4.6_high,1617.64,Elo,true,https://arena.ai/leaderboard,2026-12-24T20:38:14.728Z
-2026-08-13,Google DeepMind,gemini-3.7-flash_high,1587.26,Elo,true,https://arena.ai/leaderboard,2026-12-24T20:38:14.728Z
-2026-09-01,Anthropic,claude-fable-5-1_max,1758.05,Elo,true,https://arena.ai/leaderboard,2026-12-24T20:38:14.728Z
-2026-09-02,Google DeepMind,gemini-3.8-flash_high,1567.88,Elo,false,https://arena.ai/leaderboard,2026-12-24T20:38:14.728Z
-2026-09-02,Meta,muse-spark-1.3_max,1651.94,Elo,true,https://arena.ai/leaderboard,2026-12-24T20:38:14.728Z
-2026-09-03,OpenAI,gpt-6-astra_max,1800.28,Elo,true,https://arena.ai/leaderboard,2026-12-24T20:38:14.728Z
-2026-09-21,SpaceXAI,grok-4.7_xhigh,1637.52,Elo,true,https://arena.ai/leaderboard,2026-12-24T20:38:14.728Z
-2026-09-22,Anthropic,claude-opus-5-5_max,1820.31,Elo,true,https://arena.ai/leaderboard,2026-12-24T20:38:14.728Z
-2026-09-22,OpenAI,gpt-6-sol_max,1689.33,Elo,false,https://arena.ai/leaderboard,2026-12-24T20:38:14.728Z
-2026-09-28,Anthropic,claude-sonnet-5-5_xhigh,1786.26,Elo,false,https://arena.ai/leaderboard,2026-12-24T20:38:14.728Z
-2026-09-29,OpenAI,gpt-6.1-sol_max,1758.72,Elo,false,https://arena.ai/leaderboard,2026-12-24T20:38:14.728Z
-2026-10-13,Google DeepMind,gemini-4-argon_high,1679.5,Elo,true,https://arena.ai/leaderboard,2026-12-24T20:38:14.728Z
+2025-06-17,Google DeepMind,gemini-2.5-pro,1225.73,Elo,true,https://arena.ai/leaderboard,2026-12-24T21:44:35.951Z
+2025-08-05,Anthropic,claude-opus-4-1-20250805,1388.97,Elo,true,https://arena.ai/leaderboard,2026-12-24T21:44:35.951Z
+2025-08-07,OpenAI,gpt-5-2025-08-07_medium,1419.52,Elo,true,https://arena.ai/leaderboard,2026-12-24T21:44:35.951Z
+2025-09-19,SpaceXAI,grok-4-fast,1149,Elo,true,https://arena.ai/,2026-12-24T21:44:35.951Z
+2025-09-29,Anthropic,claude-sonnet-4-5-20250929_32K,1391,Elo,true,https://arena.ai/,2026-12-24T21:44:35.951Z
+2025-10-15,Anthropic,claude-haiku-4-5-20251001,1329.31,Elo,false,https://arena.ai/leaderboard,2026-12-24T21:44:35.951Z
+2025-11-12,OpenAI,gpt-5.1-codex,1336.28,Elo,false,https://arena.ai/leaderboard,2026-12-24T21:44:35.951Z
+2025-11-13,OpenAI,gpt-5.1-2025-11-13_medium,1392.03,Elo,false,https://arena.ai/leaderboard,2026-12-24T21:44:35.951Z
+2025-11-17,SpaceXAI,grok-4-1,1210.95,Elo,true,https://arena.ai/leaderboard,2026-12-24T21:44:35.951Z
+2025-11-18,Google DeepMind,gemini-3-pro-preview,1438.77,Elo,true,https://arena.ai/leaderboard,2026-12-24T21:44:35.951Z
+2025-11-19,SpaceXAI,grok-4-1-fast-reasoning,1223,Elo,true,https://arena.ai/,2026-12-24T21:44:35.951Z
+2025-11-24,Anthropic,claude-opus-4-5-20251101_32K,1494.89,Elo,true,https://arena.ai/leaderboard,2026-12-24T21:44:35.951Z
+2025-12-11,OpenAI,gpt-5.2-2025-12-11_high,1480,Elo,true,https://arena.ai/,2026-12-24T21:44:35.951Z
+2025-12-17,Google DeepMind,gemini-3-flash-preview,1383.12,Elo,false,https://arena.ai/leaderboard,2026-12-24T21:44:35.951Z
+2025-12-18,OpenAI,gpt-5.2-codex,1338.7,Elo,false,https://arena.ai/leaderboard,2026-12-24T21:44:35.951Z
+2026-02-05,Anthropic,claude-opus-4-6,1556.29,Elo,true,https://arena.ai/,2026-12-24T21:44:35.951Z
+2026-02-05,OpenAI,gpt-5.3-codex,1369.86,Elo,false,https://arena.ai/leaderboard,2026-12-24T21:44:35.951Z
+2026-02-17,Anthropic,claude-sonnet-4-6,1520.99,Elo,false,https://arena.ai/leaderboard,2026-12-24T21:44:35.951Z
+2026-02-17,SpaceXAI,grok-4-20,1373.76,Elo,true,https://arena.ai/leaderboard,2026-12-24T21:44:35.951Z
+2026-02-19,Google DeepMind,gemini-3.1-pro-preview,1446.64,Elo,true,https://arena.ai/leaderboard,2026-12-24T21:44:35.951Z
+2026-03-03,Google DeepMind,gemini-3.1-flash-lite,1254.27,Elo,false,https://arena.ai/leaderboard,2026-12-24T21:44:35.951Z
+2026-03-05,OpenAI,gpt-5.4-2026-03-05_high,1462.99,Elo,false,https://arena.ai/leaderboard,2026-12-24T21:44:35.951Z
+2026-03-17,OpenAI,gpt-5.4-mini-2026-03-17_high,1397.18,Elo,false,https://arena.ai/leaderboard,2026-12-24T21:44:35.951Z
+2026-04-02,Google DeepMind,gemma-4-31b-it,1364.13,Elo,false,https://arena.ai/leaderboard,2026-12-24T21:44:35.951Z
+2026-04-08,Meta,muse-spark,1512.53,Elo,true,https://arena.ai/leaderboard,2026-12-24T21:44:35.951Z
+2026-04-16,Anthropic,claude-opus-4-7,1566.85,Elo,true,https://arena.ai/leaderboard,2026-12-24T21:44:35.951Z
+2026-04-17,SpaceXAI,grok-4.3,1357.17,Elo,false,https://arena.ai/leaderboard,2026-12-24T21:44:35.951Z
+2026-04-23,OpenAI,gpt-5.5_xhigh,1510.15,Elo,true,https://arena.ai/leaderboard,2026-12-24T21:44:35.951Z
+2026-05-19,Google DeepMind,gemini-3.5-flash,1506.38,Elo,true,https://arena.ai/leaderboard,2026-12-24T21:44:35.951Z
+2026-05-28,Anthropic,claude-opus-4-8_high,1558.83,Elo,false,https://arena.ai/leaderboard,2026-12-24T21:44:35.951Z
+2026-06-09,Anthropic,claude-fable-5_high,1627.98,Elo,true,https://arena.ai/leaderboard,2026-12-24T21:44:35.951Z
+2026-06-30,Anthropic,claude-sonnet-5_high,1536.72,Elo,false,https://arena.ai/leaderboard,2026-12-24T21:44:35.951Z
+2026-07-08,SpaceXAI,grok-4.5,1555.1,Elo,true,https://arena.ai/leaderboard,2026-12-24T21:44:35.951Z
+2026-07-09,Meta,muse-spark-1.1,1541.55,Elo,true,https://arena.ai/leaderboard,2026-12-24T21:44:35.951Z
+2026-07-09,OpenAI,gpt-5.6-sol_xhigh,1617.32,Elo,true,https://arena.ai/leaderboard,2026-12-24T21:44:35.951Z
+2026-07-21,Google DeepMind,gemini-3.6-flash_high,1536.95,Elo,true,https://arena.ai/leaderboard,2026-12-24T21:44:35.951Z
+2026-07-24,Anthropic,claude-opus-5_max,1686.99,Elo,true,https://arena.ai/leaderboard,2026-12-24T21:44:35.951Z
+2026-08-05,Meta,muse-spark-1.2_xhigh,1534.38,Elo,false,https://arena.ai/leaderboard,2026-12-24T21:44:35.951Z
+2026-08-12,SpaceXAI,grok-4.6_high,1617.64,Elo,true,https://arena.ai/leaderboard,2026-12-24T21:44:35.951Z
+2026-08-13,Google DeepMind,gemini-3.7-flash_high,1587.26,Elo,true,https://arena.ai/leaderboard,2026-12-24T21:44:35.951Z
+2026-09-01,Anthropic,claude-fable-5-1_max,1758.05,Elo,true,https://arena.ai/leaderboard,2026-12-24T21:44:35.951Z
+2026-09-02,Google DeepMind,gemini-3.8-flash_high,1567.88,Elo,false,https://arena.ai/leaderboard,2026-12-24T21:44:35.951Z
+2026-09-02,Meta,muse-spark-1.3_max,1651.94,Elo,true,https://arena.ai/leaderboard,2026-12-24T21:44:35.951Z
+2026-09-03,OpenAI,gpt-6-astra_max,1800.28,Elo,true,https://arena.ai/leaderboard,2026-12-24T21:44:35.951Z
+2026-09-21,SpaceXAI,grok-4.7_xhigh,1637.52,Elo,true,https://arena.ai/leaderboard,2026-12-24T21:44:35.951Z
+2026-09-22,Anthropic,claude-opus-5-5_max,1820.31,Elo,true,https://arena.ai/leaderboard,2026-12-24T21:44:35.951Z
+2026-09-22,OpenAI,gpt-6-sol_max,1689.33,Elo,false,https://arena.ai/leaderboard,2026-12-24T21:44:35.951Z
+2026-09-28,Anthropic,claude-sonnet-5-5_xhigh,1786.26,Elo,false,https://arena.ai/leaderboard,2026-12-24T21:44:35.951Z
+2026-09-29,OpenAI,gpt-6.1-sol_max,1758.72,Elo,false,https://arena.ai/leaderboard,2026-12-24T21:44:35.951Z
+2026-10-13,Google DeepMind,gemini-4-argon_high,1679.5,Elo,true,https://arena.ai/leaderboard,2026-12-24T21:44:35.951Z

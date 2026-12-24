@@ -1,26 +1,26 @@
 date,lab,model_name,score,unit,is_frontier,source_url,retrieved_at
-2025-06-17,Google DeepMind,Gemini 2.5 Pro,32.64,%,true,https://www.tbench.ai/leaderboard/terminal-bench/2.0,2026-12-24T20:38:14.728Z
-2025-07-09,SpaceXAI,grok-4-0709,27.2,%,true,https://www.tbench.ai/leaderboard/terminal-bench/2.0,2026-12-24T20:38:14.728Z
-2025-08-05,Anthropic,Claude Opus 4.1,37.98,%,true,https://www.tbench.ai/leaderboard/terminal-bench/2.0,2026-12-24T20:38:14.728Z
-2025-08-05,OpenAI,GPT-OSS-120B,18.69,%,true,https://www.tbench.ai/leaderboard/terminal-bench/2.0,2026-12-24T20:38:14.728Z
-2025-08-07,OpenAI,GPT-5,49.61,%,true,https://www.tbench.ai/leaderboard/terminal-bench/2.0,2026-12-24T20:38:14.728Z
-2025-09-15,OpenAI,GPT-5-Codex,44.33,%,false,https://www.tbench.ai/leaderboard/terminal-bench/2.0,2026-12-24T20:38:14.728Z
-2025-09-25,Google DeepMind,gemini-2.5-flash-preview-09-2025,17.1,%,false,https://www.tbench.ai/leaderboard/terminal-bench/2.0,2026-12-24T20:38:14.728Z
-2025-09-29,Anthropic,Claude Sonnet 4.5,46.52,%,true,https://www.tbench.ai/leaderboard/terminal-bench/2.0,2026-12-24T20:38:14.728Z
-2025-10-15,Anthropic,Claude Haiku 4.5,35.51,%,false,https://www.tbench.ai/leaderboard/terminal-bench/2.0,2026-12-24T20:38:14.728Z
-2025-11-12,OpenAI,GPT-5.1-Codex-Mini,61.57,%,true,https://www.tbench.ai/leaderboard/terminal-bench/2.0,2026-12-24T20:38:14.728Z
-2025-11-13,OpenAI,gpt-5.1-2025-11-13_medium,47.6,%,false,https://www.tbench.ai/leaderboard/terminal-bench/2.0,2026-12-24T20:38:14.728Z
-2025-11-18,Google DeepMind,Gemini 3 Pro,69.43,%,true,https://www.tbench.ai/leaderboard/terminal-bench/2.0,2026-12-24T20:38:14.728Z
-2025-11-19,OpenAI,GPT-5.1-Codex-Max,60.45,%,false,https://www.tbench.ai/leaderboard/terminal-bench/2.0,2026-12-24T20:38:14.728Z
-2025-11-24,Anthropic,Claude Opus 4.5,63.15,%,true,https://www.tbench.ai/leaderboard/terminal-bench/2.0,2026-12-24T20:38:14.728Z
-2025-12-11,OpenAI,GPT-5.2,64.94,%,true,https://www.tbench.ai/leaderboard/terminal-bench/2.0,2026-12-24T20:38:14.728Z
-2025-12-17,Google DeepMind,Gemini 3 Flash,64.27,%,false,https://www.tbench.ai/leaderboard/terminal-bench/2.0,2026-12-24T20:38:14.728Z
-2025-12-18,OpenAI,GPT-5.2-Codex,66.52,%,true,https://www.tbench.ai/leaderboard/terminal-bench/2.0,2026-12-24T20:38:14.728Z
-2026-02-05,Anthropic,Claude Opus 4.6,79.8,%,true,https://www.tbench.ai/leaderboard/terminal-bench/2.0,2026-12-24T20:38:14.728Z
-2026-02-05,OpenAI,GPT-5.3-Codex,78.43,%,true,https://www.tbench.ai/leaderboard/terminal-bench/2.0,2026-12-24T20:38:14.728Z
-2026-02-17,Anthropic,Claude Sonnet 4.6,53.43,%,false,https://www.tbench.ai/leaderboard/terminal-bench/2.0,2026-12-24T20:38:14.728Z
-2026-02-17,SpaceXAI,Grok 4.20 Reasoning,57.3,%,true,https://www.tbench.ai/leaderboard/terminal-bench/2.0,2026-12-24T20:38:14.728Z
-2026-02-19,Google DeepMind,Gemini 3.1 Pro,80.22,%,true,https://www.tbench.ai/leaderboard/terminal-bench/2.0,2026-12-24T20:38:14.728Z
-2026-03-05,OpenAI,GPT-5.4,81.8,%,true,https://www.tbench.ai/leaderboard/terminal-bench/2.0,2026-12-24T20:38:14.728Z
-2026-04-16,Anthropic,Claude Opus 4.7,80.22,%,true,https://www.tbench.ai/leaderboard/terminal-bench/2.0,2026-12-24T20:38:14.728Z
-2026-04-23,OpenAI,GPT-5.5,84.72,%,true,https://www.tbench.ai/leaderboard/terminal-bench/2.0,2026-12-24T20:38:14.728Z
+2025-06-17,Google DeepMind,Gemini 2.5 Pro,32.64,%,true,https://www.tbench.ai/leaderboard/terminal-bench/2.0,2026-12-24T21:44:35.951Z
+2025-07-09,SpaceXAI,grok-4-0709,27.2,%,true,https://www.tbench.ai/leaderboard/terminal-bench/2.0,2026-12-24T21:44:35.951Z
+2025-08-05,Anthropic,Claude Opus 4.1,37.98,%,true,https://www.tbench.ai/leaderboard/terminal-bench/2.0,2026-12-24T21:44:35.951Z
+2025-08-05,OpenAI,GPT-OSS-120B,18.69,%,true,https://www.tbench.ai/leaderboard/terminal-bench/2.0,2026-12-24T21:44:35.951Z
+2025-08-07,OpenAI,GPT-5,49.61,%,true,https://www.tbench.ai/leaderboard/terminal-bench/2.0,2026-12-24T21:44:35.951Z
+2025-09-15,OpenAI,GPT-5-Codex,44.33,%,false,https://www.tbench.ai/leaderboard/terminal-bench/2.0,2026-12-24T21:44:35.951Z
+2025-09-25,Google DeepMind,gemini-2.5-flash-preview-09-2025,17.1,%,false,https://www.tbench.ai/leaderboard/terminal-bench/2.0,2026-12-24T21:44:35.951Z
+2025-09-29,Anthropic,Claude Sonnet 4.5,46.52,%,true,https://www.tbench.ai/leaderboard/terminal-bench/2.0,2026-12-24T21:44:35.951Z
+2025-10-15,Anthropic,Claude Haiku 4.5,35.51,%,false,https://www.tbench.ai/leaderboard/terminal-bench/2.0,2026-12-24T21:44:35.951Z
+2025-11-12,OpenAI,GPT-5.1-Codex-Mini,61.57,%,true,https://www.tbench.ai/leaderboard/terminal-bench/2.0,2026-12-24T21:44:35.951Z
+2025-11-13,OpenAI,gpt-5.1-2025-11-13_medium,47.6,%,false,https://www.tbench.ai/leaderboard/terminal-bench/2.0,2026-12-24T21:44:35.951Z
+2025-11-18,Google DeepMind,Gemini 3 Pro,69.43,%,true,https://www.tbench.ai/leaderboard/terminal-bench/2.0,2026-12-24T21:44:35.951Z
+2025-11-19,OpenAI,GPT-5.1-Codex-Max,60.45,%,false,https://www.tbench.ai/leaderboard/terminal-bench/2.0,2026-12-24T21:44:35.951Z
+2025-11-24,Anthropic,Claude Opus 4.5,63.15,%,true,https://www.tbench.ai/leaderboard/terminal-bench/2.0,2026-12-24T21:44:35.951Z
+2025-12-11,OpenAI,GPT-5.2,64.94,%,true,https://www.tbench.ai/leaderboard/terminal-bench/2.0,2026-12-24T21:44:35.951Z
+2025-12-17,Google DeepMind,Gemini 3 Flash,64.27,%,false,https://www.tbench.ai/leaderboard/terminal-bench/2.0,2026-12-24T21:44:35.951Z
+2025-12-18,OpenAI,GPT-5.2-Codex,66.52,%,true,https://www.tbench.ai/leaderboard/terminal-bench/2.0,2026-12-24T21:44:35.951Z
+2026-02-05,Anthropic,Claude Opus 4.6,79.8,%,true,https://www.tbench.ai/leaderboard/terminal-bench/2.0,2026-12-24T21:44:35.951Z
+2026-02-05,OpenAI,GPT-5.3-Codex,78.43,%,true,https://www.tbench.ai/leaderboard/terminal-bench/2.0,2026-12-24T21:44:35.951Z
+2026-02-17,Anthropic,Claude Sonnet 4.6,53.43,%,false,https://www.tbench.ai/leaderboard/terminal-bench/2.0,2026-12-24T21:44:35.951Z
+2026-02-17,SpaceXAI,Grok 4.20 Reasoning,57.3,%,true,https://www.tbench.ai/leaderboard/terminal-bench/2.0,2026-12-24T21:44:35.951Z
+2026-02-19,Google DeepMind,Gemini 3.1 Pro,80.22,%,true,https://www.tbench.ai/leaderboard/terminal-bench/2.0,2026-12-24T21:44:35.951Z
+2026-03-05,OpenAI,GPT-5.4,81.8,%,true,https://www.tbench.ai/leaderboard/terminal-bench/2.0,2026-12-24T21:44:35.951Z
+2026-04-16,Anthropic,Claude Opus 4.7,80.22,%,true,https://www.tbench.ai/leaderboard/terminal-bench/2.0,2026-12-24T21:44:35.951Z
+2026-04-23,OpenAI,GPT-5.5,84.72,%,true,https://www.tbench.ai/leaderboard/terminal-bench/2.0,2026-12-24T21:44:35.951Z

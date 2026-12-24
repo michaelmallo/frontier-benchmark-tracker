@@ -1,22 +1,22 @@
 date,lab,model_name,score,unit,is_frontier,source_url,retrieved_at
-2026-04-23,OpenAI,gpt-5.5_xhigh,0,%,true,https://epoch.ai/benchmarks/frontiermath-erdos,2026-12-24T20:38:14.728Z
-2026-06-09,Anthropic,claude-fable-5_max,0,%,true,https://epoch.ai/benchmarks/frontiermath-erdos,2026-12-24T20:38:14.728Z
-2026-07-09,OpenAI,gpt-5.6-sol_max,0,%,false,https://epoch.ai/benchmarks/frontiermath-erdos,2026-12-24T20:38:14.728Z
-2026-07-24,Anthropic,claude-opus-5_max,0,%,false,https://epoch.ai/benchmarks/frontiermath-erdos,2026-12-24T20:38:14.728Z
-2026-09-01,Anthropic,claude-fable-5-1_max,0,%,false,https://epoch.ai/benchmarks/frontiermath-erdos,2026-12-24T20:38:14.728Z
-2026-09-02,Google DeepMind,gemini-3.8-flash_high,0,%,true,https://epoch.ai/benchmarks/frontiermath-erdos,2026-12-24T20:38:14.728Z
-2026-09-03,OpenAI,gpt-6-astra_max,2.94,%,true,https://epoch.ai/benchmarks/frontiermath-erdos,2026-12-24T20:38:14.728Z
-2026-09-21,SpaceXAI,grok-4.7_xhigh,0,%,true,https://epoch.ai/benchmarks/frontiermath-erdos,2026-12-24T20:38:14.728Z
-2026-09-22,Anthropic,claude-opus-5-5_max,2.94,%,true,https://epoch.ai/benchmarks/frontiermath-erdos,2026-12-24T20:38:14.728Z
-2026-09-22,OpenAI,gpt-6-sol_max,1.47,%,false,https://epoch.ai/benchmarks/frontiermath-erdos,2026-12-24T20:38:14.728Z
-2026-09-28,Anthropic,claude-sonnet-5-5_max,2.9,%,false,https://epoch.ai/benchmarks/frontiermath-erdos,2026-12-24T20:38:14.728Z
-2026-09-29,OpenAI,gpt-6.1-sol_max,4.41,%,true,https://epoch.ai/benchmarks/frontiermath-erdos,2026-12-24T20:38:14.728Z
-2026-10-13,Google DeepMind,gemini-4-argon_high,1.47,%,true,https://epoch.ai/benchmarks/frontiermath-erdos,2026-12-24T20:38:14.728Z
-2026-10-26,OpenAI,gpt-6.1-terra_max,1.47,%,false,https://epoch.ai/benchmarks/frontiermath-erdos,2026-12-24T20:38:14.728Z
-2026-11-09,Anthropic,claude-fable-5-2_max,2.94,%,false,https://epoch.ai/benchmarks/frontiermath-erdos,2026-12-24T20:38:14.728Z
-2026-11-10,Google DeepMind,gemini-4-carbon_high,2.94,%,true,https://epoch.ai/benchmarks/frontiermath-erdos,2026-12-24T20:38:14.728Z
-2026-11-12,Google DeepMind,gemini-4-hydrogen_xhigh,2.94,%,false,https://epoch.ai/benchmarks/frontiermath-erdos,2026-12-24T20:38:14.728Z
-2026-11-17,OpenAI,gpt-6.2-sol_max,11.76,%,true,https://epoch.ai/benchmarks/frontiermath-erdos,2026-12-24T20:38:14.728Z
-2026-11-18,Google DeepMind,gemini-4-neon_xhigh,7.35,%,true,https://epoch.ai/benchmarks/frontiermath-erdos,2026-12-24T20:38:14.728Z
-2026-12-11,OpenAI,gpt-6.3-astra_max,30.88,%,true,https://epoch.ai/benchmarks/frontiermath-erdos,2026-12-24T20:38:14.728Z
-2026-12-21,OpenAI,gpt-ada_max,36.8,%,true,https://epoch.ai/benchmarks/frontiermath-erdos,2026-12-24T20:38:14.728Z
+2026-04-23,OpenAI,gpt-5.5_xhigh,0,%,true,https://epoch.ai/benchmarks/frontiermath-erdos,2026-12-24T21:44:35.951Z
+2026-06-09,Anthropic,claude-fable-5_max,0,%,true,https://epoch.ai/benchmarks/frontiermath-erdos,2026-12-24T21:44:35.951Z
+2026-07-09,OpenAI,gpt-5.6-sol_max,0,%,false,https://epoch.ai/benchmarks/frontiermath-erdos,2026-12-24T21:44:35.951Z
+2026-07-24,Anthropic,claude-opus-5_max,0,%,false,https://epoch.ai/benchmarks/frontiermath-erdos,2026-12-24T21:44:35.951Z
+2026-09-01,Anthropic,claude-fable-5-1_max,0,%,false,https://epoch.ai/benchmarks/frontiermath-erdos,2026-12-24T21:44:35.951Z
+2026-09-02,Google DeepMind,gemini-3.8-flash_high,0,%,true,https://epoch.ai/benchmarks/frontiermath-erdos,2026-12-24T21:44:35.951Z
+2026-09-03,OpenAI,gpt-6-astra_max,2.94,%,true,https://epoch.ai/benchmarks/frontiermath-erdos,2026-12-24T21:44:35.951Z
+2026-09-21,SpaceXAI,grok-4.7_xhigh,0,%,true,https://epoch.ai/benchmarks/frontiermath-erdos,2026-12-24T21:44:35.951Z
+2026-09-22,Anthropic,claude-opus-5-5_max,2.94,%,true,https://epoch.ai/benchmarks/frontiermath-erdos,2026-12-24T21:44:35.951Z
+2026-09-22,OpenAI,gpt-6-sol_max,1.47,%,false,https://epoch.ai/benchmarks/frontiermath-erdos,2026-12-24T21:44:35.951Z
+2026-09-28,Anthropic,claude-sonnet-5-5_max,2.9,%,false,https://epoch.ai/benchmarks/frontiermath-erdos,2026-12-24T21:44:35.951Z
+2026-09-29,OpenAI,gpt-6.1-sol_max,4.41,%,true,https://epoch.ai/benchmarks/frontiermath-erdos,2026-12-24T21:44:35.951Z
+2026-10-13,Google DeepMind,gemini-4-argon_high,1.47,%,true,https://epoch.ai/benchmarks/frontiermath-erdos,2026-12-24T21:44:35.951Z
+2026-10-26,OpenAI,gpt-6.1-terra_max,1.47,%,false,https://epoch.ai/benchmarks/frontiermath-erdos,2026-12-24T21:44:35.951Z
+2026-11-09,Anthropic,claude-fable-5-2_max,2.94,%,false,https://epoch.ai/benchmarks/frontiermath-erdos,2026-12-24T21:44:35.951Z
+2026-11-10,Google DeepMind,gemini-4-carbon_high,2.94,%,true,https://epoch.ai/benchmarks/frontiermath-erdos,2026-12-24T21:44:35.951Z
+2026-11-12,Google DeepMind,gemini-4-hydrogen_xhigh,2.94,%,false,https://epoch.ai/benchmarks/frontiermath-erdos,2026-12-24T21:44:35.951Z
+2026-11-17,OpenAI,gpt-6.2-sol_max,11.76,%,true,https://epoch.ai/benchmarks/frontiermath-erdos,2026-12-24T21:44:35.951Z
+2026-11-18,Google DeepMind,gemini-4-neon_xhigh,7.35,%,true,https://epoch.ai/benchmarks/frontiermath-erdos,2026-12-24T21:44:35.951Z
+2026-12-11,OpenAI,gpt-6.3-astra_max,30.88,%,true,https://epoch.ai/benchmarks/frontiermath-erdos,2026-12-24T21:44:35.951Z
+2026-12-21,OpenAI,gpt-ada_max,36.8,%,true,https://epoch.ai/benchmarks/frontiermath-erdos,2026-12-24T21:44:35.951Z

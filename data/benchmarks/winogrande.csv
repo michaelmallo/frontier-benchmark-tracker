@@ -1,19 +1,19 @@
 date,lab,model_name,score,unit,is_frontier,source_url,retrieved_at
-2019-11-05,OpenAI,GPT-2-XL 1.5B,58.3,%,true,https://huggingface.co/datasets/allenai/winogrande,2026-12-24T20:38:14.728Z
-2021-12-08,Google DeepMind,Gopher,70.2,%,true,https://arxiv.org/pdf/2201.11990,2026-12-24T20:38:14.728Z
-2021-12-13,Google DeepMind,GLaM,79.2,%,true,http://arxiv.org/abs/2112.06905,2026-12-24T20:38:14.728Z
-2022-01-27,OpenAI,GPT-3,77.7,%,true,https://arxiv.org/pdf/2005.14165v4,2026-12-24T20:38:14.728Z
-2022-03-15,OpenAI,GPT-3.5,81.6,%,true,https://arxiv.org/pdf/2303.08774,2026-12-24T20:38:14.728Z
-2022-03-29,Google DeepMind,Chinchilla 70B,74.9,%,false,https://arxiv.org/pdf/2302.13971,2026-12-24T20:38:14.728Z
-2022-04-04,Google DeepMind,5-shot PaLM,85.1,%,true,https://arxiv.org/pdf/2303.08774,2026-12-24T20:38:14.728Z
-2022-05-11,Meta,OPT-1.3B,61,%,true,http://arxiv.org/abs/2309.05463,2026-12-24T20:38:14.728Z
-2023-02-24,Meta,LLaMA 65B,77,%,true,https://arxiv.org/pdf/2302.13971,2026-12-24T20:38:14.728Z
-2023-03-14,OpenAI,GPT-4,87.5,%,true,https://arxiv.org/pdf/2303.08774,2026-12-24T20:38:14.728Z
-2023-06-13,OpenAI,GPT-3.5,81.6,%,false,http://arxiv.org/abs/2311.16867,2026-12-24T20:38:14.728Z
-2023-07-18,Meta,LLaMA 2 70B,80.2,%,true,https://arxiv.org/pdf/2307.09288,2026-12-24T20:38:14.728Z
-2023-11-06,OpenAI,GPT-3.5 version 1106,68.8,%,false,http://arxiv.org/abs/2404.14219,2026-12-24T20:38:14.728Z
-2024-02-21,Google DeepMind,Gemma 7B,79,%,false,https://arxiv.org/pdf/2403.08295,2026-12-24T20:38:14.728Z
-2024-02-29,Anthropic,Claude 3 Opus,88.5,%,true,https://assets.anthropic.com/m/61e7d27f8c8f5919/original/Claude-3-Model-Card.pdf,2026-12-24T20:38:14.728Z
-2024-03-07,Anthropic,Claude 3 Haiku,74.2,%,false,https://assets.anthropic.com/m/61e7d27f8c8f5919/original/Claude-3-Model-Card.pdf,2026-12-24T20:38:14.728Z
-2024-04-18,Meta,LLaMA 3 70B,83.5,%,true,https://arxiv.org/pdf/2407.21783,2026-12-24T20:38:14.728Z
-2024-07-23,Meta,LLaMA-3.1 405B Base,89.2,%,true,https://arxiv.org/pdf/2412.19437,2026-12-24T20:38:14.728Z
+2019-11-05,OpenAI,GPT-2-XL 1.5B,58.3,%,true,https://huggingface.co/datasets/allenai/winogrande,2026-12-24T21:44:35.951Z
+2021-12-08,Google DeepMind,Gopher,70.2,%,true,https://arxiv.org/pdf/2201.11990,2026-12-24T21:44:35.951Z
+2021-12-13,Google DeepMind,GLaM,79.2,%,true,http://arxiv.org/abs/2112.06905,2026-12-24T21:44:35.951Z
+2022-01-27,OpenAI,GPT-3,77.7,%,true,https://arxiv.org/pdf/2005.14165v4,2026-12-24T21:44:35.951Z
+2022-03-15,OpenAI,GPT-3.5,81.6,%,true,https://arxiv.org/pdf/2303.08774,2026-12-24T21:44:35.951Z
+2022-03-29,Google DeepMind,Chinchilla 70B,74.9,%,false,https://arxiv.org/pdf/2302.13971,2026-12-24T21:44:35.951Z
+2022-04-04,Google DeepMind,5-shot PaLM,85.1,%,true,https://arxiv.org/pdf/2303.08774,2026-12-24T21:44:35.951Z
+2022-05-11,Meta,OPT-1.3B,61,%,true,http://arxiv.org/abs/2309.05463,2026-12-24T21:44:35.951Z
+2023-02-24,Meta,LLaMA 65B,77,%,true,https://arxiv.org/pdf/2302.13971,2026-12-24T21:44:35.951Z
+2023-03-14,OpenAI,GPT-4,87.5,%,true,https://arxiv.org/pdf/2303.08774,2026-12-24T21:44:35.951Z
+2023-06-13,OpenAI,GPT-3.5,81.6,%,false,http://arxiv.org/abs/2311.16867,2026-12-24T21:44:35.951Z
+2023-07-18,Meta,LLaMA 2 70B,80.2,%,true,https://arxiv.org/pdf/2307.09288,2026-12-24T21:44:35.951Z
+2023-11-06,OpenAI,GPT-3.5 version 1106,68.8,%,false,http://arxiv.org/abs/2404.14219,2026-12-24T21:44:35.951Z
+2024-02-21,Google DeepMind,Gemma 7B,79,%,false,https://arxiv.org/pdf/2403.08295,2026-12-24T21:44:35.951Z
+2024-02-29,Anthropic,Claude 3 Opus,88.5,%,true,https://assets.anthropic.com/m/61e7d27f8c8f5919/original/Claude-3-Model-Card.pdf,2026-12-24T21:44:35.951Z
+2024-03-07,Anthropic,Claude 3 Haiku,74.2,%,false,https://assets.anthropic.com/m/61e7d27f8c8f5919/original/Claude-3-Model-Card.pdf,2026-12-24T21:44:35.951Z
+2024-04-18,Meta,LLaMA 3 70B,83.5,%,true,https://arxiv.org/pdf/2407.21783,2026-12-24T21:44:35.951Z
+2024-07-23,Meta,LLaMA-3.1 405B Base,89.2,%,true,https://arxiv.org/pdf/2412.19437,2026-12-24T21:44:35.951Z

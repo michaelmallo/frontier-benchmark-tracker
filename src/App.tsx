@@ -2,13 +2,21 @@ import { useEffect, useMemo, useState } from 'react';
 import { RefreshCw, Search, Layers, CheckCircle2, Flame, Database } from 'lucide-react';
 import { LABS } from './lib/labs';
 import { BenchmarkCard } from './components/BenchmarkCard';
-import type { BenchmarkManifest, BenchmarkStatus, CategoriesMap, LabName } from './types';
+import type {
+  BenchmarkDataPoint,
+  BenchmarkManifest,
+  BenchmarkStatus,
+  CategoriesMap,
+  FrontierCache,
+  LabName,
+} from './types';
 
 type StatusFilter = 'All' | BenchmarkStatus;
 
 export function App() {
   const [manifest, setManifest] = useState<BenchmarkManifest | null>(null);
   const [categories, setCategories] = useState<CategoriesMap>({});
+  const [cachedSeries, setCachedSeries] = useState<Record<string, BenchmarkDataPoint[]>>({});
   const [loadError, setLoadError] = useState<string | null>(null);
 
   const [searchQuery, setSearchQuery] = useState('');
@@ -34,11 +42,29 @@ export function App() {
         if (!r.ok) throw new Error(`Failed to load categories (HTTP ${r.status})`);
         return r.json() as Promise<CategoriesMap>;
       }),
+      fetch(`./data/benchmarks/frontier-cache.json?v=${refreshNonce}`)
+        .then((r) => (r.ok ? (r.json() as Promise<FrontierCache>) : null))
+        .catch(() => null),
     ])
-      .then(([manifestData, categoriesData]) => {
+      .then(([manifestData, categoriesData, cacheData]) => {
         if (cancelled) return;
         setManifest(manifestData);
         setCategories(categoriesData);
+        if (cacheData?.series) {
+          const hydrated: Record<string, BenchmarkDataPoint[]> = {};
+          for (const [slug, pts] of Object.entries(cacheData.series)) {
+            hydrated[slug] = pts
+              .map((p) => ({
+                ...p,
+                timestamp: Date.parse(p.date),
+              }))
+              .filter((p) => Number.isFinite(p.timestamp))
+              .sort((a, b) => a.timestamp - b.timestamp);
+          }
+          setCachedSeries(hydrated);
+        } else {
+          setCachedSeries({});
+        }
         setLoadError(null);
       })
       .catch((err: unknown) => {
@@ -362,6 +388,7 @@ export function App() {
                         <BenchmarkCard
                           key={benchmark.slug}
                           benchmark={benchmark}
+                          cachedPoints={cachedSeries[benchmark.slug]}
                           activeLabs={activeLabs}
                           refreshNonce={refreshNonce}
                         />

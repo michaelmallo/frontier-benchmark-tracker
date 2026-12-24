@@ -1,61 +1,61 @@
 date,lab,model_name,score,unit,is_frontier,source_url,retrieved_at
-2024-02-29,Anthropic,claude-3-opus-20240229,12.6,%,true,https://epoch.ai/benchmarks/simpleqa-verified,2026-12-24T20:38:14.728Z
-2024-07-18,OpenAI,gpt-4o-mini-2024-07-18,8.3,%,true,https://epoch.ai/benchmarks/simpleqa-verified,2026-12-24T20:38:14.728Z
-2024-08-06,OpenAI,gpt-4o-2024-08-06,26,%,true,https://epoch.ai/benchmarks/simpleqa-verified,2026-12-24T20:38:14.728Z
-2024-12-17,OpenAI,o1-2024-12-17_high,41.1,%,true,https://epoch.ai/benchmarks/simpleqa-verified,2026-12-24T20:38:14.728Z
-2025-01-31,OpenAI,o3-mini-2025-01-31_high,15.3,%,false,https://epoch.ai/benchmarks/simpleqa-verified,2026-12-24T20:38:14.728Z
-2025-04-14,OpenAI,gpt-4.1-2025-04-14,31.1,%,false,https://epoch.ai/benchmarks/simpleqa-verified,2026-12-24T20:38:14.728Z
-2025-04-16,OpenAI,o3-2025-04-16_high,49.4,%,true,https://epoch.ai/benchmarks/simpleqa-verified,2026-12-24T20:38:14.728Z
-2025-08-07,OpenAI,gpt-5-2025-08-07_high,50.1,%,true,https://epoch.ai/benchmarks/simpleqa-verified,2026-12-24T20:38:14.728Z
-2025-09-29,Anthropic,claude-sonnet-4-5-20250929_59K,30.7,%,true,https://epoch.ai/benchmarks/simpleqa-verified,2026-12-24T20:38:14.728Z
-2025-10-15,Anthropic,claude-haiku-4-5-20251001_32K,12.6,%,false,https://epoch.ai/benchmarks/simpleqa-verified,2026-12-24T20:38:14.728Z
-2025-11-13,OpenAI,gpt-5.1-2025-11-13_high,48,%,false,https://epoch.ai/benchmarks/simpleqa-verified,2026-12-24T20:38:14.728Z
-2025-11-24,Anthropic,claude-opus-4-5-20251101_32K,45.7,%,true,https://epoch.ai/benchmarks/simpleqa-verified,2026-12-24T20:38:14.728Z
-2025-12-11,OpenAI,gpt-5.2-2025-12-11_xhigh,37.1,%,false,https://epoch.ai/benchmarks/simpleqa-verified,2026-12-24T20:38:14.728Z
-2025-12-17,Google DeepMind,gemini-3-flash-preview_high,66.8,%,true,https://epoch.ai/benchmarks/simpleqa-verified,2026-12-24T20:38:14.728Z
-2026-02-05,Anthropic,claude-opus-4-6_max,47,%,true,https://epoch.ai/benchmarks/simpleqa-verified,2026-12-24T20:38:14.728Z
-2026-02-17,Anthropic,claude-sonnet-4-6_high,35.5,%,false,https://epoch.ai/benchmarks/simpleqa-verified,2026-12-24T20:38:14.728Z
-2026-02-17,SpaceXAI,grok-4.20-0309-reasoning,30.2,%,true,https://epoch.ai/benchmarks/simpleqa-verified,2026-12-24T20:38:14.728Z
-2026-02-19,Google DeepMind,gemini-3.1-pro-preview_high,73.5,%,true,https://epoch.ai/benchmarks/simpleqa-verified,2026-12-24T20:38:14.728Z
-2026-03-05,OpenAI,gpt-5.4-pro-2026-03-05_xhigh,46.3,%,false,https://epoch.ai/benchmarks/simpleqa-verified,2026-12-24T20:38:14.728Z
-2026-03-17,OpenAI,gpt-5.4-mini-2026-03-17_high,29.4,%,false,https://epoch.ai/benchmarks/simpleqa-verified,2026-12-24T20:38:14.728Z
-2026-04-02,Google DeepMind,gemma-4-31B-it-self-hosted,10.9,%,false,https://epoch.ai/benchmarks/simpleqa-verified,2026-12-24T20:38:14.728Z
-2026-04-16,Anthropic,claude-opus-4-7_xhigh,51.7,%,true,https://epoch.ai/benchmarks/simpleqa-verified,2026-12-24T20:38:14.728Z
-2026-04-17,SpaceXAI,grok-4.3_high,33.2,%,true,https://epoch.ai/benchmarks/simpleqa-verified,2026-12-24T20:38:14.728Z
-2026-04-23,OpenAI,gpt-5.5_xhigh,63,%,true,https://epoch.ai/benchmarks/simpleqa-verified,2026-12-24T20:38:14.728Z
-2026-05-19,Google DeepMind,gemini-3.5-flash_high,66.2,%,false,https://epoch.ai/benchmarks/simpleqa-verified,2026-12-24T20:38:14.728Z
-2026-05-28,Anthropic,claude-opus-4-8_max,53,%,true,https://epoch.ai/benchmarks/simpleqa-verified,2026-12-24T20:38:14.728Z
-2026-06-05,Google DeepMind,gemma-4-31B-it-qat-w4a16-ct,10.2,%,false,https://epoch.ai/benchmarks/simpleqa-verified,2026-12-24T20:38:14.728Z
-2026-06-09,Anthropic,claude-fable-5_xhigh,70.7,%,true,https://epoch.ai/benchmarks/simpleqa-verified,2026-12-24T20:38:14.728Z
-2026-06-30,Anthropic,claude-sonnet-5_max,33.7,%,false,https://epoch.ai/benchmarks/simpleqa-verified,2026-12-24T20:38:14.728Z
-2026-07-08,SpaceXAI,grok-4.5_high,48.3,%,true,https://epoch.ai/benchmarks/simpleqa-verified,2026-12-24T20:38:14.728Z
-2026-07-09,Meta,muse-spark-1.1,57.79,%,true,https://epoch.ai/benchmarks/simpleqa-verified,2026-12-24T20:38:14.728Z
-2026-07-09,OpenAI,gpt-5.6-sol_max,69.7,%,true,https://epoch.ai/benchmarks/simpleqa-verified,2026-12-24T20:38:14.728Z
-2026-07-21,Google DeepMind,gemini-3.6-flash_high,66.2,%,false,https://epoch.ai/benchmarks/simpleqa-verified,2026-12-24T20:38:14.728Z
-2026-07-24,Anthropic,claude-opus-5_max,59.9,%,false,https://epoch.ai/benchmarks/simpleqa-verified,2026-12-24T20:38:14.728Z
-2026-08-05,Meta,muse-spark-1.2_xhigh,60.3,%,true,https://epoch.ai/benchmarks/simpleqa-verified,2026-12-24T20:38:14.728Z
-2026-08-12,SpaceXAI,grok-4.6_high,49.3,%,true,https://epoch.ai/benchmarks/simpleqa-verified,2026-12-24T20:38:14.728Z
-2026-08-13,Google DeepMind,gemini-3.7-flash_high,69.2,%,false,https://epoch.ai/benchmarks/simpleqa-verified,2026-12-24T20:38:14.728Z
-2026-09-01,Anthropic,claude-fable-5-1_max,70.8,%,true,https://epoch.ai/benchmarks/simpleqa-verified,2026-12-24T20:38:14.728Z
-2026-09-02,Google DeepMind,gemini-3.8-flash_high,69.7,%,false,https://epoch.ai/benchmarks/simpleqa-verified,2026-12-24T20:38:14.728Z
-2026-09-03,OpenAI,gpt-6-astra_max,75.6,%,true,https://epoch.ai/benchmarks/simpleqa-verified,2026-12-24T20:38:14.728Z
-2026-09-21,SpaceXAI,grok-4.7_xhigh,56,%,true,https://epoch.ai/benchmarks/simpleqa-verified,2026-12-24T20:38:14.728Z
-2026-09-22,Anthropic,claude-opus-5-5_max,72.2,%,true,https://epoch.ai/benchmarks/simpleqa-verified,2026-12-24T20:38:14.728Z
-2026-09-22,OpenAI,gpt-6-sol_max,60.7,%,false,https://epoch.ai/benchmarks/simpleqa-verified,2026-12-24T20:38:14.728Z
-2026-09-28,Anthropic,claude-sonnet-5-5_max,46.5,%,false,https://epoch.ai/benchmarks/simpleqa-verified,2026-12-24T20:38:14.728Z
-2026-09-29,OpenAI,gpt-6.1-sol_max,73.9,%,false,https://epoch.ai/benchmarks/simpleqa-verified,2026-12-24T20:38:14.728Z
-2026-10-07,Anthropic,claude-haiku-5-5_max,23.8,%,false,https://epoch.ai/benchmarks/simpleqa-verified,2026-12-24T20:38:14.728Z
-2026-10-13,Google DeepMind,gemini-4-argon_high,76,%,true,https://epoch.ai/benchmarks/simpleqa-verified,2026-12-24T20:38:14.728Z
-2026-10-15,Meta,Muse-Spark-Open-816B-A42B_xhigh,56.6,%,false,https://epoch.ai/benchmarks/simpleqa-verified,2026-12-24T20:38:14.728Z
-2026-10-26,OpenAI,gpt-6.1-terra_max,57.3,%,false,https://epoch.ai/benchmarks/simpleqa-verified,2026-12-24T20:38:14.728Z
-2026-11-09,Anthropic,claude-fable-5-2_max,94,%,true,https://epoch.ai/benchmarks/simpleqa-verified,2026-12-24T20:38:14.728Z
-2026-11-10,Google DeepMind,gemini-4-carbon_high,77.7,%,true,https://epoch.ai/benchmarks/simpleqa-verified,2026-12-24T20:38:14.728Z
-2026-11-12,Google DeepMind,gemini-4-hydrogen_xhigh,70.9,%,false,https://epoch.ai/benchmarks/simpleqa-verified,2026-12-24T20:38:14.728Z
-2026-11-17,OpenAI,gpt-6.2-astra_max,78.5,%,true,https://epoch.ai/benchmarks/simpleqa-verified,2026-12-24T20:38:14.728Z
-2026-11-18,Google DeepMind,gemini-4-neon_xhigh,75.2,%,false,https://epoch.ai/benchmarks/simpleqa-verified,2026-12-24T20:38:14.728Z
-2026-12-08,Meta,muse-ember-1.1_max,29.6,%,false,https://epoch.ai/benchmarks/simpleqa-verified,2026-12-24T20:38:14.728Z
-2026-12-11,OpenAI,gpt-6.3-astra_max,76.4,%,false,https://epoch.ai/benchmarks/simpleqa-verified,2026-12-24T20:38:14.728Z
-2026-12-18,Google DeepMind,gemini-helium_xhigh,72.7,%,false,https://epoch.ai/benchmarks/simpleqa-verified,2026-12-24T20:38:14.728Z
-2026-12-18,Meta,Muse-Glimmer-1.5-30B_xhigh,12.5,%,false,https://epoch.ai/benchmarks/simpleqa-verified,2026-12-24T20:38:14.728Z
-2026-12-21,Anthropic,claude-opus-5-6_max,89.1,%,false,https://epoch.ai/benchmarks/simpleqa-verified,2026-12-24T20:38:14.728Z
-2026-12-21,OpenAI,gpt-ada_max,78.9,%,true,https://epoch.ai/benchmarks/simpleqa-verified,2026-12-24T20:38:14.728Z
+2024-02-29,Anthropic,claude-3-opus-20240229,12.6,%,true,https://epoch.ai/benchmarks/simpleqa-verified,2026-12-24T21:44:35.951Z
+2024-07-18,OpenAI,gpt-4o-mini-2024-07-18,8.3,%,true,https://epoch.ai/benchmarks/simpleqa-verified,2026-12-24T21:44:35.951Z
+2024-08-06,OpenAI,gpt-4o-2024-08-06,26,%,true,https://epoch.ai/benchmarks/simpleqa-verified,2026-12-24T21:44:35.951Z
+2024-12-17,OpenAI,o1-2024-12-17_high,41.1,%,true,https://epoch.ai/benchmarks/simpleqa-verified,2026-12-24T21:44:35.951Z
+2025-01-31,OpenAI,o3-mini-2025-01-31_high,15.3,%,false,https://epoch.ai/benchmarks/simpleqa-verified,2026-12-24T21:44:35.951Z
+2025-04-14,OpenAI,gpt-4.1-2025-04-14,31.1,%,false,https://epoch.ai/benchmarks/simpleqa-verified,2026-12-24T21:44:35.951Z
+2025-04-16,OpenAI,o3-2025-04-16_high,49.4,%,true,https://epoch.ai/benchmarks/simpleqa-verified,2026-12-24T21:44:35.951Z
+2025-08-07,OpenAI,gpt-5-2025-08-07_high,50.1,%,true,https://epoch.ai/benchmarks/simpleqa-verified,2026-12-24T21:44:35.951Z
+2025-09-29,Anthropic,claude-sonnet-4-5-20250929_59K,30.7,%,true,https://epoch.ai/benchmarks/simpleqa-verified,2026-12-24T21:44:35.951Z
+2025-10-15,Anthropic,claude-haiku-4-5-20251001_32K,12.6,%,false,https://epoch.ai/benchmarks/simpleqa-verified,2026-12-24T21:44:35.951Z
+2025-11-13,OpenAI,gpt-5.1-2025-11-13_high,48,%,false,https://epoch.ai/benchmarks/simpleqa-verified,2026-12-24T21:44:35.951Z
+2025-11-24,Anthropic,claude-opus-4-5-20251101_32K,45.7,%,true,https://epoch.ai/benchmarks/simpleqa-verified,2026-12-24T21:44:35.951Z
+2025-12-11,OpenAI,gpt-5.2-2025-12-11_xhigh,37.1,%,false,https://epoch.ai/benchmarks/simpleqa-verified,2026-12-24T21:44:35.951Z
+2025-12-17,Google DeepMind,gemini-3-flash-preview_high,66.8,%,true,https://epoch.ai/benchmarks/simpleqa-verified,2026-12-24T21:44:35.951Z
+2026-02-05,Anthropic,claude-opus-4-6_max,47,%,true,https://epoch.ai/benchmarks/simpleqa-verified,2026-12-24T21:44:35.951Z
+2026-02-17,Anthropic,claude-sonnet-4-6_high,35.5,%,false,https://epoch.ai/benchmarks/simpleqa-verified,2026-12-24T21:44:35.951Z
+2026-02-17,SpaceXAI,grok-4.20-0309-reasoning,30.2,%,true,https://epoch.ai/benchmarks/simpleqa-verified,2026-12-24T21:44:35.951Z
+2026-02-19,Google DeepMind,gemini-3.1-pro-preview_high,73.5,%,true,https://epoch.ai/benchmarks/simpleqa-verified,2026-12-24T21:44:35.951Z
+2026-03-05,OpenAI,gpt-5.4-pro-2026-03-05_xhigh,46.3,%,false,https://epoch.ai/benchmarks/simpleqa-verified,2026-12-24T21:44:35.951Z
+2026-03-17,OpenAI,gpt-5.4-mini-2026-03-17_high,29.4,%,false,https://epoch.ai/benchmarks/simpleqa-verified,2026-12-24T21:44:35.951Z
+2026-04-02,Google DeepMind,gemma-4-31B-it-self-hosted,10.9,%,false,https://epoch.ai/benchmarks/simpleqa-verified,2026-12-24T21:44:35.951Z
+2026-04-16,Anthropic,claude-opus-4-7_xhigh,51.7,%,true,https://epoch.ai/benchmarks/simpleqa-verified,2026-12-24T21:44:35.951Z
+2026-04-17,SpaceXAI,grok-4.3_high,33.2,%,true,https://epoch.ai/benchmarks/simpleqa-verified,2026-12-24T21:44:35.951Z
+2026-04-23,OpenAI,gpt-5.5_xhigh,63,%,true,https://epoch.ai/benchmarks/simpleqa-verified,2026-12-24T21:44:35.951Z
+2026-05-19,Google DeepMind,gemini-3.5-flash_high,66.2,%,false,https://epoch.ai/benchmarks/simpleqa-verified,2026-12-24T21:44:35.951Z
+2026-05-28,Anthropic,claude-opus-4-8_max,53,%,true,https://epoch.ai/benchmarks/simpleqa-verified,2026-12-24T21:44:35.951Z
+2026-06-05,Google DeepMind,gemma-4-31B-it-qat-w4a16-ct,10.2,%,false,https://epoch.ai/benchmarks/simpleqa-verified,2026-12-24T21:44:35.951Z
+2026-06-09,Anthropic,claude-fable-5_xhigh,70.7,%,true,https://epoch.ai/benchmarks/simpleqa-verified,2026-12-24T21:44:35.951Z
+2026-06-30,Anthropic,claude-sonnet-5_max,33.7,%,false,https://epoch.ai/benchmarks/simpleqa-verified,2026-12-24T21:44:35.951Z
+2026-07-08,SpaceXAI,grok-4.5_high,48.3,%,true,https://epoch.ai/benchmarks/simpleqa-verified,2026-12-24T21:44:35.951Z
+2026-07-09,Meta,muse-spark-1.1,57.79,%,true,https://epoch.ai/benchmarks/simpleqa-verified,2026-12-24T21:44:35.951Z
+2026-07-09,OpenAI,gpt-5.6-sol_max,69.7,%,true,https://epoch.ai/benchmarks/simpleqa-verified,2026-12-24T21:44:35.951Z
+2026-07-21,Google DeepMind,gemini-3.6-flash_high,66.2,%,false,https://epoch.ai/benchmarks/simpleqa-verified,2026-12-24T21:44:35.951Z
+2026-07-24,Anthropic,claude-opus-5_max,59.9,%,false,https://epoch.ai/benchmarks/simpleqa-verified,2026-12-24T21:44:35.951Z
+2026-08-05,Meta,muse-spark-1.2_xhigh,60.3,%,true,https://epoch.ai/benchmarks/simpleqa-verified,2026-12-24T21:44:35.951Z
+2026-08-12,SpaceXAI,grok-4.6_high,49.3,%,true,https://epoch.ai/benchmarks/simpleqa-verified,2026-12-24T21:44:35.951Z
+2026-08-13,Google DeepMind,gemini-3.7-flash_high,69.2,%,false,https://epoch.ai/benchmarks/simpleqa-verified,2026-12-24T21:44:35.951Z
+2026-09-01,Anthropic,claude-fable-5-1_max,70.8,%,true,https://epoch.ai/benchmarks/simpleqa-verified,2026-12-24T21:44:35.951Z
+2026-09-02,Google DeepMind,gemini-3.8-flash_high,69.7,%,false,https://epoch.ai/benchmarks/simpleqa-verified,2026-12-24T21:44:35.951Z
+2026-09-03,OpenAI,gpt-6-astra_max,75.6,%,true,https://epoch.ai/benchmarks/simpleqa-verified,2026-12-24T21:44:35.951Z
+2026-09-21,SpaceXAI,grok-4.7_xhigh,56,%,true,https://epoch.ai/benchmarks/simpleqa-verified,2026-12-24T21:44:35.951Z
+2026-09-22,Anthropic,claude-opus-5-5_max,72.2,%,true,https://epoch.ai/benchmarks/simpleqa-verified,2026-12-24T21:44:35.951Z
+2026-09-22,OpenAI,gpt-6-sol_max,60.7,%,false,https://epoch.ai/benchmarks/simpleqa-verified,2026-12-24T21:44:35.951Z
+2026-09-28,Anthropic,claude-sonnet-5-5_max,46.5,%,false,https://epoch.ai/benchmarks/simpleqa-verified,2026-12-24T21:44:35.951Z
+2026-09-29,OpenAI,gpt-6.1-sol_max,73.9,%,false,https://epoch.ai/benchmarks/simpleqa-verified,2026-12-24T21:44:35.951Z
+2026-10-07,Anthropic,claude-haiku-5-5_max,23.8,%,false,https://epoch.ai/benchmarks/simpleqa-verified,2026-12-24T21:44:35.951Z
+2026-10-13,Google DeepMind,gemini-4-argon_high,76,%,true,https://epoch.ai/benchmarks/simpleqa-verified,2026-12-24T21:44:35.951Z
+2026-10-15,Meta,Muse-Spark-Open-816B-A42B_xhigh,56.6,%,false,https://epoch.ai/benchmarks/simpleqa-verified,2026-12-24T21:44:35.951Z
+2026-10-26,OpenAI,gpt-6.1-terra_max,57.3,%,false,https://epoch.ai/benchmarks/simpleqa-verified,2026-12-24T21:44:35.951Z
+2026-11-09,Anthropic,claude-fable-5-2_max,94,%,true,https://epoch.ai/benchmarks/simpleqa-verified,2026-12-24T21:44:35.951Z
+2026-11-10,Google DeepMind,gemini-4-carbon_high,77.7,%,true,https://epoch.ai/benchmarks/simpleqa-verified,2026-12-24T21:44:35.951Z
+2026-11-12,Google DeepMind,gemini-4-hydrogen_xhigh,70.9,%,false,https://epoch.ai/benchmarks/simpleqa-verified,2026-12-24T21:44:35.951Z
+2026-11-17,OpenAI,gpt-6.2-astra_max,78.5,%,true,https://epoch.ai/benchmarks/simpleqa-verified,2026-12-24T21:44:35.951Z
+2026-11-18,Google DeepMind,gemini-4-neon_xhigh,75.2,%,false,https://epoch.ai/benchmarks/simpleqa-verified,2026-12-24T21:44:35.951Z
+2026-12-08,Meta,muse-ember-1.1_max,29.6,%,false,https://epoch.ai/benchmarks/simpleqa-verified,2026-12-24T21:44:35.951Z
+2026-12-11,OpenAI,gpt-6.3-astra_max,76.4,%,false,https://epoch.ai/benchmarks/simpleqa-verified,2026-12-24T21:44:35.951Z
+2026-12-18,Google DeepMind,gemini-helium_xhigh,72.7,%,false,https://epoch.ai/benchmarks/simpleqa-verified,2026-12-24T21:44:35.951Z
+2026-12-18,Meta,Muse-Glimmer-1.5-30B_xhigh,12.5,%,false,https://epoch.ai/benchmarks/simpleqa-verified,2026-12-24T21:44:35.951Z
+2026-12-21,Anthropic,claude-opus-5-6_max,89.1,%,false,https://epoch.ai/benchmarks/simpleqa-verified,2026-12-24T21:44:35.951Z
+2026-12-21,OpenAI,gpt-ada_max,78.9,%,true,https://epoch.ai/benchmarks/simpleqa-verified,2026-12-24T21:44:35.951Z
