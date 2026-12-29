@@ -1,1 +1,23 @@
 date,lab,model_name,score,unit,is_frontier,source_url,retrieved_at
+2026-07-09,OpenAI,GPT-5.6 Sol,30.4,%,true,https://benchlm.ai/benchmarks/hle-diamond,2026-12-29T18:53:40.648Z
+2026-07-24,Anthropic,Claude Opus 5,38.1,%,true,https://benchlm.ai/benchmarks/hle-diamond,2026-12-29T18:53:40.648Z
+2026-09-01,Anthropic,Claude Fable 5.1,51.6,%,true,https://benchlm.ai/benchmarks/hle-diamond,2026-12-29T18:53:40.648Z
+2026-09-02,Google DeepMind,Gemini 3.8 Flash,33.3,%,true,https://benchlm.ai/benchmarks/hle-diamond,2026-12-29T18:53:40.648Z
+2026-09-02,Meta,Muse Spark 1.3,24.6,%,true,https://benchlm.ai/benchmarks/hle-diamond,2026-12-29T18:53:40.648Z
+2026-09-03,OpenAI,GPT-6 Astra,59.9,%,true,https://benchlm.ai/benchmarks/hle-diamond,2026-12-29T18:53:40.648Z
+2026-09-21,SpaceXAI,Grok 4.7,22.8,%,true,https://benchlm.ai/benchmarks/hle-diamond,2026-12-29T18:53:40.648Z
+2026-09-22,Anthropic,Claude Opus 5.5,54.6,%,true,https://benchlm.ai/benchmarks/hle-diamond,2026-12-29T18:53:40.648Z
+2026-09-22,OpenAI,GPT-6 Sol,32.8,%,false,https://benchlm.ai/benchmarks/hle-diamond,2026-12-29T18:53:40.648Z
+2026-09-28,Anthropic,Claude Sonnet 5.5,33.1,%,false,https://benchlm.ai/benchmarks/hle-diamond,2026-12-29T18:53:40.648Z
+2026-09-29,OpenAI,GPT-6.1 Sol,53.2,%,false,https://benchlm.ai/benchmarks/hle-diamond,2026-12-29T18:53:40.648Z
+2026-10-07,Anthropic,Claude Haiku 5.5,20.8,%,false,https://benchlm.ai/benchmarks/hle-diamond,2026-12-29T18:53:40.648Z
+2026-10-12,Meta,Muse Wonder,34.7,%,true,https://benchlm.ai/benchmarks/hle-diamond,2026-12-29T18:53:40.648Z
+2026-10-13,Google DeepMind,Gemini 4 Argon,56.9,%,true,https://benchlm.ai/benchmarks/hle-diamond,2026-12-29T18:53:40.648Z
+2026-10-15,Meta,Muse Spark Open,24.9,%,false,https://benchlm.ai/benchmarks/hle-diamond,2026-12-29T18:53:40.648Z
+2026-11-09,Anthropic,Claude Fable 5.2,74.3,%,true,https://benchlm.ai/benchmarks/hle-diamond,2026-12-29T18:53:40.648Z
+2026-11-10,Google DeepMind,Gemini 4 Carbon,63.6,%,true,https://benchlm.ai/benchmarks/hle-diamond,2026-12-29T18:53:40.648Z
+2026-11-12,Google DeepMind,Gemini 4 Hydrogen,52.6,%,false,https://benchlm.ai/benchmarks/hle-diamond,2026-12-29T18:53:40.648Z
+2026-11-17,OpenAI,GPT-6.2 Astra,66.6,%,true,https://benchlm.ai/benchmarks/hle-diamond,2026-12-29T18:53:40.648Z
+2026-11-18,Google DeepMind,Gemini 4 Neon,65.2,%,true,https://benchlm.ai/benchmarks/hle-diamond,2026-12-29T18:53:40.648Z
+2026-12-11,OpenAI,GPT-6.3 Astra,66.3,%,false,https://benchlm.ai/benchmarks/hle-diamond,2026-12-29T18:53:40.648Z
+2026-12-21,Anthropic,Claude Opus 5.6,74.1,%,false,https://benchlm.ai/benchmarks/hle-diamond,2026-12-29T18:53:40.648Z

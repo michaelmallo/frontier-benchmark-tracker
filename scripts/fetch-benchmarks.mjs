@@ -15,6 +15,13 @@ const FRONTIER_CACHE_PATH = path.join(BENCHMARKS_DIR, 'frontier-cache.json');
 
 const EPOCH_ZIP_URL = 'https://epoch.ai/data/benchmark_data.zip';
 const ARTIFICIAL_ANALYSIS_API_URL = 'https://artificialanalysis.ai/api/v2/language/models/free';
+const BENCHLM_BENCHMARK_MAP = {
+  "Humanity's Last Exam Diamond": {
+    url: 'https://benchlm.ai/benchmarks/hle-diamond',
+    unit: '%',
+    scaleMode: 'percent',
+  },
+};
 const TRACKED_LABS = ['OpenAI', 'Anthropic', 'Google DeepMind', 'Meta', 'SpaceXAI'];
 
 const CSV_HEADER = 'date,lab,model_name,score,unit,is_frontier,source_url,retrieved_at';
@@ -801,6 +808,175 @@ function evaluateSaturationStatus(row, points, thresholdCfg, unit) {
   };
 }
 
+function normalizeModelKey(name) {
+  return String(name || '')
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, ' ')
+    .trim();
+}
+
+function buildModelReleaseDateMap(epochFiles, aaModels) {
+  const dateByKey = new Map();
+
+  if (epochFiles['model_metadata.csv']) {
+    const rows = parseCsv(strFromU8(epochFiles['model_metadata.csv']));
+    for (const row of rows) {
+      const dt = normalizeDate(row['date']);
+      if (!dt) continue;
+      for (const candidate of [row['display_name'], row['model_group'], row['model_version']]) {
+        const key = normalizeModelKey(candidate);
+        if (key && !dateByKey.has(key)) {
+          dateByKey.set(key, dt);
+        }
+      }
+    }
+  }
+
+  for (const model of aaModels) {
+    const dt = normalizeDate(model?.release_date);
+    if (!dt) continue;
+    for (const candidate of [model?.name, model?.slug]) {
+      const key = normalizeModelKey(candidate);
+      if (key && !dateByKey.has(key)) {
+        dateByKey.set(key, dt);
+      }
+    }
+  }
+
+  return dateByKey;
+}
+
+/**
+ * Fetch benchmark leaderboard table from benchlm.ai (reads embedded Next.js
+ * __NEXT_DATA__ leaderboard table with an HTML <table> fallback).
+ */
+async function fetchBenchLmRows(url) {
+  const res = await fetch(url, {
+    headers: { 'User-Agent': 'frontier-benchmark-tracker/0.1 (+https://github.com)' },
+    cache: 'no-store',
+  });
+  if (!res.ok) {
+    throw new Error(`HTTP ${res.status} ${res.statusText}`);
+  }
+  const html = await res.text();
+
+  const nextDataMatch = html.match(
+    /<script id="__NEXT_DATA__" type="application\/json">([\s\S]*?)<\/script>/
+  );
+  if (nextDataMatch) {
+    const payload = JSON.parse(nextDataMatch[1]);
+    const leaderboard = payload?.props?.pageProps?.leaderboard;
+    if (Array.isArray(leaderboard) && leaderboard.length > 0) {
+      return leaderboard
+        .filter((row) => typeof row?.score === 'number' && Number.isFinite(row.score))
+        .map((row) => ({
+          model: String(row.model || row.sourceLabel || '').trim(),
+          slug: String(row.slug || '').trim(),
+          creator: String(row.creator || '').trim(),
+          score: row.score,
+          date: normalizeDate(row.releaseDate || row.date),
+        }));
+    }
+  }
+
+  // Fallback: parse HTML <table> rows directly
+  const tbodyMatch = html.match(/<tbody[^>]*>([\s\S]*?)<\/tbody>/i);
+  if (!tbodyMatch) return [];
+  const rows = [];
+  const trMatches = tbodyMatch[1].matchAll(/<tr[^>]*>([\s\S]*?)<\/tr>/gi);
+  for (const tr of trMatches) {
+    const rowHtml = tr[1];
+    const links = [...rowHtml.matchAll(/<a[^>]*>([^<]+)<\/a>/gi)].map((m) => m[1].trim());
+    const scoreMatch = rowHtml.match(/(\d+(?:\.\d+)?)\s*%/);
+    if (links.length >= 2 && scoreMatch) {
+      rows.push({
+        model: links[0],
+        slug: '',
+        creator: links[1],
+        score: Number(scoreMatch[1]),
+        date: null,
+      });
+    }
+  }
+  return rows;
+}
+
+function buildBenchLmFrontierSeries(benchLmRows, config, modelReleaseDates, retrievedAt) {
+  const parsed = [];
+  for (const row of benchLmRows) {
+    const lab = normalizeLab(row.creator);
+    if (!lab) continue;
+
+    const date =
+      row.date ||
+      modelReleaseDates.get(normalizeModelKey(row.model)) ||
+      modelReleaseDates.get(normalizeModelKey(row.slug)) ||
+      null;
+    if (!date) continue;
+
+    if (typeof row.score !== 'number' || !Number.isFinite(row.score)) continue;
+
+    parsed.push({
+      date,
+      lab,
+      model_name: row.model || 'Unknown Model',
+      rawScore: row.score,
+      source_url: config.url,
+    });
+  }
+
+  if (parsed.length === 0) return [];
+
+  let multiplyBy100 = false;
+  if (config.scaleMode === 'percent') {
+    const maxRaw = Math.max(...parsed.map((p) => p.rawScore));
+    if (maxRaw <= 1.01) {
+      multiplyBy100 = true;
+    }
+  }
+
+  const byLabDate = new Map();
+  for (const p of parsed) {
+    const score = multiplyBy100
+      ? Number((p.rawScore * 100).toFixed(2))
+      : Number(p.rawScore.toFixed(2));
+    const key = `${p.lab}__${p.date}`;
+    const existing = byLabDate.get(key);
+    if (!existing || score > existing.score) {
+      byLabDate.set(key, {
+        date: p.date,
+        lab: p.lab,
+        model_name: p.model_name,
+        score,
+        unit: config.unit,
+        source_url: p.source_url,
+        retrieved_at: retrievedAt,
+      });
+    }
+  }
+
+  const results = [];
+  for (const lab of TRACKED_LABS) {
+    const labPoints = [...byLabDate.values()]
+      .filter((p) => p.lab === lab)
+      .sort((a, b) => a.date.localeCompare(b.date));
+
+    let bestSoFar = -Infinity;
+    for (const point of labPoints) {
+      const isFrontier = point.score > bestSoFar;
+      if (isFrontier) {
+        bestSoFar = point.score;
+      }
+      results.push({
+        ...point,
+        is_frontier: isFrontier,
+      });
+    }
+  }
+
+  return results.sort((a, b) => a.date.localeCompare(b.date) || a.lab.localeCompare(b.lab));
+}
+
 async function main() {
   fs.mkdirSync(BENCHMARKS_DIR, { recursive: true });
   const retrievedAt = new Date().toISOString();
@@ -855,6 +1031,19 @@ async function main() {
     console.log('ARTIFICIAL_ANALYSIS_API_KEY not set; skipping Artificial Analysis API fetch.');
   }
 
+  const modelReleaseDates = buildModelReleaseDateMap(epochFiles, aaModels);
+  const benchLmCache = new Map();
+  for (const [benchName, cfg] of Object.entries(BENCHLM_BENCHMARK_MAP)) {
+    try {
+      console.log(`Fetching ${benchName} table from ${cfg.url}...`);
+      const rows = await fetchBenchLmRows(cfg.url);
+      benchLmCache.set(benchName, rows);
+      console.log(`Extracted ${rows.length} leaderboard rows from ${cfg.url}.`);
+    } catch (err) {
+      console.warn(`Warning: BenchLM fetch failed for ${benchName} (${err.message}).`);
+    }
+  }
+
   const manifestEntries = [];
   const frontierCacheSeries = {};
   let populatedCount = 0;
@@ -868,10 +1057,11 @@ async function main() {
     const csvPath = path.join(BENCHMARKS_DIR, csvFilename);
     const epochConfig = EPOCH_BENCHMARK_MAP[name];
     const aaConfig = ARTIFICIAL_ANALYSIS_BENCHMARK_MAP[name];
+    const benchLmConfig = BENCHLM_BENCHMARK_MAP[name];
 
     let points = [];
     let dataSource = null;
-    let unit = epochConfig?.unit || aaConfig?.unit || '%';
+    let unit = epochConfig?.unit || aaConfig?.unit || benchLmConfig?.unit || '%';
 
     const aaPoints =
       aaConfig && aaModels.length > 0
@@ -880,6 +1070,10 @@ async function main() {
     const epochPoints =
       epochConfig && epochFiles[epochConfig.file]
         ? buildFrontierSeries(parseCsv(strFromU8(epochFiles[epochConfig.file])), epochConfig, retrievedAt)
+        : [];
+    const benchLmPoints =
+      benchLmConfig && benchLmCache.has(name)
+        ? buildBenchLmFrontierSeries(benchLmCache.get(name), benchLmConfig, modelReleaseDates, retrievedAt)
         : [];
 
     if (aaConfig?.preferOverEpoch && aaPoints.length > 0) {
@@ -890,6 +1084,10 @@ async function main() {
       points = epochPoints;
       dataSource = `Epoch AI (${epochConfig.file})`;
       unit = epochConfig.unit;
+    } else if (benchLmPoints.length > 0) {
+      points = benchLmPoints;
+      dataSource = `BenchLM (${benchLmConfig.url})`;
+      unit = benchLmConfig.unit;
     } else if (aaPoints.length > 0) {
       points = aaPoints;
       dataSource = 'Artificial Analysis API v2';
