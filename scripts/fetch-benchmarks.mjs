@@ -224,20 +224,6 @@ const ARTIFICIAL_ANALYSIS_BENCHMARK_MAP = {
     sourceUrl: 'https://github.com/TIGER-AI-Lab/MMLU-Pro',
     preferOverEpoch: false,
   },
-  'AIME 2024': {
-    evalKeys: ['aime', 'aime_24', 'aime_2024'],
-    unit: '%',
-    scaleMode: 'percent',
-    sourceUrl: 'https://huggingface.co/datasets/HuggingFaceH4/aime_2024',
-    preferOverEpoch: false,
-  },
-  'AIME 2025': {
-    evalKeys: ['aime_25', 'aime_2025'],
-    unit: '%',
-    scaleMode: 'percent',
-    sourceUrl: 'https://huggingface.co/datasets/math-ai/aime25',
-    preferOverEpoch: false,
-  },
   'GPQA Diamond': {
     evalKeys: ['gpqa', 'gpqa_diamond'],
     unit: '%',
@@ -1154,9 +1140,27 @@ async function main() {
       points = mergeFrontierPointSets([epochPoints, benchLmPoints], unit);
       dataSource = `Epoch AI (${epochConfig.file}) + BenchLM (${benchLmConfig.url})`;
     } else if (epochPoints.length > 0) {
-      points = epochPoints;
-      dataSource = `Epoch AI (${epochConfig.file})`;
       unit = epochConfig.unit;
+      // Preserve any previously discovered local points (e.g. BenchLeader / BenchLM) alongside Epoch AI rows
+      const existingRows = fs.existsSync(csvPath)
+        ? parseCsv(fs.readFileSync(csvPath, 'utf-8'))
+            .map((r) => ({
+              date: r.date,
+              lab: r.lab,
+              model_name: r.model_name,
+              score: Number(r.score),
+              unit: r.unit || unit,
+              is_frontier: String(r.is_frontier).toLowerCase() === 'true',
+              source_url: r.source_url || '',
+              retrieved_at: r.retrieved_at || retrievedAt,
+            }))
+            .filter((p) => p.date && p.lab && Number.isFinite(p.score))
+        : [];
+      points =
+        existingRows.length > 0
+          ? mergeFrontierPointSets([existingRows, epochPoints], unit)
+          : epochPoints;
+      dataSource = `Epoch AI (${epochConfig.file})`;
     } else if (benchLmPoints.length > 0) {
       points = benchLmPoints;
       dataSource = `BenchLM (${benchLmConfig.url})`;

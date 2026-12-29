@@ -34,8 +34,6 @@ const BENCHLM_SLUG_HINTS = {
     'aa-omniscience-decision-non-hallucination',
   ],
   "Agents' Last Exam (ALE v1.1)": ['agentslastexam', 'agents-last-exam-linux', 'agentslastexamcli'],
-  'AIME 2024': ['aime2024', 'aime-2024'],
-  'AIME 2025': ['aime2025', 'aime-2025', 'aa-aime-2025'],
   'ARC-AGI-3': ['arcagi3', 'arc-agi-3'],
   'Artificial Analysis Agentic Index': ['aaagenticindex'],
   'Artificial Analysis Coding Index': ['aacodingindex'],
@@ -720,6 +718,56 @@ async function scrapeValsAiMmluPro() {
 }
 
 /**
+ * BenchLeader GDPval-AA v2.1 leaderboard: https://www.benchleader.com/benchmarks/aa_gdpval
+ * Extracts all model configurations from the Next.js RSC payload (`self.__next_f`).
+ */
+async function scrapeBenchLeaderGdpval() {
+  const pageUrl = 'https://www.benchleader.com/benchmarks/aa_gdpval';
+  const res = await fetch(pageUrl, {
+    headers: { 'User-Agent': 'frontier-benchmark-tracker/0.1 (+https://github.com)' },
+  });
+  if (!res.ok) return [];
+  const html = await res.text();
+  const chunks = [...html.matchAll(/self\.__next_f\.push\(\[1,"([\s\S]*?)"\]\)/g)]
+    .map((m) => {
+      try {
+        return JSON.parse(`"${m[1]}"`);
+      } catch {
+        return '';
+      }
+    })
+    .join('\n');
+
+  const rows = [];
+  const itemRegex =
+    /\{"id":"([^"]+)","modelId":"([^"]+)","name":"([^"]+)","developer":"([^"]+)"[^}]*?"effort":"([^"]*)"[^}]*?"value":(-?\d+(?:\.\d+)?)[^}]*?"extras":\{([^}]*)\}\}/g;
+
+  for (const m of chunks.matchAll(itemRegex)) {
+    const [, , modelId, name, developer, effort, valStr, extrasStr] = m;
+    const score = Number(valStr);
+    if (!Number.isFinite(score) || score < 0 || score > 100) continue;
+
+    const devNorm = /spacex[sa]i/i.test(developer) ? 'SpaceXAI' : developer;
+    const creator = normalizeLab(devNorm) || normalizeLab(name);
+    if (!creator) continue;
+
+    const dateMatch = extrasStr.match(/"Model released":"(\d{4}-\d{2}-\d{2})"/);
+    const date = dateMatch ? normalizeDate(dateMatch[1]) : null;
+    const displayModel = effort ? `${name} (${effort})` : name;
+
+    rows.push({
+      model: displayModel,
+      slug: modelId,
+      creator,
+      score: Math.round(score * 100) / 100,
+      date,
+      sourceUrl: pageUrl,
+    });
+  }
+  return rows;
+}
+
+/**
  * Dedicated authoritative connectors for specific benchmarks.
  * `replaceExisting: true` replaces existing CSV rows (used when transforming a metric).
  */
@@ -771,6 +819,17 @@ const CUSTOM_BENCHMARK_SOURCES = {
   CharXiv: {
     label: 'benchlm:charxiv',
     fetchRows: async () => (await scrapeBenchLm('charxiv')).rows,
+    replaceExisting: false,
+  },
+  'GDPval-AA v2.1': {
+    label: 'benchleader:aa_gdpval + benchlm:gdpvalaa',
+    fetchRows: async () => {
+      const [benchLeaderRows, benchLm] = await Promise.all([
+        scrapeBenchLeaderGdpval().catch(() => []),
+        scrapeBenchLm('gdpvalaa').catch(() => ({ rows: [] })),
+      ]);
+      return [...benchLeaderRows, ...(benchLm?.rows || [])];
+    },
     replaceExisting: false,
   },
 };
