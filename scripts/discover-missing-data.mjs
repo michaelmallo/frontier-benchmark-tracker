@@ -65,7 +65,6 @@ const BENCHLM_SLUG_HINTS = {
   'SpreadsheetBench 2': ['spreadsheetbench2', 'spreadsheetbench-2'],
   'SWE-Bench Pro': ['swe-bench-pro'],
   'SWE-bench Pro V2 Full': ['scale-swe-bench-pro-public-v2-full'],
-  'Tau-Cubed-Banking (tau-knowledge)': ['aatau3banking', 'tau3-bench'],
   'Tau-Squared-Bench': ['tau2-bench', 'tau-bench'],
   'Terminal-Bench Hard (AA)': ['terminal-bench-hard'],
   ZeroBench: ['zerobench'],
