@@ -793,6 +793,65 @@ async function scrapeAAItBench() {
 }
 
 /**
+ * Zapier AutomationBench 1.5.3 leaderboard: https://zapier.com/benchmarks
+ * Dynamically locates the Framer client bundle containing the 135-row v1.5.3 pass^5 dataset.
+ */
+async function scrapeAutomationBench() {
+  const pageUrl = 'https://zapier.com/benchmarks';
+  const headers = { 'User-Agent': 'frontier-benchmark-tracker/0.1 (+https://github.com)' };
+  const res = await fetch(pageUrl, { headers, cache: 'no-store' });
+  if (!res.ok) throw new Error(`AutomationBench HTTP ${res.status}`);
+  const html = await res.text();
+
+  const bundleUrls = [
+    ...new Set(
+      [...html.matchAll(/https:\/\/framerusercontent\.com\/sites\/[^"'\s]+\.mjs/g)].map(
+        (m) => m[0]
+      )
+    ),
+  ];
+
+  // Look for the bundle containing the 8-element v1.5.3 tuples:
+  // [rank, `Model Name`, `pass1%`, `pass^5%`, `pass@5%`, `$cost`, `mastery%`, toolCalls]
+  const tupleRegex =
+    /\[\d+,`([^`]+)`,`([0-9.]+)%`,`([0-9.]+)%`,`([0-9.]+)%`,`[^`]*`,`[^`]*`,[0-9.]+\]/g;
+
+  for (const bundleUrl of bundleUrls) {
+    const bRes = await fetch(bundleUrl, { headers });
+    if (!bRes.ok) continue;
+    const js = await bRes.text();
+    const matches = [...js.matchAll(tupleRegex)];
+    if (matches.length < 20) continue;
+
+    const rows = [];
+    for (const m of matches) {
+      const rawModel = m[1].replace(/[†‡*]+$/g, '').trim();
+      const pass5 = Number(m[3]);
+      if (!rawModel || !Number.isFinite(pass5) || pass5 < 0 || pass5 > 100) continue;
+
+      const creator = normalizeLab(rawModel);
+      if (!creator) continue;
+
+      const cleanSlug = rawModel
+        .replace(/\s*\([^)]*\)/g, '')
+        .replace(/\s+(?:max|xhigh|high|medium|low|minimal|none|thinking|reasoning)$/i, '')
+        .trim();
+
+      rows.push({
+        model: rawModel,
+        slug: cleanSlug,
+        creator,
+        score: pass5,
+        date: null,
+        sourceUrl: pageUrl,
+      });
+    }
+    if (rows.length > 0) return rows;
+  }
+  return [];
+}
+
+/**
  * BenchLeader GDPval-AA v2.1 leaderboard: https://www.benchleader.com/benchmarks/aa_gdpval
  * Extracts all model configurations from the Next.js RSC payload (`self.__next_f`).
  */
@@ -900,6 +959,11 @@ const CUSTOM_BENCHMARK_SOURCES = {
     label: 'artificialanalysis.ai/evaluations/itbench-aa',
     fetchRows: scrapeAAItBench,
     replaceExisting: false,
+  },
+  'AutomationBench 1.5.3 (Zapier)': {
+    label: 'zapier.com/benchmarks (v1.5.3 pass^5)',
+    fetchRows: scrapeAutomationBench,
+    replaceExisting: true,
   },
 };
 
