@@ -277,18 +277,11 @@ const ARTIFICIAL_ANALYSIS_BENCHMARK_MAP = {
     sourceUrl: 'https://artificialanalysis.ai/evaluations/artificial-analysis-intelligence-index',
     preferOverEpoch: true,
   },
-  'Artificial Analysis Coding Index': {
-    evalKeys: ['artificial_analysis_coding_index'],
+  'Artificial Analysis Engineering Index': {
+    evalKeys: ['engineering_index', 'artificial_analysis_engineering_index', 'engineering'],
     unit: 'Index',
     scaleMode: 'raw',
-    sourceUrl: 'https://artificialanalysis.ai/evaluations/artificial-analysis-coding-index',
-    preferOverEpoch: true,
-  },
-  'Artificial Analysis Agentic Index': {
-    evalKeys: ['artificial_analysis_agentic_index'],
-    unit: 'Index',
-    scaleMode: 'raw',
-    sourceUrl: 'https://artificialanalysis.ai/evaluations/artificial-analysis-agentic-index',
+    sourceUrl: 'https://artificialanalysis.ai/evaluations/engineering-index',
     preferOverEpoch: true,
   },
   'GDPval-AA v2.1': {
@@ -666,16 +659,23 @@ function buildArtificialAnalysisFrontierSeries(aaModels, config, retrievedAt) {
     const date = normalizeDate(model?.release_date);
     if (!date) continue;
 
-    const evals = model?.evaluations;
-    if (!evals || typeof evals !== 'object') continue;
+    const containers = [
+      model?.evaluations,
+      model?.capability_indexes,
+      model?.industry_indexes,
+      model,
+    ].filter((obj) => obj && typeof obj === 'object');
 
     let scoreVal = null;
-    for (const key of config.evalKeys) {
-      const val = evals[key];
-      if (typeof val === 'number' && Number.isFinite(val)) {
-        scoreVal = val;
-        break;
+    for (const container of containers) {
+      for (const key of config.evalKeys) {
+        const val = container[key];
+        if (typeof val === 'number' && Number.isFinite(val)) {
+          scoreVal = val;
+          break;
+        }
       }
+      if (scoreVal !== null) break;
     }
     if (scoreVal === null) continue;
 
@@ -899,9 +899,11 @@ async function main() {
       aaModels = aaResult.models;
       const evalKeySet = new Set();
       for (const m of aaModels) {
-        if (m?.evaluations && typeof m.evaluations === 'object') {
-          for (const [k, v] of Object.entries(m.evaluations)) {
-            if (typeof v === 'number' && Number.isFinite(v)) evalKeySet.add(k);
+        for (const container of [m?.evaluations, m?.capability_indexes, m?.industry_indexes]) {
+          if (container && typeof container === 'object') {
+            for (const [k, v] of Object.entries(container)) {
+              if (typeof v === 'number' && Number.isFinite(v)) evalKeySet.add(k);
+            }
           }
         }
       }
