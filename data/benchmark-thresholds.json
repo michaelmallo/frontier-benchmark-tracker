@@ -15,10 +15,6 @@
     "humanBaseline": 100,
     "humanBaselineSource": "ARC-AGI-3 human baseline"
   },
-  "BIG-Bench Hard (BBH)": {
-    "humanBaseline": 67.7,
-    "humanBaselineSource": "Suzgun et al. (2022) average human rater"
-  },
   "CharXiv": {
     "humanBaseline": 92.1,
     "humanBaselineSource": "CharXiv published human baseline"
@@ -31,17 +27,9 @@
     "humanBaseline": 69.7,
     "humanBaselineSource": "Rein et al. (2023) domain-PhD expert baseline"
   },
-  "MMLU": {
-    "humanBaseline": 89.8,
-    "humanBaselineSource": "Hendrycks et al. (2020) expert human accuracy"
-  },
   "OSWorld 2.1": {
     "humanBaseline": 72.4,
     "humanBaselineSource": "Xie et al. (2024) human performance"
-  },
-  "ScienceQA": {
-    "humanBaseline": 88.4,
-    "humanBaselineSource": "Lu et al. (2022) human accuracy"
   },
   "SimpleBench": {
     "humanBaseline": 83.7,
@@ -50,10 +38,6 @@
   "Terminal-Bench 4.1": {
     "humanBaseline": 84,
     "humanBaselineSource": "Terminal-Bench 4.1 human baseline"
-  },
-  "TriviaQA": {
-    "humanBaseline": 79.7,
-    "humanBaselineSource": "Joshi et al. (2017) human accuracy"
   },
   "Vending-Bench 2": {
     "humanBaseline": 844.05,

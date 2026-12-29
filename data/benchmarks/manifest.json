@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-29T20:56:47.698Z",
+  "generatedAt": "2026-12-29T21:04:57.391Z",
   "trackedLabs": [
     "OpenAI",
     "Anthropic",
@@ -8,7 +8,7 @@
     "SpaceXAI"
   ],
   "globalDateRange": {
-    "minDate": "2019-11-05",
+    "minDate": "2023-03-14",
     "maxDate": "2026-12-21"
   },
   "attribution": {
@@ -16,11 +16,11 @@
     "artificialAnalysis": "Artificial Analysis benchmark evaluations sourced via Artificial Analysis API v2 (https://artificialanalysis.ai/)."
   },
   "summary": {
-    "totalBenchmarks": 63,
-    "saturatedCount": 30,
-    "unsaturatedCount": 33,
-    "benchmarksWithData": 63,
-    "totalDataPoints": 1706
+    "totalBenchmarks": 57,
+    "saturatedCount": 25,
+    "unsaturatedCount": 32,
+    "benchmarksWithData": 57,
+    "totalDataPoints": 1615
   },
   "benchmarks": [
     {
@@ -54,7 +54,7 @@
         "SpaceXAI",
         "Meta"
       ],
-      "lastUpdated": "2026-12-29T20:56:47.698Z"
+      "lastUpdated": "2026-12-29T21:04:57.391Z"
     },
     {
       "name": "AIME 2024",
@@ -87,7 +87,7 @@
         "SpaceXAI",
         "Google DeepMind"
       ],
-      "lastUpdated": "2026-12-29T20:56:47.698Z"
+      "lastUpdated": "2026-12-29T21:04:57.391Z"
     },
     {
       "name": "AIME 2025",
@@ -118,7 +118,7 @@
         "OpenAI",
         "Anthropic"
       ],
-      "lastUpdated": "2026-12-29T20:56:47.698Z"
+      "lastUpdated": "2026-12-29T21:04:57.391Z"
     },
     {
       "name": "ARC-AGI-1",
@@ -151,7 +151,7 @@
         "Meta",
         "SpaceXAI"
       ],
-      "lastUpdated": "2026-12-29T20:56:47.698Z"
+      "lastUpdated": "2026-12-29T21:04:57.391Z"
     },
     {
       "name": "ARC-AGI-2",
@@ -184,70 +184,7 @@
         "Meta",
         "SpaceXAI"
       ],
-      "lastUpdated": "2026-12-29T20:56:47.698Z"
-    },
-    {
-      "name": "ARC-Challenge",
-      "slug": "arc-challenge",
-      "status": "Saturated",
-      "category": "General Knowledge & NLU",
-      "creator": "Allen Institute for AI (AI2)",
-      "releaseDate": "2018-03-14",
-      "saturationDate": "2024-07-23",
-      "saturationCriterion": "max-score-90",
-      "thresholdLine": {
-        "type": "max-score-90",
-        "value": 90,
-        "label": "Saturation (90%)"
-      },
-      "minScore": 0,
-      "maxScore": 100,
-      "description": "The harder subset of AllenAI's AI2 Reasoning Challenge consisting of grade-school multiple-choice science questions that simple retrieval and co-occurrence methods fail to answer.",
-      "website": "https://huggingface.co/datasets/allenai/ai2_arc",
-      "csvPath": "data/benchmarks/arc-challenge.csv",
-      "unit": "%",
-      "dataAvailable": true,
-      "dataSource": "Epoch AI (arc_ai2_external.csv)",
-      "pointCount": 12,
-      "frontierPointCount": 11,
-      "labsPresent": [
-        "OpenAI",
-        "Google DeepMind",
-        "Meta",
-        "Anthropic"
-      ],
-      "lastUpdated": "2026-12-29T20:56:47.698Z"
-    },
-    {
-      "name": "BIG-Bench Hard (BBH)",
-      "slug": "big-bench-hard-bbh",
-      "status": "Saturated",
-      "category": "Reasoning & Commonsense",
-      "creator": "Google Research",
-      "releaseDate": "2022-10-17",
-      "saturationDate": "2023-06-13",
-      "saturationCriterion": "human-baseline",
-      "thresholdLine": {
-        "type": "human-baseline",
-        "value": 67.7,
-        "label": "Human baseline (67.7%)"
-      },
-      "minScore": 0,
-      "maxScore": 100,
-      "description": "Subset of 23 challenging algorithmic, logical, and linguistic tasks from Google's BIG-Bench where early LLMs fell below average human raters and chain-of-thought prompting proved critical. Human baseline: 67.7%.",
-      "website": "https://github.com/suzgunmirac/BIG-Bench-Hard",
-      "csvPath": "data/benchmarks/big-bench-hard-bbh.csv",
-      "unit": "%",
-      "dataAvailable": true,
-      "dataSource": "Epoch AI (bbh_external.csv)",
-      "pointCount": 7,
-      "frontierPointCount": 6,
-      "labsPresent": [
-        "Meta",
-        "OpenAI",
-        "Google DeepMind"
-      ],
-      "lastUpdated": "2026-12-29T20:56:47.698Z"
+      "lastUpdated": "2026-12-29T21:04:57.391Z"
     },
     {
       "name": "BrowseComp",
@@ -277,7 +214,7 @@
         "OpenAI",
         "Anthropic"
       ],
-      "lastUpdated": "2026-12-29T20:56:47.698Z"
+      "lastUpdated": "2026-12-29T21:04:57.391Z"
     },
     {
       "name": "CharXiv",
@@ -310,7 +247,7 @@
         "SpaceXAI",
         "Meta"
       ],
-      "lastUpdated": "2026-12-29T20:56:47.698Z"
+      "lastUpdated": "2026-12-29T21:04:57.391Z"
     },
     {
       "name": "CyberGym",
@@ -343,7 +280,7 @@
         "Meta",
         "SpaceXAI"
       ],
-      "lastUpdated": "2026-12-29T20:56:47.698Z"
+      "lastUpdated": "2026-12-29T21:04:57.391Z"
     },
     {
       "name": "FrontierMath v2 Tiers 1-4",
@@ -376,7 +313,7 @@
         "SpaceXAI",
         "Meta"
       ],
-      "lastUpdated": "2026-12-29T20:56:47.698Z"
+      "lastUpdated": "2026-12-29T21:04:57.391Z"
     },
     {
       "name": "GPQA Diamond",
@@ -409,7 +346,7 @@
         "Google DeepMind",
         "SpaceXAI"
       ],
-      "lastUpdated": "2026-12-29T20:56:47.698Z"
+      "lastUpdated": "2026-12-29T21:04:57.391Z"
     },
     {
       "name": "GraphWalks BFS 256K-1M",
@@ -440,39 +377,7 @@
         "OpenAI",
         "Google DeepMind"
       ],
-      "lastUpdated": "2026-12-29T20:56:47.698Z"
-    },
-    {
-      "name": "GSM8K",
-      "slug": "gsm8k",
-      "status": "Saturated",
-      "category": "Mathematics & Formal Proof",
-      "creator": "OpenAI",
-      "releaseDate": "2021-10-27",
-      "saturationDate": "2023-03-14",
-      "saturationCriterion": "max-score-90",
-      "thresholdLine": {
-        "type": "max-score-90",
-        "value": 90,
-        "label": "Saturation (90%)"
-      },
-      "minScore": 0,
-      "maxScore": 100,
-      "description": "OpenAI dataset of 8,500 linguistically diverse grade-school math word problems requiring 2 to 8 steps of elementary arithmetic reasoning.",
-      "website": "https://github.com/openai/grade-school-math",
-      "csvPath": "data/benchmarks/gsm8k.csv",
-      "unit": "%",
-      "dataAvailable": true,
-      "dataSource": "Epoch AI (gsm8k_external.csv)",
-      "pointCount": 15,
-      "frontierPointCount": 11,
-      "labsPresent": [
-        "OpenAI",
-        "Google DeepMind",
-        "Meta",
-        "Anthropic"
-      ],
-      "lastUpdated": "2026-12-29T20:56:47.698Z"
+      "lastUpdated": "2026-12-29T21:04:57.391Z"
     },
     {
       "name": "HumanEval",
@@ -504,7 +409,7 @@
         "SpaceXAI",
         "Anthropic"
       ],
-      "lastUpdated": "2026-12-29T20:56:47.698Z"
+      "lastUpdated": "2026-12-29T21:04:57.391Z"
     },
     {
       "name": "MATH / MATH-500",
@@ -537,7 +442,7 @@
         "Google DeepMind",
         "SpaceXAI"
       ],
-      "lastUpdated": "2026-12-29T20:56:47.698Z"
+      "lastUpdated": "2026-12-29T21:04:57.391Z"
     },
     {
       "name": "MedQA (USMLE)",
@@ -569,39 +474,7 @@
         "Google DeepMind",
         "SpaceXAI"
       ],
-      "lastUpdated": "2026-12-29T20:56:47.698Z"
-    },
-    {
-      "name": "MMLU",
-      "slug": "mmlu",
-      "status": "Unsaturated",
-      "category": "General Knowledge & NLU",
-      "creator": "UC Berkeley (Hendrycks et al.)",
-      "releaseDate": "2020-09-07",
-      "saturationDate": null,
-      "saturationCriterion": "human-baseline",
-      "thresholdLine": {
-        "type": "human-baseline",
-        "value": 89.8,
-        "label": "Human baseline (89.8%)"
-      },
-      "minScore": 0,
-      "maxScore": 100,
-      "description": "Massive Multitask Language Understanding benchmark spanning 57 academic and professional subjects from elementary to advanced levels via four-option multiple-choice questions. Human baseline: 89.8%.",
-      "website": "https://github.com/hendrycks/test",
-      "csvPath": "data/benchmarks/mmlu.csv",
-      "unit": "%",
-      "dataAvailable": true,
-      "dataSource": "Epoch AI (mmlu_external.csv)",
-      "pointCount": 36,
-      "frontierPointCount": 21,
-      "labsPresent": [
-        "Google DeepMind",
-        "OpenAI",
-        "Meta",
-        "Anthropic"
-      ],
-      "lastUpdated": "2026-12-29T20:56:47.698Z"
+      "lastUpdated": "2026-12-29T21:04:57.391Z"
     },
     {
       "name": "MMLU-Pro",
@@ -633,7 +506,7 @@
         "Anthropic",
         "Google DeepMind"
       ],
-      "lastUpdated": "2026-12-29T20:56:47.698Z"
+      "lastUpdated": "2026-12-29T21:04:57.391Z"
     },
     {
       "name": "ProofBench",
@@ -666,39 +539,7 @@
         "SpaceXAI",
         "Meta"
       ],
-      "lastUpdated": "2026-12-29T20:56:47.698Z"
-    },
-    {
-      "name": "ScienceQA",
-      "slug": "scienceqa",
-      "status": "Saturated",
-      "category": "Science & Medicine",
-      "creator": "UCLA & Allen Institute for AI (AI2)",
-      "releaseDate": "2022-09-20",
-      "saturationDate": "2024-05-13",
-      "saturationCriterion": "human-baseline",
-      "thresholdLine": {
-        "type": "human-baseline",
-        "value": 88.4,
-        "label": "Human baseline (88.4%)"
-      },
-      "minScore": 0,
-      "maxScore": 100,
-      "description": "Multimodal benchmark of ~21,000 elementary and high school science questions spanning natural, social, and language sciences with annotated lectures and explanations. Human baseline: 88.4%.",
-      "website": "https://scienceqa.github.io/",
-      "csvPath": "data/benchmarks/scienceqa.csv",
-      "unit": "%",
-      "dataAvailable": true,
-      "dataSource": "Epoch AI (science_qa_external.csv)",
-      "pointCount": 6,
-      "frontierPointCount": 6,
-      "labsPresent": [
-        "OpenAI",
-        "Meta",
-        "Google DeepMind",
-        "Anthropic"
-      ],
-      "lastUpdated": "2026-12-29T20:56:47.698Z"
+      "lastUpdated": "2026-12-29T21:04:57.391Z"
     },
     {
       "name": "SimpleBench",
@@ -731,7 +572,7 @@
         "Google DeepMind",
         "SpaceXAI"
       ],
-      "lastUpdated": "2026-12-29T20:56:47.698Z"
+      "lastUpdated": "2026-12-29T21:04:57.391Z"
     },
     {
       "name": "SimpleQA Verified",
@@ -764,7 +605,7 @@
         "SpaceXAI",
         "Meta"
       ],
-      "lastUpdated": "2026-12-29T20:56:47.698Z"
+      "lastUpdated": "2026-12-29T21:04:57.391Z"
     },
     {
       "name": "SWE-bench Pro V2 Full",
@@ -796,7 +637,7 @@
         "Google DeepMind",
         "Meta"
       ],
-      "lastUpdated": "2026-12-29T20:56:47.698Z"
+      "lastUpdated": "2026-12-29T21:04:57.391Z"
     },
     {
       "name": "SWE-bench Verified",
@@ -827,7 +668,7 @@
         "Anthropic",
         "Google DeepMind"
       ],
-      "lastUpdated": "2026-12-29T20:56:47.698Z"
+      "lastUpdated": "2026-12-29T21:04:57.391Z"
     },
     {
       "name": "Tau-Squared-Bench",
@@ -860,39 +701,7 @@
         "Google DeepMind",
         "SpaceXAI"
       ],
-      "lastUpdated": "2026-12-29T20:56:47.698Z"
-    },
-    {
-      "name": "TriviaQA",
-      "slug": "triviaqa",
-      "status": "Saturated",
-      "category": "General Knowledge & NLU",
-      "creator": "University of Washington",
-      "releaseDate": "2017-05-10",
-      "saturationDate": "2022-04-04",
-      "saturationCriterion": "human-baseline",
-      "thresholdLine": {
-        "type": "human-baseline",
-        "value": 79.7,
-        "label": "Human baseline (79.7%)"
-      },
-      "minScore": 0,
-      "maxScore": 100,
-      "description": "University of Washington reading comprehension and open-domain QA benchmark containing ~95,000 trivia-authored question-answer pairs paired with evidence documents. Human baseline: 79.7%.",
-      "website": "https://nlp.cs.washington.edu/triviaqa/",
-      "csvPath": "data/benchmarks/triviaqa.csv",
-      "unit": "%",
-      "dataAvailable": true,
-      "dataSource": "Epoch AI (trivia_qa_external.csv)",
-      "pointCount": 15,
-      "frontierPointCount": 10,
-      "labsPresent": [
-        "Google DeepMind",
-        "OpenAI",
-        "Meta",
-        "Anthropic"
-      ],
-      "lastUpdated": "2026-12-29T20:56:47.698Z"
+      "lastUpdated": "2026-12-29T21:04:57.391Z"
     },
     {
       "name": "AA ITBench (IBM Research / AA)",
@@ -924,7 +733,7 @@
         "OpenAI",
         "SpaceXAI"
       ],
-      "lastUpdated": "2026-12-29T20:56:47.698Z"
+      "lastUpdated": "2026-12-29T21:04:57.391Z"
     },
     {
       "name": "AA-Briefcase v1.1",
@@ -955,7 +764,7 @@
         "OpenAI",
         "Google DeepMind"
       ],
-      "lastUpdated": "2026-12-29T20:56:47.698Z"
+      "lastUpdated": "2026-12-29T21:04:57.391Z"
     },
     {
       "name": "AA-LCR v1.1 (Long Context Reasoning)",
@@ -988,7 +797,7 @@
         "Meta",
         "Google DeepMind"
       ],
-      "lastUpdated": "2026-12-29T20:56:47.698Z"
+      "lastUpdated": "2026-12-29T21:04:57.391Z"
     },
     {
       "name": "AA-Omniscience v1.1",
@@ -1021,7 +830,7 @@
         "SpaceXAI",
         "Meta"
       ],
-      "lastUpdated": "2026-12-29T20:56:47.698Z"
+      "lastUpdated": "2026-12-29T21:04:57.391Z"
     },
     {
       "name": "Agents' Last Exam (ALE v1.1)",
@@ -1051,7 +860,7 @@
         "Google DeepMind",
         "OpenAI"
       ],
-      "lastUpdated": "2026-12-29T20:56:47.698Z"
+      "lastUpdated": "2026-12-29T21:04:57.391Z"
     },
     {
       "name": "ARC-AGI-3",
@@ -1084,7 +893,7 @@
         "OpenAI",
         "Meta"
       ],
-      "lastUpdated": "2026-12-29T20:56:47.698Z"
+      "lastUpdated": "2026-12-29T21:04:57.391Z"
     },
     {
       "name": "Artificial Analysis Agentic Index",
@@ -1117,7 +926,7 @@
         "Anthropic",
         "SpaceXAI"
       ],
-      "lastUpdated": "2026-12-29T20:56:47.698Z"
+      "lastUpdated": "2026-12-29T21:04:57.391Z"
     },
     {
       "name": "Artificial Analysis Coding Index",
@@ -1150,7 +959,7 @@
         "Meta",
         "SpaceXAI"
       ],
-      "lastUpdated": "2026-12-29T20:56:47.698Z"
+      "lastUpdated": "2026-12-29T21:04:57.391Z"
     },
     {
       "name": "Artificial Analysis Engineering Index",
@@ -1183,7 +992,7 @@
         "OpenAI",
         "Google DeepMind"
       ],
-      "lastUpdated": "2026-12-29T20:56:47.698Z"
+      "lastUpdated": "2026-12-29T21:04:57.391Z"
     },
     {
       "name": "Artificial Analysis Intelligence Index",
@@ -1216,7 +1025,7 @@
         "OpenAI",
         "Google DeepMind"
       ],
-      "lastUpdated": "2026-12-29T20:56:47.698Z"
+      "lastUpdated": "2026-12-29T21:04:57.391Z"
     },
     {
       "name": "AutomationBench 1.5.3 (Zapier)",
@@ -1248,7 +1057,7 @@
         "Meta",
         "OpenAI"
       ],
-      "lastUpdated": "2026-12-29T20:56:47.698Z"
+      "lastUpdated": "2026-12-29T21:04:57.391Z"
     },
     {
       "name": "ClockBench",
@@ -1281,7 +1090,7 @@
         "SpaceXAI",
         "Meta"
       ],
-      "lastUpdated": "2026-12-29T20:56:47.698Z"
+      "lastUpdated": "2026-12-29T21:04:57.391Z"
     },
     {
       "name": "CritPt (Critical Point Physics)",
@@ -1314,7 +1123,7 @@
         "Google DeepMind",
         "SpaceXAI"
       ],
-      "lastUpdated": "2026-12-29T20:56:47.698Z"
+      "lastUpdated": "2026-12-29T21:04:57.391Z"
     },
     {
       "name": "DeepSWE",
@@ -1347,7 +1156,7 @@
         "SpaceXAI",
         "Meta"
       ],
-      "lastUpdated": "2026-12-29T20:56:47.698Z"
+      "lastUpdated": "2026-12-29T21:04:57.391Z"
     },
     {
       "name": "EnigmaEval",
@@ -1379,7 +1188,7 @@
         "OpenAI",
         "Google DeepMind"
       ],
-      "lastUpdated": "2026-12-29T20:56:47.698Z"
+      "lastUpdated": "2026-12-29T21:04:57.391Z"
     },
     {
       "name": "ERQA",
@@ -1412,7 +1221,7 @@
         "SpaceXAI",
         "Meta"
       ],
-      "lastUpdated": "2026-12-29T20:56:47.698Z"
+      "lastUpdated": "2026-12-29T21:04:57.391Z"
     },
     {
       "name": "FrontierMath Erdos",
@@ -1444,7 +1253,7 @@
         "Google DeepMind",
         "SpaceXAI"
       ],
-      "lastUpdated": "2026-12-29T20:56:47.698Z"
+      "lastUpdated": "2026-12-29T21:04:57.391Z"
     },
     {
       "name": "GDPval-AA v2.1",
@@ -1476,7 +1285,7 @@
         "SpaceXAI",
         "Anthropic"
       ],
-      "lastUpdated": "2026-12-29T20:56:47.698Z"
+      "lastUpdated": "2026-12-29T21:04:57.391Z"
     },
     {
       "name": "Humanity's Last Exam (HLE)",
@@ -1508,7 +1317,7 @@
         "OpenAI",
         "Meta"
       ],
-      "lastUpdated": "2026-12-29T20:56:47.698Z"
+      "lastUpdated": "2026-12-29T21:04:57.391Z"
     },
     {
       "name": "Humanity's Last Exam Diamond",
@@ -1541,7 +1350,7 @@
         "Meta",
         "SpaceXAI"
       ],
-      "lastUpdated": "2026-12-29T20:56:47.698Z"
+      "lastUpdated": "2026-12-29T21:04:57.391Z"
     },
     {
       "name": "LongBench v2",
@@ -1573,7 +1382,7 @@
         "Anthropic",
         "Google DeepMind"
       ],
-      "lastUpdated": "2026-12-29T20:56:47.698Z"
+      "lastUpdated": "2026-12-29T21:04:57.391Z"
     },
     {
       "name": "MCP Atlas",
@@ -1605,7 +1414,7 @@
         "Google DeepMind",
         "Meta"
       ],
-      "lastUpdated": "2026-12-29T20:56:47.698Z"
+      "lastUpdated": "2026-12-29T21:04:57.391Z"
     },
     {
       "name": "MindCube",
@@ -1635,7 +1444,7 @@
         "Google DeepMind",
         "Anthropic"
       ],
-      "lastUpdated": "2026-12-29T20:56:47.698Z"
+      "lastUpdated": "2026-12-29T21:04:57.391Z"
     },
     {
       "name": "MLE-bench (Full 75 Kaggle Tasks)",
@@ -1667,7 +1476,7 @@
         "OpenAI",
         "Google DeepMind"
       ],
-      "lastUpdated": "2026-12-29T20:56:47.698Z"
+      "lastUpdated": "2026-12-29T21:04:57.391Z"
     },
     {
       "name": "NL2Repo",
@@ -1696,7 +1505,7 @@
       "labsPresent": [
         "Anthropic"
       ],
-      "lastUpdated": "2026-12-29T20:56:47.698Z"
+      "lastUpdated": "2026-12-29T21:04:57.391Z"
     },
     {
       "name": "OSWorld 2.1",
@@ -1727,7 +1536,7 @@
         "OpenAI",
         "Meta"
       ],
-      "lastUpdated": "2026-12-29T20:56:47.698Z"
+      "lastUpdated": "2026-12-29T21:04:57.391Z"
     },
     {
       "name": "ProgramBench",
@@ -1759,7 +1568,7 @@
         "Google DeepMind",
         "Meta"
       ],
-      "lastUpdated": "2026-12-29T20:56:47.698Z"
+      "lastUpdated": "2026-12-29T21:04:57.391Z"
     },
     {
       "name": "Remote Labor Index (RLI)",
@@ -1790,7 +1599,7 @@
         "OpenAI",
         "Anthropic"
       ],
-      "lastUpdated": "2026-12-29T20:56:47.698Z"
+      "lastUpdated": "2026-12-29T21:04:57.391Z"
     },
     {
       "name": "SciCode",
@@ -1823,7 +1632,7 @@
         "Google DeepMind",
         "SpaceXAI"
       ],
-      "lastUpdated": "2026-12-29T20:56:47.698Z"
+      "lastUpdated": "2026-12-29T21:04:57.391Z"
     },
     {
       "name": "SlopCodeBench",
@@ -1853,7 +1662,7 @@
         "OpenAI",
         "Anthropic"
       ],
-      "lastUpdated": "2026-12-29T20:56:47.698Z"
+      "lastUpdated": "2026-12-29T21:04:57.391Z"
     },
     {
       "name": "SpreadsheetBench 2",
@@ -1886,7 +1695,7 @@
         "Meta",
         "SpaceXAI"
       ],
-      "lastUpdated": "2026-12-29T20:56:47.698Z"
+      "lastUpdated": "2026-12-29T21:04:57.391Z"
     },
     {
       "name": "SWE-Bench Pro",
@@ -1919,7 +1728,7 @@
         "Meta",
         "Google DeepMind"
       ],
-      "lastUpdated": "2026-12-29T20:56:47.698Z"
+      "lastUpdated": "2026-12-29T21:04:57.391Z"
     },
     {
       "name": "Terminal-Bench 4.1",
@@ -1951,7 +1760,7 @@
         "Anthropic",
         "OpenAI"
       ],
-      "lastUpdated": "2026-12-29T20:56:47.698Z"
+      "lastUpdated": "2026-12-29T21:04:57.391Z"
     },
     {
       "name": "Terminal-Bench Hard (AA)",
@@ -1983,7 +1792,7 @@
         "Google DeepMind",
         "Meta"
       ],
-      "lastUpdated": "2026-12-29T20:56:47.698Z"
+      "lastUpdated": "2026-12-29T21:04:57.391Z"
     },
     {
       "name": "Vending-Bench 2",
@@ -2016,7 +1825,7 @@
         "SpaceXAI",
         "Meta"
       ],
-      "lastUpdated": "2026-12-29T20:56:47.698Z"
+      "lastUpdated": "2026-12-29T21:04:57.391Z"
     },
     {
       "name": "ZeroBench",
@@ -2049,7 +1858,7 @@
         "Meta",
         "SpaceXAI"
       ],
-      "lastUpdated": "2026-12-29T20:56:47.698Z"
+      "lastUpdated": "2026-12-29T21:04:57.391Z"
     }
   ]
 }
