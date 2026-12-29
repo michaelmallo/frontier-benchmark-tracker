@@ -1,6 +1,6 @@
 import { useMemo, useRef, useState } from 'react';
 import { LABS, LAB_MAP } from '../lib/labs';
-import type { BenchmarkDataPoint, LabName } from '../types';
+import type { BenchmarkDataPoint, LabName, ThresholdLine } from '../types';
 
 interface BenchmarkChartProps {
   benchmarkName: string;
@@ -8,6 +8,7 @@ interface BenchmarkChartProps {
   unit: string;
   activeLabs: Set<LabName>;
   saturationDate: string | null;
+  thresholdLine?: ThresholdLine | null;
 }
 
 const CHART_WIDTH = 640;
@@ -117,6 +118,7 @@ export function BenchmarkChart({
   unit,
   activeLabs,
   saturationDate,
+  thresholdLine,
 }: BenchmarkChartProps) {
   const [hovered, setHovered] = useState<BenchmarkDataPoint | null>(null);
   const svgRef = useRef<SVGSVGElement | null>(null);
@@ -153,6 +155,9 @@ export function BenchmarkChart({
     }
 
     const scores = frontierPoints.map((p) => p.score);
+    if (thresholdLine && Number.isFinite(thresholdLine.value)) {
+      scores.push(thresholdLine.value);
+    }
     let sMin = Math.min(...scores);
     let sMax = Math.max(...scores);
 
@@ -197,7 +202,7 @@ export function BenchmarkChart({
       yTicks: computedYTicks,
       xTicks: computedXTicks,
     };
-  }, [frontierPoints, unit]);
+  }, [frontierPoints, unit, thresholdLine]);
 
   if (frontierPoints.length === 0) {
     return (
@@ -303,6 +308,32 @@ export function BenchmarkChart({
             </g>
           );
         })}
+
+        {/* Horizontal human-baseline or estimated-saturation reference line */}
+        {thresholdLine && Number.isFinite(thresholdLine.value) && (() => {
+          const ty = yScale(thresholdLine.value);
+          const placeBelow = ty < PAD_TOP + 16;
+          return (
+            <g className={`chart-threshold-marker ${thresholdLine.type}`}>
+              <line
+                x1={PAD_LEFT}
+                y1={ty}
+                x2={CHART_WIDTH - PAD_RIGHT}
+                y2={ty}
+                strokeDasharray="6 4"
+                className="chart-threshold-line"
+              />
+              <text
+                x={CHART_WIDTH - PAD_RIGHT - 4}
+                y={placeBelow ? ty + 13 : ty - 5}
+                textAnchor="end"
+                className="chart-threshold-label"
+              >
+                {thresholdLine.label}
+              </text>
+            </g>
+          );
+        })()}
 
         {/* Saturation reference line */}
         {showSatLine && satTs !== null && (

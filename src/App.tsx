@@ -5,6 +5,7 @@ import {
   Layers,
   CheckCircle2,
   Flame,
+  Scale,
   Database,
   SlidersHorizontal,
   ChevronDown,
@@ -233,6 +234,12 @@ export function App() {
               <Flame size={15} aria-hidden="true" />
               <strong>{manifest.summary.unsaturatedCount}</strong> Unsaturated
             </div>
+            {(manifest.summary.relativeCount ?? 0) > 0 && (
+              <div className="stat-pill">
+                <Scale size={15} aria-hidden="true" />
+                <strong>{manifest.summary.relativeCount}</strong> Relative (Elo)
+              </div>
+            )}
             <div className="stat-pill">
               <Database size={15} aria-hidden="true" />
               <strong>{manifest.summary.benchmarksWithData}</strong> Live Plots (
@@ -304,7 +311,7 @@ export function App() {
         >
           <div className="controls-inner">
             <div className="filter-group" role="group" aria-label="Benchmark saturation status">
-              {(['All', 'Unsaturated', 'Saturated'] as StatusFilter[]).map((status) => (
+              {(['All', 'Unsaturated', 'Saturated', 'Relative'] as StatusFilter[]).map((status) => (
                 <button
                   key={status}
                   type="button"
@@ -312,7 +319,7 @@ export function App() {
                   aria-pressed={statusFilter === status}
                   onClick={() => setStatusFilter(status)}
                 >
-                  {status}
+                  {status === 'Relative' ? 'Relative (Elo)' : status}
                 </button>
               ))}
             </div>
@@ -400,7 +407,8 @@ export function App() {
 
               {filteredGrouped.map((group) => {
                 const satCount = group.items.filter((i) => i.status === 'Saturated').length;
-                const unsatCount = group.items.length - satCount;
+                const relCount = group.items.filter((i) => i.status === 'Relative').length;
+                const unsatCount = group.items.length - satCount - relCount;
                 return (
                   <section
                     key={group.categoryName}
@@ -418,6 +426,9 @@ export function App() {
                           )}
                           {satCount > 0 && (
                             <span className="cat-count-badge sat">{satCount} saturated</span>
+                          )}
+                          {relCount > 0 && (
+                            <span className="cat-count-badge rel">{relCount} relative</span>
                           )}
                         </div>
                       </div>

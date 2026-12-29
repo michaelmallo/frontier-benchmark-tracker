@@ -9,6 +9,7 @@ const ROOT_DIR = path.resolve(__dirname, '..');
 const DATA_DIR = path.join(ROOT_DIR, 'data');
 const BENCHMARKS_DIR = path.join(DATA_DIR, 'benchmarks');
 const CATALOG_CSV_PATH = path.join(DATA_DIR, 'ai_benchmarks_saturated_vs_unsaturated_2026.csv');
+const THRESHOLDS_PATH = path.join(DATA_DIR, 'benchmark-thresholds.json');
 const MANIFEST_PATH = path.join(BENCHMARKS_DIR, 'manifest.json');
 const FRONTIER_CACHE_PATH = path.join(BENCHMARKS_DIR, 'frontier-cache.json');
 
@@ -737,12 +738,140 @@ function buildArtificialAnalysisFrontierSeries(aaModels, config, retrievedAt) {
   return results.sort((a, b) => a.date.localeCompare(b.date) || a.lab.localeCompare(b.lab));
 }
 
+function formatThresholdValue(value, unit) {
+  if (unit === '%') return `${value}%`;
+  if (unit === 'USD') {
+    return new Intl.NumberFormat('en-US', {
+      style: 'currency',
+      currency: 'USD',
+      maximumFractionDigits: 2,
+    }).format(value);
+  }
+  return `${value} ${unit}`.trim();
+}
+
+/**
+ * Evaluate benchmark saturation status according to priority-ordered criteria:
+ * 1. Relative (Elo rating) -> 'Relative'
+ * 2. Published/known human baseline -> saturated if any tracked model >= humanBaseline
+ * 3. Published/known/estimated saturation score -> saturated if any tracked model >= estimatedSaturation
+ * 4. 95% of maximum possible score -> saturated if any tracked model >= 0.95 * maxScore
+ */
+function evaluateSaturationStatus(row, points, thresholdCfg, unit) {
+  const cfg = thresholdCfg || {};
+  const catalogStatus = row['Status'];
+  const catalogSatDate = row['Saturation Date'] || null;
+
+  // Priority 1: Relative Elo benchmark
+  if (cfg.isRelativeElo || unit === 'Elo') {
+    return {
+      status: 'Relative',
+      saturationDate: null,
+      saturationCriterion: 'relative-elo',
+      thresholdLine: null,
+      thresholdNote: 'Measurement is relative (Elo rating); saturated/unsaturated labels do not apply.',
+    };
+  }
+
+  // Helper to find the earliest date a tracked model matched or exceeded a score threshold
+  const findFirstDateAtOrAbove = (target) => {
+    const sorted = [...points].sort((a, b) => a.date.localeCompare(b.date));
+    const hit = sorted.find((p) => p.score >= target);
+    return hit ? hit.date : null;
+  };
+
+  // Priority 2: Human baseline score
+  if (typeof cfg.humanBaseline === 'number' && Number.isFinite(cfg.humanBaseline)) {
+    const formatted = formatThresholdValue(cfg.humanBaseline, unit);
+    const thresholdLine = {
+      type: 'human-baseline',
+      value: cfg.humanBaseline,
+      label: `Human baseline (${formatted})`,
+    };
+    const thresholdNote = `Human baseline: ${formatted}.`;
+
+    if (points.length > 0) {
+      const hitDate = findFirstDateAtOrAbove(cfg.humanBaseline);
+      return {
+        status: hitDate ? 'Saturated' : 'Unsaturated',
+        saturationDate: hitDate,
+        saturationCriterion: 'human-baseline',
+        thresholdLine,
+        thresholdNote,
+      };
+    }
+    return {
+      status: catalogStatus,
+      saturationDate: catalogSatDate,
+      saturationCriterion: 'human-baseline',
+      thresholdLine,
+      thresholdNote,
+    };
+  }
+
+  // Priority 3: Published/known/estimated saturation score
+  if (typeof cfg.estimatedSaturation === 'number' && Number.isFinite(cfg.estimatedSaturation)) {
+    const formatted = formatThresholdValue(cfg.estimatedSaturation, unit);
+    const thresholdLine = {
+      type: 'estimated-saturation',
+      value: cfg.estimatedSaturation,
+      label: `Est. saturation (${formatted})`,
+    };
+    const thresholdNote = `Estimated saturation score: ${formatted}.`;
+
+    if (points.length > 0) {
+      const hitDate = findFirstDateAtOrAbove(cfg.estimatedSaturation);
+      return {
+        status: hitDate ? 'Saturated' : 'Unsaturated',
+        saturationDate: hitDate,
+        saturationCriterion: 'estimated-saturation',
+        thresholdLine,
+        thresholdNote,
+      };
+    }
+    return {
+      status: catalogStatus,
+      saturationDate: catalogSatDate,
+      saturationCriterion: 'estimated-saturation',
+      thresholdLine,
+      thresholdNote,
+    };
+  }
+
+  // Priority 4: 95% of maximum possible score
+  const defaultMaxScore = unit === '%' || unit === 'Index' ? 100 : null;
+  const maxScore = cfg.maxScore !== undefined ? cfg.maxScore : defaultMaxScore;
+
+  if (typeof maxScore === 'number' && Number.isFinite(maxScore) && points.length > 0) {
+    const threshold95 = maxScore * 0.95;
+    const hitDate = findFirstDateAtOrAbove(threshold95);
+    return {
+      status: hitDate ? 'Saturated' : 'Unsaturated',
+      saturationDate: hitDate,
+      saturationCriterion: 'max-score-95',
+      thresholdLine: null,
+      thresholdNote: null,
+    };
+  }
+
+  return {
+    status: catalogStatus,
+    saturationDate: catalogSatDate,
+    saturationCriterion: 'catalog-default',
+    thresholdLine: null,
+    thresholdNote: null,
+  };
+}
+
 async function main() {
   fs.mkdirSync(BENCHMARKS_DIR, { recursive: true });
   const retrievedAt = new Date().toISOString();
 
   const catalogCsv = fs.readFileSync(CATALOG_CSV_PATH, 'utf-8');
   const catalogRows = parseCsv(catalogCsv);
+  const thresholdsMap = fs.existsSync(THRESHOLDS_PATH)
+    ? JSON.parse(fs.readFileSync(THRESHOLDS_PATH, 'utf-8'))
+    : {};
   console.log(`Loaded ${catalogRows.length} benchmarks from catalog CSV.`);
 
   let epochFiles = {};
@@ -841,9 +970,24 @@ async function main() {
       // Preserve any manually curated or previously fetched local CSV data
       const existingRows = parseCsv(fs.readFileSync(csvPath, 'utf-8'));
       if (existingRows.length > 0) {
-        populatedCount++;
-        totalPoints += existingRows.length;
-        dataSource = 'Local CSV';
+        points = existingRows
+          .map((r) => ({
+            date: r.date,
+            lab: r.lab,
+            model_name: r.model_name,
+            score: Number(r.score),
+            unit: r.unit || unit,
+            is_frontier: String(r.is_frontier).toLowerCase() === 'true',
+            source_url: r.source_url || '',
+            retrieved_at: r.retrieved_at || retrievedAt,
+          }))
+          .filter((p) => p.date && p.lab && Number.isFinite(p.score));
+        if (points.length > 0) {
+          populatedCount++;
+          totalPoints += points.length;
+          dataSource = 'Local CSV';
+          unit = points[0].unit || unit;
+        }
       }
     }
 
@@ -863,15 +1007,22 @@ async function main() {
       }));
     }
 
+    const evalResult = evaluateSaturationStatus(row, points, thresholdsMap[name], unit);
+    const fullDescription = evalResult.thresholdNote
+      ? `${row['Description']} ${evalResult.thresholdNote}`
+      : row['Description'];
+
     manifestEntries.push({
       name,
       slug,
-      status: row['Status'],
+      status: evalResult.status,
       category: row['Domain Category'],
       creator: row['Creator / Organization'],
       releaseDate: row['Release Date'],
-      saturationDate: row['Saturation Date'] || null,
-      description: row['Description'],
+      saturationDate: evalResult.saturationDate,
+      saturationCriterion: evalResult.saturationCriterion,
+      thresholdLine: evalResult.thresholdLine,
+      description: fullDescription,
       website: row['Website'],
       csvPath: `data/benchmarks/${csvFilename}`,
       unit,
@@ -895,6 +1046,7 @@ async function main() {
       totalBenchmarks: manifestEntries.length,
       saturatedCount: manifestEntries.filter((b) => b.status === 'Saturated').length,
       unsaturatedCount: manifestEntries.filter((b) => b.status === 'Unsaturated').length,
+      relativeCount: manifestEntries.filter((b) => b.status === 'Relative').length,
       benchmarksWithData: populatedCount,
       totalDataPoints: totalPoints,
     },
