@@ -146,13 +146,6 @@ const EPOCH_BENCHMARK_MAP = {
     scaleMode: 'percent',
     sourceUrl: 'https://lastexam.ai/',
   },
-  MindCube: {
-    file: 'mindcube_external.csv',
-    scoreColumns: ['Overall score', 'Score'],
-    unit: '%',
-    scaleMode: 'percent',
-    sourceUrl: 'https://mind-cube.github.io/',
-  },
   'OSWorld 2.1': {
     file: 'osworld_2_external.csv',
     scoreColumns: ['Binary accuracy', 'Score'],

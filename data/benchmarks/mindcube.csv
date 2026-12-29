@@ -1,3 +1,0 @@
-date,lab,model_name,score,unit,is_frontier,source_url,retrieved_at
-2025-03-12,Google DeepMind,Gemma-3-12B-it,46.67,%,true,https://mind-cube.github.io/,2026-12-29T19:15:13.857Z
-2025-05-22,Anthropic,Claude-4-Sonnet-20250514,44.75,%,true,https://mind-cube.github.io/,2026-12-29T19:15:13.857Z
