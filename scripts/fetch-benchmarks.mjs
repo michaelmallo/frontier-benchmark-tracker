@@ -94,48 +94,6 @@ const EPOCH_BENCHMARK_MAP = {
     scaleMode: 'percent',
     sourceUrl: 'https://epoch.ai/benchmarks/bbh',
   },
-  BoolQ: {
-    file: 'bool_q_external.csv',
-    scoreColumns: ['Score'],
-    unit: '%',
-    scaleMode: 'percent',
-    sourceUrl: 'https://epoch.ai/benchmarks/boolq',
-  },
-  GSM8K: {
-    file: 'gsm8k_external.csv',
-    scoreColumns: ['EM', 'Score'],
-    unit: '%',
-    scaleMode: 'percent',
-    sourceUrl: 'https://epoch.ai/benchmarks/gsm8k',
-  },
-  HellaSwag: {
-    file: 'hella_swag_external.csv',
-    scoreColumns: ['Overall accuracy', 'Score'],
-    unit: '%',
-    scaleMode: 'percent',
-    sourceUrl: 'https://epoch.ai/benchmarks/hellaswag',
-  },
-  MMLU: {
-    file: 'mmlu_external.csv',
-    scoreColumns: ['EM', 'Score'],
-    unit: '%',
-    scaleMode: 'percent',
-    sourceUrl: 'https://epoch.ai/benchmarks/mmlu',
-  },
-  OpenBookQA: {
-    file: 'open_book_qa_external.csv',
-    scoreColumns: ['Accuracy', 'Score'],
-    unit: '%',
-    scaleMode: 'percent',
-    sourceUrl: 'https://epoch.ai/benchmarks/openbookqa',
-  },
-  PIQA: {
-    file: 'piqa_external.csv',
-    scoreColumns: ['Score'],
-    unit: '%',
-    scaleMode: 'percent',
-    sourceUrl: 'https://epoch.ai/benchmarks/piqa',
-  },
   ProofBench: {
     file: 'proofbench_external.csv',
     scoreColumns: ['Accuracy', 'Score'],
@@ -157,26 +115,12 @@ const EPOCH_BENCHMARK_MAP = {
     scaleMode: 'percent',
     sourceUrl: 'https://simple-bench.com/',
   },
-  SuperGLUE: {
-    file: 'superglue_external.csv',
-    scoreColumns: ['Score'],
-    unit: '%',
-    scaleMode: 'percent',
-    sourceUrl: 'https://super.gluebenchmark.com/',
-  },
   TriviaQA: {
     file: 'trivia_qa_external.csv',
     scoreColumns: ['EM', 'Score'],
     unit: '%',
     scaleMode: 'percent',
     sourceUrl: 'https://nlp.cs.washington.edu/triviaqa/',
-  },
-  WinoGrande: {
-    file: 'wino_grande_external.csv',
-    scoreColumns: ['Accuracy', 'Score'],
-    unit: '%',
-    scaleMode: 'percent',
-    sourceUrl: 'https://huggingface.co/datasets/allenai/winogrande',
   },
   'CritPt (Critical Point Physics)': {
     file: 'critpt_external.csv',
@@ -199,13 +143,6 @@ const EPOCH_BENCHMARK_MAP = {
     scaleMode: 'percent',
     sourceUrl: 'https://arxiv.org/abs/2502.08859',
   },
-  'GDPval-AA v2.1': {
-    file: 'gdpval_external.csv',
-    scoreColumns: ['Win Rate (%)', 'Score'],
-    unit: '%',
-    scaleMode: 'percent',
-    sourceUrl: 'https://artificialanalysis.ai/evaluations/gdpval-aa',
-  },
   "Humanity's Last Exam (HLE)": {
     file: 'hle_external.csv',
     scoreColumns: ['Accuracy', 'Score'],
@@ -219,13 +156,6 @@ const EPOCH_BENCHMARK_MAP = {
     unit: 'Elo',
     scaleMode: 'raw',
     sourceUrl: 'https://arena.ai/',
-  },
-  MindCube: {
-    file: 'mindcube_external.csv',
-    scoreColumns: ['Overall score', 'Score'],
-    unit: '%',
-    scaleMode: 'percent',
-    sourceUrl: 'https://mind-cube.github.io/',
   },
   'OSWorld 2.1': {
     file: 'osworld_2_external.csv',
@@ -283,13 +213,6 @@ const ARTIFICIAL_ANALYSIS_BENCHMARK_MAP = {
     scaleMode: 'raw',
     sourceUrl: 'https://artificialanalysis.ai/evaluations/engineering-index',
     preferOverEpoch: true,
-  },
-  'GDPval-AA v2.1': {
-    evalKeys: ['gdpval', 'gdpval_aa', 'gdpval_aa_v2_1'],
-    unit: '%',
-    scaleMode: 'percent',
-    sourceUrl: 'https://artificialanalysis.ai/evaluations/gdpval-aa',
-    preferOverEpoch: false,
   },
   'Tau-Squared-Bench': {
     evalKeys: ['tau2', 'tau_squared_bench', 'tau2_bench'],
@@ -842,14 +765,31 @@ function evaluateSaturationStatus(row, points, thresholdCfg, unit) {
   const defaultMaxScore = unit === '%' || unit === 'Index' ? 100 : null;
   const maxScore = cfg.maxScore !== undefined ? cfg.maxScore : defaultMaxScore;
 
-  if (typeof maxScore === 'number' && Number.isFinite(maxScore) && points.length > 0) {
-    const threshold95 = maxScore * 0.95;
-    const hitDate = findFirstDateAtOrAbove(threshold95);
+  if (typeof maxScore === 'number' && Number.isFinite(maxScore)) {
+    const threshold95 = Number((maxScore * 0.95).toFixed(2));
+    const formatted = formatThresholdValue(threshold95, unit);
+    const thresholdLine = {
+      type: 'max-score-95',
+      value: threshold95,
+      label: `Saturation (${formatted})`,
+    };
+
+    if (points.length > 0) {
+      const hitDate = findFirstDateAtOrAbove(threshold95);
+      return {
+        status: hitDate ? 'Saturated' : 'Unsaturated',
+        saturationDate: hitDate,
+        saturationCriterion: 'max-score-95',
+        thresholdLine,
+        thresholdNote: null,
+      };
+    }
+
     return {
-      status: hitDate ? 'Saturated' : 'Unsaturated',
-      saturationDate: hitDate,
+      status: catalogStatus,
+      saturationDate: catalogSatDate,
       saturationCriterion: 'max-score-95',
-      thresholdLine: null,
+      thresholdLine,
       thresholdNote: null,
     };
   }

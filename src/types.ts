@@ -3,7 +3,7 @@ export type LabName = 'OpenAI' | 'Anthropic' | 'Google DeepMind' | 'Meta' | 'Spa
 export type BenchmarkStatus = 'Saturated' | 'Unsaturated' | 'Relative';
 
 export interface ThresholdLine {
-  type: 'human-baseline' | 'estimated-saturation';
+  type: 'human-baseline' | 'estimated-saturation' | 'max-score-95';
   value: number;
   label: string;
 }
