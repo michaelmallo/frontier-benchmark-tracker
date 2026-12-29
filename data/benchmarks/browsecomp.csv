@@ -1,6 +1,7 @@
 date,lab,model_name,score,unit,is_frontier,source_url,retrieved_at
 2025-12-11,OpenAI,GPT-5.2,65.8,%,true,https://benchlm.ai/benchmarks/browsecomp,2026-12-29T19:04:00.773Z
 2026-02-05,Anthropic,Claude Opus 4.6,83.7,%,true,https://benchlm.ai/benchmarks/browsecomp,2026-12-29T19:04:00.773Z
+2026-02-19,Google DeepMind,Gemini 3.1 Pro (default),61.22,%,true,https://www.benchleader.com/benchmarks/kaggle_browsecomp,2026-12-29T23:22:19.554Z
 2026-03-05,OpenAI,GPT-5.4 Pro,89.3,%,true,https://benchlm.ai/benchmarks/browsecomp,2026-12-29T19:04:00.773Z
 2026-04-16,Anthropic,Claude Opus 4.7,79.3,%,false,https://benchlm.ai/benchmarks/browsecomp,2026-12-29T19:04:00.773Z
 2026-04-23,OpenAI,GPT-5.5 Pro,90.1,%,true,https://benchlm.ai/benchmarks/browsecomp,2026-12-29T19:04:00.773Z
@@ -9,4 +10,14 @@ date,lab,model_name,score,unit,is_frontier,source_url,retrieved_at
 2026-06-30,Anthropic,Claude Sonnet 5,84.7,%,false,https://benchlm.ai/benchmarks/browsecomp,2026-12-29T19:04:00.773Z
 2026-07-09,OpenAI,GPT-5.6 Sol,92.2,%,true,https://benchlm.ai/benchmarks/browsecomp,2026-12-29T19:04:00.773Z
 2026-07-24,Anthropic,Claude Opus 5,90.8,%,true,https://benchlm.ai/benchmarks/browsecomp,2026-12-29T19:04:00.773Z
+2026-09-02,Meta,Muse Spark 1.3 (default),78.16,%,true,https://www.benchleader.com/benchmarks/kaggle_browsecomp,2026-12-29T23:22:19.554Z
 2026-09-03,OpenAI,GPT-6 Astra,91.5,%,false,https://benchlm.ai/benchmarks/browsecomp,2026-12-29T19:04:00.773Z
+2026-09-21,SpaceXAI,Grok 4.7 (default),61.14,%,true,https://www.benchleader.com/benchmarks/kaggle_browsecomp,2026-12-29T23:22:19.554Z
+2026-09-22,Anthropic,Claude Opus 5.5 (default),81.75,%,false,https://www.benchleader.com/benchmarks/kaggle_browsecomp,2026-12-29T23:22:19.554Z
+2026-10-12,Meta,Muse Wonder (default),71.44,%,false,https://www.benchleader.com/benchmarks/kaggle_browsecomp,2026-12-29T23:22:19.554Z
+2026-10-28,Google DeepMind,Gemini 4 Carbon (default),86.97,%,true,https://www.benchleader.com/benchmarks/kaggle_browsecomp,2026-12-29T23:22:19.554Z
+2026-11-09,Anthropic,Claude Fable 5.2 (default),86.25,%,false,https://www.benchleader.com/benchmarks/kaggle_browsecomp,2026-12-29T23:22:19.554Z
+2026-11-12,Google DeepMind,Gemini 4 Hydrogen (default),83.57,%,false,https://www.benchleader.com/benchmarks/kaggle_browsecomp,2026-12-29T23:22:19.554Z
+2026-11-17,OpenAI,GPT-6.2 Astra (default),85.62,%,false,https://www.benchleader.com/benchmarks/kaggle_browsecomp,2026-12-29T23:22:19.554Z
+2026-11-18,Google DeepMind,Gemini 4 Neon (default),86.41,%,false,https://www.benchleader.com/benchmarks/kaggle_browsecomp,2026-12-29T23:22:19.554Z
+2026-12-11,OpenAI,GPT-6.3 Astra (default),86.81,%,false,https://www.benchleader.com/benchmarks/kaggle_browsecomp,2026-12-29T23:22:19.554Z
