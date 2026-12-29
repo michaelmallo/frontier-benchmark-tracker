@@ -48,8 +48,6 @@
   --sat-fg: #92400e;
   --unsat-bg: #dcfce7;
   --unsat-fg: #166534;
-  --rel-bg: #e0e7ff;
-  --rel-fg: #3730a3;
   --threshold-human: #0f766e;
   --threshold-est: #b45309;
   --threshold-default: #6366f1;
@@ -73,8 +71,6 @@
     --sat-fg: #fcd34d;
     --unsat-bg: #052e16;
     --unsat-fg: #86efac;
-    --rel-bg: #1e1b4b;
-    --rel-fg: #a5b4fc;
     --threshold-human: #2dd4bf;
     --threshold-est: #fbbf24;
     --threshold-default: #818cf8;
@@ -659,11 +655,6 @@ code {
   color: var(--sat-fg);
 }
 
-.cat-count-badge.rel {
-  background: var(--rel-bg);
-  color: var(--rel-fg);
-}
-
 .category-description {
   margin-block: 0.5rem 0;
   color: var(--text-secondary);
@@ -727,11 +718,6 @@ code {
 .status-unsaturated {
   background: var(--unsat-bg);
   color: var(--unsat-fg);
-}
-
-.status-relative {
-  background: var(--rel-bg);
-  color: var(--rel-fg);
 }
 
 .benchmark-meta {

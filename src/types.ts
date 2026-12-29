@@ -1,6 +1,6 @@
 export type LabName = 'OpenAI' | 'Anthropic' | 'Google DeepMind' | 'Meta' | 'SpaceXAI';
 
-export type BenchmarkStatus = 'Saturated' | 'Unsaturated' | 'Relative';
+export type BenchmarkStatus = 'Saturated' | 'Unsaturated';
 
 export interface ThresholdLine {
   type: 'human-baseline' | 'estimated-saturation' | 'max-score-95';
@@ -41,7 +41,6 @@ export interface BenchmarkManifest {
     totalBenchmarks: number;
     saturatedCount: number;
     unsaturatedCount: number;
-    relativeCount?: number;
     benchmarksWithData: number;
     totalDataPoints: number;
   };

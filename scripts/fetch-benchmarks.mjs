@@ -150,13 +150,6 @@ const EPOCH_BENCHMARK_MAP = {
     scaleMode: 'percent',
     sourceUrl: 'https://lastexam.ai/',
   },
-  'LMArena (Text & WebDev Arena)': {
-    file: 'webdev_arena_external.csv',
-    scoreColumns: ['Arena Score', 'Score'],
-    unit: 'Elo',
-    scaleMode: 'raw',
-    sourceUrl: 'https://arena.ai/',
-  },
   'OSWorld 2.1': {
     file: 'osworld_2_external.csv',
     scoreColumns: ['Binary accuracy', 'Score'],
@@ -675,26 +668,14 @@ function formatThresholdValue(value, unit) {
 
 /**
  * Evaluate benchmark saturation status according to priority-ordered criteria:
- * 1. Relative (Elo rating) -> 'Relative'
- * 2. Published/known human baseline -> saturated if any tracked model >= humanBaseline
- * 3. Published/known/estimated saturation score -> saturated if any tracked model >= estimatedSaturation
- * 4. 95% of maximum possible score -> saturated if any tracked model >= 0.95 * maxScore
+ * 1. Published/known human baseline -> saturated if any tracked model >= humanBaseline
+ * 2. Published/known/estimated saturation score -> saturated if any tracked model >= estimatedSaturation
+ * 3. 95% of maximum possible score -> saturated if any tracked model >= 0.95 * maxScore
  */
 function evaluateSaturationStatus(row, points, thresholdCfg, unit) {
   const cfg = thresholdCfg || {};
   const catalogStatus = row['Status'];
   const catalogSatDate = row['Saturation Date'] || null;
-
-  // Priority 1: Relative Elo benchmark
-  if (cfg.isRelativeElo || unit === 'Elo') {
-    return {
-      status: 'Relative',
-      saturationDate: null,
-      saturationCriterion: 'relative-elo',
-      thresholdLine: null,
-      thresholdNote: 'Measurement is relative (Elo rating); saturated/unsaturated labels do not apply.',
-    };
-  }
 
   // Helper to find the earliest date a tracked model matched or exceeded a score threshold
   const findFirstDateAtOrAbove = (target) => {
@@ -988,7 +969,6 @@ async function main() {
       totalBenchmarks: manifestEntries.length,
       saturatedCount: manifestEntries.filter((b) => b.status === 'Saturated').length,
       unsaturatedCount: manifestEntries.filter((b) => b.status === 'Unsaturated').length,
-      relativeCount: manifestEntries.filter((b) => b.status === 'Relative').length,
       benchmarksWithData: populatedCount,
       totalDataPoints: totalPoints,
     },

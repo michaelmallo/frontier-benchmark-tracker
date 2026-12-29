@@ -1,13 +1,4 @@
 {
-  "LMArena (Text & WebDev Arena)": {
-    "isRelativeElo": true
-  },
-  "DesignArena (Builder)": {
-    "isRelativeElo": true
-  },
-  "EQ-Bench Creative Writing v3": {
-    "isRelativeElo": true
-  },
   "ARC-AGI-1": {
     "humanBaseline": 85,
     "humanBaselineSource": "ARC Prize human baseline"

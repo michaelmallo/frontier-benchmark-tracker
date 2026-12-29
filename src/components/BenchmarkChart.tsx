@@ -29,7 +29,6 @@ function formatScore(score: number, unit: string): string {
       maximumFractionDigits: 0,
     }).format(score);
   }
-  if (unit === 'Elo') return `${Math.round(score)} Elo`;
   return `${score.toFixed(1)} ${unit}`.trim();
 }
 
