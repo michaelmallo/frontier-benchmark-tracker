@@ -472,6 +472,9 @@ export function App() {
           Frontier Benchmark Tracker — Local CSV datasets stored in{' '}
           <code>data/benchmarks/*.csv</code>.
           {manifest?.attribution?.epochAi ? ` ${manifest.attribution.epochAi}` : ''}
+          {manifest?.attribution?.artificialAnalysis
+            ? ` ${manifest.attribution.artificialAnalysis}`
+            : ''}
         </p>
       </footer>
     </div>

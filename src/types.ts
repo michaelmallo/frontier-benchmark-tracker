@@ -27,6 +27,7 @@ export interface BenchmarkManifest {
   trackedLabs: LabName[];
   attribution: {
     epochAi: string;
+    artificialAnalysis?: string;
   };
   summary: {
     totalBenchmarks: number;

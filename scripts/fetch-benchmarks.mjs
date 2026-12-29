@@ -13,6 +13,11 @@ const MANIFEST_PATH = path.join(BENCHMARKS_DIR, 'manifest.json');
 const FRONTIER_CACHE_PATH = path.join(BENCHMARKS_DIR, 'frontier-cache.json');
 
 const EPOCH_ZIP_URL = 'https://epoch.ai/data/benchmark_data.zip';
+const ARTIFICIAL_ANALYSIS_ENDPOINTS = [
+  'https://artificialanalysis.ai/api/v2/language/models',
+  'https://artificialanalysis.ai/api/v2/data/llms/models',
+  'https://artificialanalysis.ai/api/v2/language/models/free',
+];
 const TRACKED_LABS = ['OpenAI', 'Anthropic', 'Google DeepMind', 'Meta', 'SpaceXAI'];
 
 const CSV_HEADER = 'date,lab,model_name,score,unit,is_frontier,source_url,retrieved_at';
@@ -259,6 +264,123 @@ const EPOCH_BENCHMARK_MAP = {
     unit: 'USD',
     scaleMode: 'raw',
     sourceUrl: 'https://andonlabs.com/evals/vending-bench-2',
+  },
+};
+
+/**
+ * Mapping from benchmark names in ai_benchmarks_saturated_vs_unsaturated_2026.csv
+ * to Artificial Analysis API v2 `model.evaluations` keys.
+ * `preferOverEpoch: true` prioritizes Artificial Analysis for AA-native benchmarks.
+ */
+const ARTIFICIAL_ANALYSIS_BENCHMARK_MAP = {
+  'AA-Omniscience v1.1': {
+    evalKeys: ['aa_omniscience', 'omniscience', 'omniscience_index', 'aa_omniscience_v1_1', 'omniscience_v1_1'],
+    unit: 'Index',
+    scaleMode: 'raw',
+    sourceUrl: 'https://artificialanalysis.ai/evaluations/omniscience',
+    preferOverEpoch: true,
+  },
+  'AA-Omniscience v1.1 Non-Hallucination Rate': {
+    evalKeys: [
+      'aa_omniscience_non_hallucination_rate',
+      'omniscience_non_hallucination_rate',
+      'non_hallucination_rate',
+    ],
+    unit: '%',
+    scaleMode: 'percent',
+    sourceUrl: 'https://artificialanalysis.ai/evaluations/omniscience',
+    preferOverEpoch: true,
+  },
+  'AA-LCR v1.1 (Long Context Reasoning)': {
+    evalKeys: ['lcr', 'aa_lcr', 'long_context_reasoning', 'aa_lcr_v1_1'],
+    unit: '%',
+    scaleMode: 'percent',
+    sourceUrl: 'https://artificialanalysis.ai/evaluations/artificial-analysis-long-context-reasoning',
+    preferOverEpoch: true,
+  },
+  'AA-Briefcase v1.1': {
+    evalKeys: ['aa_briefcase', 'briefcase', 'aa_briefcase_v1_1'],
+    unit: '%',
+    scaleMode: 'percent',
+    sourceUrl: 'https://artificialanalysis.ai/evaluations/aa-briefcase',
+    preferOverEpoch: true,
+  },
+  'AA ITBench (IBM Research / AA)': {
+    evalKeys: ['itbench', 'aa_itbench', 'itbench_aa'],
+    unit: '%',
+    scaleMode: 'percent',
+    sourceUrl: 'https://artificialanalysis.ai/evaluations/itbench-aa',
+    preferOverEpoch: true,
+  },
+  'GDPval-AA v2.1': {
+    evalKeys: ['gdpval', 'gdpval_aa', 'gdpval_aa_v2_1'],
+    unit: '%',
+    scaleMode: 'percent',
+    sourceUrl: 'https://artificialanalysis.ai/evaluations/gdpval-aa',
+    preferOverEpoch: true,
+  },
+  'Terminal-Bench Hard (AA)': {
+    evalKeys: ['terminalbench_hard', 'terminal_bench_hard', 'terminalbench_hard_aa'],
+    unit: '%',
+    scaleMode: 'percent',
+    sourceUrl: 'https://artificialanalysis.ai/evaluations/terminalbench-hard',
+    preferOverEpoch: true,
+  },
+  'Tau-Squared-Bench': {
+    evalKeys: ['tau2', 'tau_squared_bench', 'tau2_bench'],
+    unit: '%',
+    scaleMode: 'percent',
+    sourceUrl: 'https://sierra.ai/resources/research/tau-squared-bench',
+    preferOverEpoch: false,
+  },
+  'MMLU-Pro': {
+    evalKeys: ['mmlu_pro'],
+    unit: '%',
+    scaleMode: 'percent',
+    sourceUrl: 'https://github.com/TIGER-AI-Lab/MMLU-Pro',
+    preferOverEpoch: false,
+  },
+  'AIME 2024': {
+    evalKeys: ['aime', 'aime_24', 'aime_2024'],
+    unit: '%',
+    scaleMode: 'percent',
+    sourceUrl: 'https://huggingface.co/datasets/HuggingFaceH4/aime_2024',
+    preferOverEpoch: false,
+  },
+  'AIME 2025': {
+    evalKeys: ['aime_25', 'aime_2025'],
+    unit: '%',
+    scaleMode: 'percent',
+    sourceUrl: 'https://huggingface.co/datasets/math-ai/aime25',
+    preferOverEpoch: false,
+  },
+  'GPQA Diamond': {
+    evalKeys: ['gpqa', 'gpqa_diamond'],
+    unit: '%',
+    scaleMode: 'percent',
+    sourceUrl: 'https://artificialanalysis.ai/',
+    preferOverEpoch: false,
+  },
+  'MATH / MATH-500': {
+    evalKeys: ['math_500'],
+    unit: '%',
+    scaleMode: 'percent',
+    sourceUrl: 'https://artificialanalysis.ai/',
+    preferOverEpoch: false,
+  },
+  "Humanity's Last Exam (HLE)": {
+    evalKeys: ['hle'],
+    unit: '%',
+    scaleMode: 'percent',
+    sourceUrl: 'https://artificialanalysis.ai/',
+    preferOverEpoch: false,
+  },
+  SciCode: {
+    evalKeys: ['scicode'],
+    unit: '%',
+    scaleMode: 'percent',
+    sourceUrl: 'https://artificialanalysis.ai/',
+    preferOverEpoch: false,
   },
 };
 
@@ -517,6 +639,143 @@ function writeBenchmarkCsvIfChanged(filePath, points) {
   return true;
 }
 
+/**
+ * Fetch paginated model evaluation payloads from Artificial Analysis API v2
+ * using ARTIFICIAL_ANALYSIS_API_KEY. Tries full endpoints first and falls back
+ * to the free-tier endpoint if needed.
+ */
+async function fetchArtificialAnalysisModels(apiKey) {
+  for (const baseUrl of ARTIFICIAL_ANALYSIS_ENDPOINTS) {
+    const models = [];
+    let page = 1;
+    let totalPages = 1;
+    let failedEndpoint = false;
+
+    while (page <= totalPages) {
+      const url = page === 1 ? baseUrl : `${baseUrl}?page=${page}`;
+      const res = await fetch(url, {
+        headers: {
+          accept: 'application/json',
+          'x-api-key': apiKey,
+        },
+        cache: 'no-store',
+      });
+
+      if (!res.ok) {
+        if (res.status === 401) {
+          throw new Error('Artificial Analysis rejected ARTIFICIAL_ANALYSIS_API_KEY with HTTP 401.');
+        }
+        if ((res.status === 403 || res.status === 404) && page === 1) {
+          failedEndpoint = true;
+          break;
+        }
+        throw new Error(`Artificial Analysis API (${baseUrl}) returned HTTP ${res.status} on page ${page}.`);
+      }
+
+      const payload = await res.json();
+      if (!Array.isArray(payload.data)) {
+        failedEndpoint = true;
+        break;
+      }
+
+      models.push(...payload.data);
+      totalPages = payload.pagination?.total_pages ?? (payload.pagination?.has_more ? page + 1 : page);
+      page += 1;
+    }
+
+    if (!failedEndpoint && models.length > 0) {
+      return { models, endpoint: baseUrl };
+    }
+  }
+
+  return { models: [], endpoint: null };
+}
+
+/**
+ * Extract per-lab frontier series from Artificial Analysis model payloads
+ * for a specific benchmark's evaluation keys.
+ */
+function buildArtificialAnalysisFrontierSeries(aaModels, config, retrievedAt) {
+  const parsed = [];
+  for (const model of aaModels) {
+    const lab = normalizeLab(model?.model_creator?.name || model?.creator || model?.organization);
+    if (!lab) continue;
+
+    const date = normalizeDate(model?.release_date);
+    if (!date) continue;
+
+    const evals = model?.evaluations;
+    if (!evals || typeof evals !== 'object') continue;
+
+    let scoreVal = null;
+    for (const key of config.evalKeys) {
+      const val = evals[key];
+      if (typeof val === 'number' && Number.isFinite(val)) {
+        scoreVal = val;
+        break;
+      }
+    }
+    if (scoreVal === null) continue;
+
+    parsed.push({
+      date,
+      lab,
+      model_name: String(model.name || model.slug || 'Unknown Model').trim(),
+      rawScore: scoreVal,
+      source_url: config.sourceUrl,
+    });
+  }
+
+  if (parsed.length === 0) return [];
+
+  let multiplyBy100 = false;
+  if (config.scaleMode === 'percent') {
+    const maxRaw = Math.max(...parsed.map((p) => p.rawScore));
+    if (maxRaw <= 1.01) {
+      multiplyBy100 = true;
+    }
+  }
+
+  const byLabDate = new Map();
+  for (const p of parsed) {
+    const score = multiplyBy100 ? Number((p.rawScore * 100).toFixed(2)) : Number(p.rawScore.toFixed(2));
+    const key = `${p.lab}__${p.date}`;
+    const existing = byLabDate.get(key);
+    if (!existing || score > existing.score) {
+      byLabDate.set(key, {
+        date: p.date,
+        lab: p.lab,
+        model_name: p.model_name,
+        score,
+        unit: config.unit,
+        source_url: p.source_url,
+        retrieved_at: retrievedAt,
+      });
+    }
+  }
+
+  const results = [];
+  for (const lab of TRACKED_LABS) {
+    const labPoints = [...byLabDate.values()]
+      .filter((p) => p.lab === lab)
+      .sort((a, b) => a.date.localeCompare(b.date));
+
+    let bestSoFar = -Infinity;
+    for (const point of labPoints) {
+      const isFrontier = point.score > bestSoFar;
+      if (isFrontier) {
+        bestSoFar = point.score;
+      }
+      results.push({
+        ...point,
+        is_frontier: isFrontier,
+      });
+    }
+  }
+
+  return results.sort((a, b) => a.date.localeCompare(b.date) || a.lab.localeCompare(b.lab));
+}
+
 async function main() {
   fs.mkdirSync(BENCHMARKS_DIR, { recursive: true });
   const retrievedAt = new Date().toISOString();
@@ -541,6 +800,31 @@ async function main() {
     console.warn(`Warning: Could not download Epoch AI archive (${err.message}). Existing CSVs will be preserved.`);
   }
 
+  let aaModels = [];
+  const aaApiKey = process.env.ARTIFICIAL_ANALYSIS_API_KEY?.trim();
+  if (aaApiKey) {
+    try {
+      console.log('Fetching model evaluations from Artificial Analysis API...');
+      const aaResult = await fetchArtificialAnalysisModels(aaApiKey);
+      aaModels = aaResult.models;
+      const evalKeySet = new Set();
+      for (const m of aaModels) {
+        if (m?.evaluations && typeof m.evaluations === 'object') {
+          for (const [k, v] of Object.entries(m.evaluations)) {
+            if (typeof v === 'number' && Number.isFinite(v)) evalKeySet.add(k);
+          }
+        }
+      }
+      console.log(
+        `Fetched ${aaModels.length} models from Artificial Analysis (${aaResult.endpoint || 'none'}). Numeric evaluation keys: ${[...evalKeySet].sort().join(', ') || 'none'}.`
+      );
+    } catch (err) {
+      console.warn(`Warning: Artificial Analysis API fetch failed (${err.message}). Continuing with other sources.`);
+    }
+  } else {
+    console.log('ARTIFICIAL_ANALYSIS_API_KEY not set; skipping Artificial Analysis API fetch.');
+  }
+
   const manifestEntries = [];
   const frontierCacheSeries = {};
   let populatedCount = 0;
@@ -552,18 +836,34 @@ async function main() {
     const slug = slugify(name);
     const csvFilename = `${slug}.csv`;
     const csvPath = path.join(BENCHMARKS_DIR, csvFilename);
-    const config = EPOCH_BENCHMARK_MAP[name];
+    const epochConfig = EPOCH_BENCHMARK_MAP[name];
+    const aaConfig = ARTIFICIAL_ANALYSIS_BENCHMARK_MAP[name];
 
     let points = [];
     let dataSource = null;
+    let unit = epochConfig?.unit || aaConfig?.unit || '%';
 
-    if (config && epochFiles[config.file]) {
-      const csvText = strFromU8(epochFiles[config.file]);
-      const rawRows = parseCsv(csvText);
-      points = buildFrontierSeries(rawRows, config, retrievedAt);
-      if (points.length > 0) {
-        dataSource = `Epoch AI (${config.file})`;
-      }
+    const aaPoints =
+      aaConfig && aaModels.length > 0
+        ? buildArtificialAnalysisFrontierSeries(aaModels, aaConfig, retrievedAt)
+        : [];
+    const epochPoints =
+      epochConfig && epochFiles[epochConfig.file]
+        ? buildFrontierSeries(parseCsv(strFromU8(epochFiles[epochConfig.file])), epochConfig, retrievedAt)
+        : [];
+
+    if (aaConfig?.preferOverEpoch && aaPoints.length > 0) {
+      points = aaPoints;
+      dataSource = 'Artificial Analysis API v2';
+      unit = aaConfig.unit;
+    } else if (epochPoints.length > 0) {
+      points = epochPoints;
+      dataSource = `Epoch AI (${epochConfig.file})`;
+      unit = epochConfig.unit;
+    } else if (aaPoints.length > 0) {
+      points = aaPoints;
+      dataSource = 'Artificial Analysis API v2';
+      unit = aaConfig.unit;
     }
 
     if (points.length > 0) {
@@ -613,7 +913,7 @@ async function main() {
       description: row['Description'],
       website: row['Website'],
       csvPath: `data/benchmarks/${csvFilename}`,
-      unit: config?.unit || '%',
+      unit,
       dataAvailable: points.length > 0,
       dataSource,
       pointCount: points.length,
@@ -628,6 +928,7 @@ async function main() {
     trackedLabs: TRACKED_LABS,
     attribution: {
       epochAi: 'Benchmark evaluation scores sourced from Epoch AI (https://epoch.ai/benchmarks/use-this-data) under CC-BY 4.0.',
+      artificialAnalysis: 'Artificial Analysis benchmark evaluations sourced via Artificial Analysis API v2 (https://artificialanalysis.ai/).',
     },
     summary: {
       totalBenchmarks: manifestEntries.length,

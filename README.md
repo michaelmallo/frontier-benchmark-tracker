@@ -14,7 +14,7 @@ Each benchmark is plotted as a single time-series chart showing each lab's **fro
 
 - **96 AI Benchmarks across 15 Domain Categories** (49 Saturated, 47 Unsaturated), reproduced from `data/ai_benchmarks_saturated_vs_unsaturated_2026.csv`.
 - **Automated Benchmark Data Pipeline (`npm run fetch-data`)**:
-  - Downloads and extracts upstream evaluation series (including [Epoch AI's Capabilities & Benchmarking archive](https://epoch.ai/benchmarks/use-this-data), CC-BY 4.0).
+  - Downloads and extracts upstream evaluation series from [Epoch AI's Capabilities & Benchmarking archive](https://epoch.ai/benchmarks/use-this-data) (CC-BY 4.0) and [Artificial Analysis API v2](https://artificialanalysis.ai/) (using `ARTIFICIAL_ANALYSIS_API_KEY`).
   - Normalizes lab attributions across `OpenAI`, `Anthropic`, `Google DeepMind`, `Meta`, and `SpaceXAI` (mapping `xAI` → `SpaceXAI`).
   - Computes the monotonic frontier model trajectory per lab over time.
   - Updates one local CSV file per benchmark in `data/benchmarks/<slug>.csv` and regenerates `data/benchmarks/manifest.json`.
@@ -77,4 +77,4 @@ Benchmarks that do not yet have an open machine-readable upstream leaderboard fe
 
 ## Attribution
 
-- Automated evaluation series are sourced from [Epoch AI Capabilities & Benchmarking Data](https://epoch.ai/benchmarks/use-this-data) under the Creative Commons Attribution (CC-BY 4.0) license.
+- Automated evaluation series are sourced from [Epoch AI Capabilities & Benchmarking Data](https://epoch.ai/benchmarks/use-this-data) under the Creative Commons Attribution (CC-BY 4.0) license and [Artificial Analysis](https://artificialanalysis.ai/) via its API v2.
