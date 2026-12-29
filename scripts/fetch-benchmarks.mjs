@@ -21,6 +21,11 @@ const BENCHLM_BENCHMARK_MAP = {
     unit: '%',
     scaleMode: 'percent',
   },
+  'OSWorld 2.1': {
+    url: 'https://benchlm.ai/benchmarks/osworld-2-1',
+    unit: '%',
+    scaleMode: 'percent',
+  },
 };
 const TRACKED_LABS = ['OpenAI', 'Anthropic', 'Google DeepMind', 'Meta', 'SpaceXAI'];
 
@@ -1012,6 +1017,36 @@ function buildBenchLmFrontierSeries(benchLmRows, config, modelReleaseDates, retr
   return results.sort((a, b) => a.date.localeCompare(b.date) || a.lab.localeCompare(b.lab));
 }
 
+function mergeFrontierPointSets(pointSets, unit) {
+  const byLabDate = new Map();
+  for (const list of pointSets) {
+    for (const p of list) {
+      if (!p.lab || !p.date || !Number.isFinite(p.score)) continue;
+      const key = `${p.lab}__${p.date}`;
+      const existing = byLabDate.get(key);
+      if (!existing || p.score > existing.score) {
+        byLabDate.set(key, { ...p, unit: p.unit || unit });
+      }
+    }
+  }
+
+  const results = [];
+  for (const lab of TRACKED_LABS) {
+    const labPoints = [...byLabDate.values()]
+      .filter((p) => p.lab === lab)
+      .sort((a, b) => a.date.localeCompare(b.date));
+
+    let bestSoFar = -Infinity;
+    for (const point of labPoints) {
+      const isFrontier = point.score > bestSoFar;
+      if (isFrontier) bestSoFar = point.score;
+      results.push({ ...point, is_frontier: isFrontier });
+    }
+  }
+
+  return results.sort((a, b) => a.date.localeCompare(b.date) || a.lab.localeCompare(b.lab));
+}
+
 async function main() {
   fs.mkdirSync(BENCHMARKS_DIR, { recursive: true });
   const retrievedAt = new Date().toISOString();
@@ -1115,6 +1150,10 @@ async function main() {
       points = aaPoints;
       dataSource = 'Artificial Analysis API v2';
       unit = aaConfig.unit;
+    } else if (epochPoints.length > 0 && benchLmPoints.length > 0) {
+      unit = epochConfig.unit;
+      points = mergeFrontierPointSets([epochPoints, benchLmPoints], unit);
+      dataSource = `Epoch AI (${epochConfig.file}) + BenchLM (${benchLmConfig.url})`;
     } else if (epochPoints.length > 0) {
       points = epochPoints;
       dataSource = `Epoch AI (${epochConfig.file})`;

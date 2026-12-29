@@ -648,6 +648,11 @@ const CUSTOM_BENCHMARK_SOURCES = {
     fetchRows: scrapeTerminalBenchHardAA,
     replaceExisting: true,
   },
+  'OSWorld 2.1': {
+    label: 'benchlm:osworld-2-1',
+    fetchRows: async () => (await scrapeBenchLm('osworld-2-1')).rows,
+    replaceExisting: false,
+  },
 };
 
 /**
