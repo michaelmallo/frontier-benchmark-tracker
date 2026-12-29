@@ -1,2 +1,0 @@
-date,lab,model_name,score,unit,is_frontier,source_url,retrieved_at
-2022-01-27,OpenAI,GPT-3 Few-Shot,71.8,%,true,http://arxiv.org/abs/2005.14165,2026-12-29T19:15:13.857Z
