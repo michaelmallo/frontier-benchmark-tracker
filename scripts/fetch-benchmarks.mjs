@@ -1162,9 +1162,27 @@ async function main() {
       dataSource = `BenchLM (${benchLmConfig.url})`;
       unit = benchLmConfig.unit;
     } else if (aaPoints.length > 0) {
-      points = aaPoints;
-      dataSource = 'Artificial Analysis API v2';
       unit = aaConfig.unit;
+      // Preserve any previously discovered local points (e.g. BenchLM / Vals AI) alongside AA API rows
+      const existingRows = fs.existsSync(csvPath)
+        ? parseCsv(fs.readFileSync(csvPath, 'utf-8'))
+            .map((r) => ({
+              date: r.date,
+              lab: r.lab,
+              model_name: r.model_name,
+              score: Number(r.score),
+              unit: r.unit || unit,
+              is_frontier: String(r.is_frontier).toLowerCase() === 'true',
+              source_url: r.source_url || '',
+              retrieved_at: r.retrieved_at || retrievedAt,
+            }))
+            .filter((p) => p.date && p.lab && Number.isFinite(p.score))
+        : [];
+      points =
+        existingRows.length > 0
+          ? mergeFrontierPointSets([existingRows, aaPoints], unit)
+          : aaPoints;
+      dataSource = 'Artificial Analysis API v2';
     }
 
     if (points.length > 0) {

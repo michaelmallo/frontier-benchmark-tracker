@@ -649,6 +649,77 @@ async function scrapeTerminalBenchHardAA() {
 }
 
 /**
+ * Vals AI MMLU-Pro leaderboard: https://www.vals.ai/benchmarks/mmlu_pro
+ * Dynamically discovers the Astro `benchmarkViewUrl` JSON asset and extracts overall accuracy scores.
+ */
+async function scrapeValsAiMmluPro() {
+  const pageUrl = 'https://www.vals.ai/benchmarks/mmlu_pro';
+  const res = await fetch(pageUrl, {
+    headers: { 'User-Agent': 'frontier-benchmark-tracker/0.1 (+https://github.com)' },
+  });
+  if (!res.ok) return [];
+  const html = await res.text();
+  const urlMatch =
+    html.match(/benchmarkViewUrl&quot;:\[0,&quot;([^&"]+)&quot;\]/) ||
+    html.match(/"benchmarkViewUrl":\[0,"([^"]+)"\]/);
+  if (!urlMatch) return [];
+
+  const dataUrl = new URL(urlMatch[1], 'https://www.vals.ai').toString();
+  const dataRes = await fetch(dataUrl, {
+    headers: { 'User-Agent': 'frontier-benchmark-tracker/0.1 (+https://github.com)' },
+  });
+  if (!dataRes.ok) return [];
+  const payload = await dataRes.json();
+  const overall = payload?.tasks?.overall;
+  if (!overall || typeof overall !== 'object') return [];
+
+  const rows = [];
+  for (const [modelId, entry] of Object.entries(overall)) {
+    const score = Number(entry?.accuracy);
+    if (!Number.isFinite(score) || score < 0 || score > 100) continue;
+
+    const rawName = String(modelId).includes('/')
+      ? String(modelId).slice(String(modelId).indexOf('/') + 1)
+      : String(modelId);
+    const providerPrefix = String(modelId).includes('/')
+      ? String(modelId).slice(0, String(modelId).indexOf('/'))
+      : '';
+
+    const creator =
+      normalizeLab(entry?.provider) ||
+      normalizeLab(providerPrefix) ||
+      normalizeLab(rawName);
+    if (!creator) continue;
+
+    // Extract embedded YYYY-MM-DD or YYYYMMDD release dates from model IDs when present
+    let embeddedDate = null;
+    const isoMatch = rawName.match(/(202\d-\d{2}-\d{2})/);
+    const compactMatch = rawName.match(/(202\d)(\d{2})(\d{2})/);
+    if (isoMatch) {
+      embeddedDate = normalizeDate(isoMatch[1]);
+    } else if (compactMatch) {
+      embeddedDate = normalizeDate(`${compactMatch[1]}-${compactMatch[2]}-${compactMatch[3]}`);
+    }
+
+    // Normalize underscores and strip trailing date/variant tags for cleaner slug matching
+    const cleanModel = rawName.replace(/_/g, '-');
+    const cleanSlug = cleanModel
+      .replace(/-(?:202\d-\d{2}-\d{2}|202\d\d{4}|preview|exp-\d{2}-\d{2}|thinking|reasoning)$/gi, '')
+      .replace(/-(?:202\d-\d{2}-\d{2}|202\d\d{4}|preview|thinking|reasoning)$/gi, '');
+
+    rows.push({
+      model: cleanModel,
+      slug: cleanSlug,
+      creator,
+      score: Math.round(score * 100) / 100,
+      date: embeddedDate,
+      sourceUrl: pageUrl,
+    });
+  }
+  return rows;
+}
+
+/**
  * Dedicated authoritative connectors for specific benchmarks.
  * `replaceExisting: true` replaces existing CSV rows (used when transforming a metric).
  */
@@ -661,8 +732,14 @@ const CUSTOM_BENCHMARK_SOURCES = {
     replaceExisting: true,
   },
   'MMLU-Pro': {
-    label: 'benchlm:mmlu-pro',
-    fetchRows: async () => (await scrapeBenchLm('mmlu-pro')).rows,
+    label: 'benchlm:mmlu-pro + vals.ai/benchmarks/mmlu_pro',
+    fetchRows: async () => {
+      const [benchLm, valsRows] = await Promise.all([
+        scrapeBenchLm('mmlu-pro').catch(() => ({ rows: [] })),
+        scrapeValsAiMmluPro().catch(() => []),
+      ]);
+      return [...(benchLm?.rows || []), ...valsRows];
+    },
     replaceExisting: false,
   },
   'SpreadsheetBench 2': {
