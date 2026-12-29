@@ -1,7 +1,17 @@
 date,lab,model_name,score,unit,is_frontier,source_url,retrieved_at
-2026-09-29,OpenAI,GPT-6.1 Sol,40.08,%,true,https://spreadsheetbench.github.io/leaderboard/?dataset=v2-verified,2026-12-29T21:33:09.078Z
-2026-12-02,Anthropic,Fable 5.2,70.04,%,true,https://spreadsheetbench.github.io/leaderboard/?dataset=v2-verified,2026-12-29T21:33:09.078Z
-2026-12-02,Google DeepMind,Gemini 4 Hydrogen,53.44,%,true,https://spreadsheetbench.github.io/leaderboard/?dataset=v2-verified,2026-12-29T21:33:09.078Z
-2026-12-02,Meta,Muse Wonder,40.49,%,true,https://spreadsheetbench.github.io/leaderboard/?dataset=v2-verified,2026-12-29T21:33:09.078Z
-2026-12-02,OpenAI,GPT-6.2 Astra,44.13,%,true,https://spreadsheetbench.github.io/leaderboard/?dataset=v2-verified,2026-12-29T21:33:09.078Z
-2026-12-02,SpaceXAI,Grok 4.7,32.79,%,true,https://spreadsheetbench.github.io/leaderboard/?dataset=v2-verified,2026-12-29T21:33:09.078Z
+2026-02-05,Anthropic,Claude Opus 4.6,39.68,%,true,https://spreadsheetbench.github.io/leaderboard/?dataset=v2-verified,2026-12-29T21:59:00.604Z
+2026-06-30,Anthropic,Claude Sonnet 5,42.51,%,true,https://spreadsheetbench.github.io/leaderboard/?dataset=v2-verified,2026-12-29T21:59:00.604Z
+2026-09-01,Anthropic,Claude Fable 5.1,59.92,%,true,https://spreadsheetbench.github.io/leaderboard/?dataset=v2-verified,2026-12-29T21:59:00.604Z
+2026-09-03,OpenAI,GPT-6 Astra,38.06,%,true,https://spreadsheetbench.github.io/leaderboard/?dataset=v2-verified,2026-12-29T21:59:00.604Z
+2026-09-21,SpaceXAI,Grok 4.7,32.79,%,true,https://spreadsheetbench.github.io/leaderboard/?dataset=v2-verified,2026-12-29T21:59:00.604Z
+2026-09-22,Anthropic,Claude Opus 5.5,64.37,%,true,https://spreadsheetbench.github.io/leaderboard/?dataset=v2-verified,2026-12-29T21:59:00.604Z
+2026-09-22,OpenAI,GPT-6 Luna,36.84,%,false,https://spreadsheetbench.github.io/leaderboard/?dataset=v2-verified,2026-12-29T21:59:00.604Z
+2026-09-28,Anthropic,Claude Sonnet 5.5,64.78,%,true,https://spreadsheetbench.github.io/leaderboard/?dataset=v2-verified,2026-12-29T21:59:00.604Z
+2026-09-29,OpenAI,GPT-6.1 Sol,40.08,%,true,https://spreadsheetbench.github.io/leaderboard/?dataset=v2-verified,2026-12-29T21:59:00.604Z
+2026-10-07,Anthropic,Claude Haiku 5.5,48.18,%,false,https://spreadsheetbench.github.io/leaderboard/?dataset=v2-verified,2026-12-29T21:59:00.604Z
+2026-10-12,Meta,Muse Wonder,40.49,%,true,https://spreadsheetbench.github.io/leaderboard/?dataset=v2-verified,2026-12-29T21:59:00.604Z
+2026-11-09,Anthropic,Claude Fable 5.2,70.04,%,true,https://spreadsheetbench.github.io/leaderboard/?dataset=v2-verified,2026-12-29T21:59:00.604Z
+2026-11-12,Google DeepMind,Gemini 4 Hydrogen,54.25,%,true,https://spreadsheetbench.github.io/leaderboard/?dataset=v2-verified,2026-12-29T21:59:00.604Z
+2026-11-17,OpenAI,GPT-6.2 Astra,44.53,%,true,https://spreadsheetbench.github.io/leaderboard/?dataset=v2-verified,2026-12-29T21:59:00.604Z
+2026-11-18,Google DeepMind,Gemini 4 Neon,63.56,%,true,https://spreadsheetbench.github.io/leaderboard/?dataset=v2-verified,2026-12-29T21:59:00.604Z
+2026-12-11,OpenAI,GPT-6.3 Astra,42.11,%,false,https://spreadsheetbench.github.io/leaderboard/?dataset=v2-verified,2026-12-29T21:59:00.604Z
