@@ -8,11 +8,11 @@
     "humanBaselineSource": "ARC Prize human baseline"
   },
   "ARC-AGI-2": {
-    "humanBaseline": 100,
-    "humanBaselineSource": "ARC-AGI-2 human panel baseline"
+    "humanBaseline": 85,
+    "humanBaselineSource": "ARC-AGI-2 human baseline"
   },
   "ARC-AGI-3": {
-    "humanBaseline": 100,
+    "humanBaseline": 85,
     "humanBaselineSource": "ARC-AGI-3 human baseline"
   },
   "CharXiv": {
@@ -38,11 +38,6 @@
   "Terminal-Bench 4.1": {
     "humanBaseline": 84,
     "humanBaselineSource": "Terminal-Bench 4.1 human baseline"
-  },
-  "Vending-Bench 2": {
-    "humanBaseline": 844.05,
-    "humanBaselineSource": "Andon Labs human baseline final balance",
-    "maxScore": null
   },
   "FrontierMath v2 Tiers 1-4": {
     "estimatedSaturation": 95,

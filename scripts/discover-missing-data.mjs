@@ -34,8 +34,6 @@ const BENCHLM_SLUG_HINTS = {
     'aa-omniscience-decision-non-hallucination',
   ],
   "Agents' Last Exam (ALE v1.1)": ['agentslastexam', 'agents-last-exam-linux', 'agentslastexamcli'],
-  'AIME 2024': ['aime2024', 'aime-2024'],
-  'AIME 2025': ['aime2025', 'aime-2025', 'aa-aime-2025'],
   'ARC-AGI-3': ['arcagi3', 'arc-agi-3'],
   'Artificial Analysis Agentic Index': ['aaagenticindex'],
   'Artificial Analysis Coding Index': ['aacodingindex'],
@@ -44,15 +42,10 @@ const BENCHLM_SLUG_HINTS = {
   CharXiv: ['charxiv', 'charxiv-overall', 'charxiv-no-tools'],
   ClockBench: ['clockbench'],
   CyberGym: ['cybergym', 'aa-cybergym-e2e'],
-  ERQA: ['erqa'],
   'GDPval-AA v2.1': ['gdpvalaa'],
   'GraphWalks BFS 256K-1M': ['graphwalks-bfs-256k-1m', 'graphwalks-bfs-128k'],
-  HumanEval: ['humaneval', 'human-eval'],
   "Humanity's Last Exam Diamond": ['hle-diamond', 'scale-hle-diamond'],
-  'LongBench v2': ['longbench-v2', 'longbenchv2'],
   'MCP Atlas': ['scale-mcp-atlas', 'mcp-atlas'],
-  'MedQA (USMLE)': ['valsmedqa', 'medqa'],
-  MindCube: ['mindcube'],
   'MLE-bench (Full 75 Kaggle Tasks)': ['mle-bench', 'mlebench'],
   'MMLU-Pro': ['mmlu-pro', 'mmlupro'],
   NL2Repo: ['nl2repo'],
@@ -517,42 +510,6 @@ async function scrapeSpreadsheetBench2() {
     }));
 }
 
-async function scrapeLongBenchV2() {
-  const sourceUrl = 'https://longbench2.github.io/';
-  const res = await fetch(sourceUrl, {
-    headers: { 'User-Agent': 'frontier-benchmark-tracker/0.1 (+https://github.com)' },
-    cache: 'no-store',
-  });
-  if (!res.ok) throw new Error(`LongBench v2 HTTP ${res.status}`);
-  const html = await res.text();
-  const tableMatch = html.match(/<table[^>]*id="results"[\s\S]*?<tbody[^>]*>([\s\S]*?)<\/tbody>/i);
-  if (!tableMatch) return [];
-
-  const rows = [];
-  for (const tr of tableMatch[1].matchAll(/<tr[^>]*>([\s\S]*?)<\/tr>/gi)) {
-    const tds = [...tr[1].matchAll(/<td[^>]*>([\s\S]*?)<\/td>/gi)].map((m) => m[1]);
-    if (tds.length < 7) continue;
-    const modelLink = tds[1].match(/<a[^>]*>([\s\S]*?)<\/a>/i);
-    const orgP = tds[1].match(/<p[^>]*>([\s\S]*?)<\/p>/i);
-    const model = stripHtml(modelLink ? modelLink[1] : tds[1]).replace(/[^\x20-\x7E]+/g, '').trim();
-    const creator = stripHtml(orgP ? orgP[1] : model);
-    const date = normalizeDate(stripHtml(tds[4]));
-    const overallNoCot = Number(stripHtml(tds[5]).replace(/[^0-9.-]/g, ''));
-    const overallCot = Number(stripHtml(tds[6]).replace(/[^0-9.-]/g, ''));
-    const validScores = [overallNoCot, overallCot].filter((n) => Number.isFinite(n) && n > 0);
-    if (!model || validScores.length === 0) continue;
-    rows.push({
-      model,
-      slug: '',
-      creator,
-      score: Math.max(...validScores),
-      date,
-      sourceUrl,
-    });
-  }
-  return rows;
-}
-
 async function scrapeClockBench() {
   const sourceUrl = 'https://clockbench.ai/';
   const res = await fetch(sourceUrl, {
@@ -649,6 +606,127 @@ async function scrapeTerminalBenchHardAA() {
 }
 
 /**
+ * Vals AI MMLU-Pro leaderboard: https://www.vals.ai/benchmarks/mmlu_pro
+ * Dynamically discovers the Astro `benchmarkViewUrl` JSON asset and extracts overall accuracy scores.
+ */
+async function scrapeValsAiMmluPro() {
+  const pageUrl = 'https://www.vals.ai/benchmarks/mmlu_pro';
+  const res = await fetch(pageUrl, {
+    headers: { 'User-Agent': 'frontier-benchmark-tracker/0.1 (+https://github.com)' },
+  });
+  if (!res.ok) return [];
+  const html = await res.text();
+  const urlMatch =
+    html.match(/benchmarkViewUrl&quot;:\[0,&quot;([^&"]+)&quot;\]/) ||
+    html.match(/"benchmarkViewUrl":\[0,"([^"]+)"\]/);
+  if (!urlMatch) return [];
+
+  const dataUrl = new URL(urlMatch[1], 'https://www.vals.ai').toString();
+  const dataRes = await fetch(dataUrl, {
+    headers: { 'User-Agent': 'frontier-benchmark-tracker/0.1 (+https://github.com)' },
+  });
+  if (!dataRes.ok) return [];
+  const payload = await dataRes.json();
+  const overall = payload?.tasks?.overall;
+  if (!overall || typeof overall !== 'object') return [];
+
+  const rows = [];
+  for (const [modelId, entry] of Object.entries(overall)) {
+    const score = Number(entry?.accuracy);
+    if (!Number.isFinite(score) || score < 0 || score > 100) continue;
+
+    const rawName = String(modelId).includes('/')
+      ? String(modelId).slice(String(modelId).indexOf('/') + 1)
+      : String(modelId);
+    const providerPrefix = String(modelId).includes('/')
+      ? String(modelId).slice(0, String(modelId).indexOf('/'))
+      : '';
+
+    const creator =
+      normalizeLab(entry?.provider) ||
+      normalizeLab(providerPrefix) ||
+      normalizeLab(rawName);
+    if (!creator) continue;
+
+    // Extract embedded YYYY-MM-DD or YYYYMMDD release dates from model IDs when present
+    let embeddedDate = null;
+    const isoMatch = rawName.match(/(202\d-\d{2}-\d{2})/);
+    const compactMatch = rawName.match(/(202\d)(\d{2})(\d{2})/);
+    if (isoMatch) {
+      embeddedDate = normalizeDate(isoMatch[1]);
+    } else if (compactMatch) {
+      embeddedDate = normalizeDate(`${compactMatch[1]}-${compactMatch[2]}-${compactMatch[3]}`);
+    }
+
+    // Normalize underscores and strip trailing date/variant tags for cleaner slug matching
+    const cleanModel = rawName.replace(/_/g, '-');
+    const cleanSlug = cleanModel
+      .replace(/-(?:202\d-\d{2}-\d{2}|202\d\d{4}|preview|exp-\d{2}-\d{2}|thinking|reasoning)$/gi, '')
+      .replace(/-(?:202\d-\d{2}-\d{2}|202\d\d{4}|preview|thinking|reasoning)$/gi, '');
+
+    rows.push({
+      model: cleanModel,
+      slug: cleanSlug,
+      creator,
+      score: Math.round(score * 100) / 100,
+      date: embeddedDate,
+      sourceUrl: pageUrl,
+    });
+  }
+  return rows;
+}
+
+/**
+ * BenchLeader GDPval-AA v2.1 leaderboard: https://www.benchleader.com/benchmarks/aa_gdpval
+ * Extracts all model configurations from the Next.js RSC payload (`self.__next_f`).
+ */
+async function scrapeBenchLeaderGdpval() {
+  const pageUrl = 'https://www.benchleader.com/benchmarks/aa_gdpval';
+  const res = await fetch(pageUrl, {
+    headers: { 'User-Agent': 'frontier-benchmark-tracker/0.1 (+https://github.com)' },
+  });
+  if (!res.ok) return [];
+  const html = await res.text();
+  const chunks = [...html.matchAll(/self\.__next_f\.push\(\[1,"([\s\S]*?)"\]\)/g)]
+    .map((m) => {
+      try {
+        return JSON.parse(`"${m[1]}"`);
+      } catch {
+        return '';
+      }
+    })
+    .join('\n');
+
+  const rows = [];
+  const itemRegex =
+    /\{"id":"([^"]+)","modelId":"([^"]+)","name":"([^"]+)","developer":"([^"]+)"[^}]*?"effort":"([^"]*)"[^}]*?"value":(-?\d+(?:\.\d+)?)[^}]*?"extras":\{([^}]*)\}\}/g;
+
+  for (const m of chunks.matchAll(itemRegex)) {
+    const [, , modelId, name, developer, effort, valStr, extrasStr] = m;
+    const score = Number(valStr);
+    if (!Number.isFinite(score) || score < 0 || score > 100) continue;
+
+    const devNorm = /spacex[sa]i/i.test(developer) ? 'SpaceXAI' : developer;
+    const creator = normalizeLab(devNorm) || normalizeLab(name);
+    if (!creator) continue;
+
+    const dateMatch = extrasStr.match(/"Model released":"(\d{4}-\d{2}-\d{2})"/);
+    const date = dateMatch ? normalizeDate(dateMatch[1]) : null;
+    const displayModel = effort ? `${name} (${effort})` : name;
+
+    rows.push({
+      model: displayModel,
+      slug: modelId,
+      creator,
+      score: Math.round(score * 100) / 100,
+      date,
+      sourceUrl: pageUrl,
+    });
+  }
+  return rows;
+}
+
+/**
  * Dedicated authoritative connectors for specific benchmarks.
  * `replaceExisting: true` replaces existing CSV rows (used when transforming a metric).
  */
@@ -661,18 +739,19 @@ const CUSTOM_BENCHMARK_SOURCES = {
     replaceExisting: true,
   },
   'MMLU-Pro': {
-    label: 'benchlm:mmlu-pro',
-    fetchRows: async () => (await scrapeBenchLm('mmlu-pro')).rows,
+    label: 'benchlm:mmlu-pro + vals.ai/benchmarks/mmlu_pro',
+    fetchRows: async () => {
+      const [benchLm, valsRows] = await Promise.all([
+        scrapeBenchLm('mmlu-pro').catch(() => ({ rows: [] })),
+        scrapeValsAiMmluPro().catch(() => []),
+      ]);
+      return [...(benchLm?.rows || []), ...valsRows];
+    },
     replaceExisting: false,
   },
   'SpreadsheetBench 2': {
     label: 'spreadsheetbench.github.io (v2-verified)',
     fetchRows: scrapeSpreadsheetBench2,
-    replaceExisting: true,
-  },
-  'LongBench v2': {
-    label: 'longbench2.github.io',
-    fetchRows: scrapeLongBenchV2,
     replaceExisting: true,
   },
   ClockBench: { label: 'clockbench.ai', fetchRows: scrapeClockBench, replaceExisting: true },
@@ -694,6 +773,11 @@ const CUSTOM_BENCHMARK_SOURCES = {
   CharXiv: {
     label: 'benchlm:charxiv',
     fetchRows: async () => (await scrapeBenchLm('charxiv')).rows,
+    replaceExisting: false,
+  },
+  'GDPval-AA v2.1': {
+    label: 'benchleader:aa_gdpval',
+    fetchRows: scrapeBenchLeaderGdpval,
     replaceExisting: false,
   },
 };
