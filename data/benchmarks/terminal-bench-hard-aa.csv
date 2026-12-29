@@ -1,1 +1,17 @@
 date,lab,model_name,score,unit,is_frontier,source_url,retrieved_at
+2025-11-13,OpenAI,GPT-5.1 (High),45.45,%,true,https://artificialanalysis.ai/evaluations/terminalbench-hard,2026-12-29T20:19:28.176Z
+2025-11-24,Anthropic,Claude Opus 4.5 (Reasoning),46.97,%,true,https://artificialanalysis.ai/evaluations/terminalbench-hard,2026-12-29T20:19:28.176Z
+2025-12-11,OpenAI,GPT-5.2 (Xhigh),46.97,%,true,https://artificialanalysis.ai/evaluations/terminalbench-hard,2026-12-29T20:19:28.176Z
+2026-02-05,Anthropic,"Claude Opus 4.6 (Non-reasoning, High)",48.48,%,true,https://artificialanalysis.ai/evaluations/terminalbench-hard,2026-12-29T20:19:28.176Z
+2026-02-05,OpenAI,GPT-5.3 Codex (Xhigh),53.03,%,true,https://artificialanalysis.ai/evaluations/terminalbench-hard,2026-12-29T20:19:28.176Z
+2026-02-17,Anthropic,Claude Sonnet 4.6 (Max),53.03,%,true,https://artificialanalysis.ai/evaluations/terminalbench-hard,2026-12-29T20:19:28.176Z
+2026-02-19,Google DeepMind,Gemini 3.1 Pro Preview,53.79,%,true,https://artificialanalysis.ai/evaluations/terminalbench-hard,2026-12-29T20:19:28.176Z
+2026-03-05,OpenAI,GPT-5.4 (Xhigh),57.58,%,true,https://artificialanalysis.ai/evaluations/terminalbench-hard,2026-12-29T20:19:28.176Z
+2026-03-17,OpenAI,GPT-5.4 mini (Xhigh),52.27,%,false,https://artificialanalysis.ai/evaluations/terminalbench-hard,2026-12-29T20:19:28.176Z
+2026-04-08,Meta,Muse Spark,45.45,%,true,https://artificialanalysis.ai/evaluations/terminalbench-hard,2026-12-29T20:19:28.176Z
+2026-04-16,Anthropic,"Claude Opus 4.7 (Non-reasoning, High)",54.55,%,true,https://artificialanalysis.ai/evaluations/terminalbench-hard,2026-12-29T20:19:28.176Z
+2026-04-23,OpenAI,GPT-5.5 (Xhigh),60.61,%,true,https://artificialanalysis.ai/evaluations/terminalbench-hard,2026-12-29T20:19:28.176Z
+2026-05-19,Google DeepMind,Gemini 3.5 Flash (Minimal),46.21,%,false,https://artificialanalysis.ai/evaluations/terminalbench-hard,2026-12-29T20:19:28.176Z
+2026-05-28,Anthropic,Claude Opus 4.8 (Max),58.33,%,true,https://artificialanalysis.ai/evaluations/terminalbench-hard,2026-12-29T20:19:28.176Z
+2026-06-09,Anthropic,"Claude Fable 5 (Max, Opus 4.8 Fallback)",62.88,%,true,https://artificialanalysis.ai/evaluations/terminalbench-hard,2026-12-29T20:19:28.176Z
+2026-07-09,OpenAI,GPT-5.6 Sol (Max),65.91,%,true,https://artificialanalysis.ai/evaluations/terminalbench-hard,2026-12-29T20:19:28.176Z

@@ -15,6 +15,8 @@ const MANIFEST_PATH = path.join(BENCHMARKS_DIR, 'manifest.json');
 const EPOCH_ZIP_URL = 'https://epoch.ai/data/benchmark_data.zip';
 const ARTIFICIAL_ANALYSIS_API_URL = 'https://artificialanalysis.ai/api/v2/language/models/free';
 const BENCHLM_INDEX_URL = 'https://benchlm.ai/benchmarks';
+const TERMINAL_BENCH_HARD_AA_URL =
+  'https://artificialanalysis.ai/evaluations/terminalbench-hard?model-filters=proprietary%2Clarge-models%2Creasoning-models&models=gemini-3-5-flash%2Cgpt-5-2-codex%2Cgrok-4-20-0309%2Cgpt-5-1-codex%2Cgpt-5-6-sol-low%2Cnova-2-0-pro-reasoning-medium%2Cgpt-5-5%2Cclaude-opus-4-5-thinking%2Cgemini-2-5-pro%2Cgpt-5-4-mini-medium%2Cgpt-5%2Cgpt-5-2%2Cgpt-5-1%2Cgemini-3-5-flash-medium%2Cgpt-5-4-low%2Cclaude-opus-4-6-adaptive%2Cgpt-5-3-codex%2Co1%2Cgpt-5-codex%2Cgrok-4-3-medium%2Cgpt-5-medium%2Cgrok-4%2Cqwen3-7-max%2Cgpt-5-5-medium%2Cgpt-5-6-sol-medium%2Cgemini-3-flash-reasoning%2Cgpt-5-low%2Cgpt-5-6-terra-high%2Cgpt-5-2-medium%2Cclaude-4-opus-thinking%2Cgpt-5-6-sol-high%2Cclaude-4-5-sonnet-thinking%2Cgrok-4-3%2Cclaude-opus-4-8%2Cgpt-5-6-terra-xhigh%2Cclaude-4-5-haiku-reasoning%2Cgpt-5-4%2Cgpt-5-5-high%2Cgemini-3-pro-low%2Cgpt-5-4-mini%2Cgemini-3-1-pro-preview%2Cgpt-5-6-terra%2Cgrok-4-20%2Cgpt-5-5-low%2Cgpt-5-6-terra-low%2Cclaude-4-1-opus-thinking%2Cclaude-fable-5%2Cgemini-3-pro%2Cgpt-5-6-sol%2Cgpt-5-6-sol-xhigh%2Cclaude-sonnet-4-6-adaptive%2Cgpt-5-5-instant-05-26%2Cclaude-opus-4-7%2Cqwen3-6-plus%2Cnova-2-0-pro-reasoning-low%2Cgrok-4-3-low';
 const TRACKED_LABS = ['OpenAI', 'Anthropic', 'Google DeepMind', 'Meta', 'SpaceXAI'];
 const CSV_HEADER = 'date,lab,model_name,score,unit,is_frontier,source_url,retrieved_at';
 
@@ -63,7 +65,6 @@ const BENCHLM_SLUG_HINTS = {
   'SpreadsheetBench 2': ['spreadsheetbench2', 'spreadsheetbench-2'],
   'SWE-Bench Pro': ['swe-bench-pro'],
   'SWE-bench Pro V2 Full': ['scale-swe-bench-pro-public-v2-full'],
-  'Tau-Cubed-Banking (tau-knowledge)': ['aatau3banking', 'tau3-bench'],
   'Tau-Squared-Bench': ['tau2-bench', 'tau-bench'],
   'Terminal-Bench Hard (AA)': ['terminal-bench-hard'],
   ZeroBench: ['zerobench'],
@@ -128,8 +129,9 @@ function normalizeModelKey(name) {
 function normalizeLab(raw) {
   if (!raw) return null;
   const s = String(raw).toLowerCase();
+  if (s.includes('multi-model')) return null;
   if (s.includes('openai') || /\bgpt[-\s]?\d|\bo[134](?:[-\s]|$)/.test(s)) return 'OpenAI';
-  if (s.includes('anthropic') || s.includes('claude')) return 'Anthropic';
+  if (s.includes('anthropic') || s.includes('claude') || /\bfable\s*\d/.test(s)) return 'Anthropic';
   if (s.includes('deepmind') || s.includes('google') || s.includes('gemini') || s.includes('gemma')) {
     return 'Google DeepMind';
   }
@@ -292,7 +294,13 @@ async function buildReleaseDateLookup() {
 }
 
 function resolveModelDate(modelName, slug, dateByKey) {
-  const candidates = [modelName, slug, String(modelName || '').replace(/\s*\([^)]*\)/g, '')];
+  const raw = String(modelName || '').trim();
+  const strippedEffort = raw
+    .replace(/\s*\([^)]*\)/g, '')
+    .replace(/\s+(?:max|xhigh|high|medium|low|minimal|thinking|adaptive|reasoning|non-thinking|no-thinking|none)$/i, '')
+    .trim();
+  const withClaudePrefix = /^fable\s+\d/i.test(strippedEffort) ? `Claude ${strippedEffort}` : '';
+  const candidates = [raw, slug, strippedEffort, withClaudePrefix].filter(Boolean);
   for (const c of candidates) {
     const key = normalizeModelKey(c);
     if (key && dateByKey.has(key)) return dateByKey.get(key);
@@ -369,6 +377,287 @@ async function scrapeBenchLm(slug) {
 
   return { url, rows: [] };
 }
+
+function stripHtml(html) {
+  return String(html || '')
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/&nbsp;/gi, ' ')
+    .replace(/&amp;/gi, '&')
+    .replace(/&lt;/gi, '<')
+    .replace(/&gt;/gi, '>')
+    .replace(/&#39;|&apos;/gi, "'")
+    .replace(/&quot;/gi, '"')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+async function scrapeCyberGym() {
+  const sourceUrl = 'https://www.cybergym.io/cybergym/';
+  const res = await fetch('https://www.cybergym.io/assets/data/cybergym.json', {
+    headers: { 'User-Agent': 'frontier-benchmark-tracker/0.1 (+https://github.com)' },
+    cache: 'no-store',
+  });
+  if (!res.ok) throw new Error(`CyberGym HTTP ${res.status}`);
+  const data = await res.json();
+  const entries = Array.isArray(data?.level1) ? data.level1 : [];
+  return entries
+    .filter((e) => typeof e?.score_10 === 'number' && Number.isFinite(e.score_10))
+    .map((e) => ({
+      model: String(e.model || '').trim(),
+      slug: '',
+      creator: String(e.model || '').trim(),
+      score: e.score_10,
+      date: normalizeDate(e.model_release_date || e.date),
+      sourceUrl,
+    }));
+}
+
+async function scrapeZeroBench() {
+  const sourceUrl = 'https://zerobench.github.io/';
+  const res = await fetch(sourceUrl, {
+    headers: { 'User-Agent': 'frontier-benchmark-tracker/0.1 (+https://github.com)' },
+    cache: 'no-store',
+  });
+  if (!res.ok) throw new Error(`ZeroBench HTTP ${res.status}`);
+  const html = await res.text();
+  const tableMatch = html.match(/<table[^>]*id="sortableTable"[\s\S]*?<tbody[^>]*>([\s\S]*?)<\/tbody>/i);
+  if (!tableMatch) return [];
+
+  const rows = [];
+  for (const tr of tableMatch[1].matchAll(/<tr[^>]*>([\s\S]*?)<\/tr>/gi)) {
+    const tds = [...tr[1].matchAll(/<td([^>]*)>([\s\S]*?)<\/td>/gi)];
+    if (tds.length < 2) continue;
+    const model = stripHtml(tds[0][2]);
+    const sortAttr = tds[1][1].match(/data-sort="([^"]+)"/i);
+    const rawScore = sortAttr ? Number(sortAttr[1]) : Number(stripHtml(tds[1][2]).replace('%', ''));
+    if (!model || !Number.isFinite(rawScore)) continue;
+    rows.push({
+      model,
+      slug: '',
+      creator: model,
+      score: rawScore,
+      date: null,
+      sourceUrl,
+    });
+  }
+  return rows;
+}
+
+async function scrapeOmniscienceNonHallucination() {
+  const { url, rows } = await scrapeBenchLm('omnisciencehallucinationrate');
+  return rows
+    .filter((r) => typeof r.score === 'number' && Number.isFinite(r.score))
+    .map((r) => {
+      const hallRate = r.score <= 1.01 ? r.score * 100 : r.score;
+      return {
+        ...r,
+        score: Number(Math.max(0, Math.min(100, 100 - hallRate)).toFixed(2)),
+        sourceUrl: url,
+      };
+    });
+}
+
+async function scrapeSpreadsheetBench2() {
+  const sourceUrl = 'https://spreadsheetbench.github.io/leaderboard/?dataset=v2-verified';
+  const res = await fetch('https://spreadsheetbench.github.io/data/leaderboard-v2-verified.json', {
+    headers: { 'User-Agent': 'frontier-benchmark-tracker/0.1 (+https://github.com)' },
+    cache: 'no-store',
+  });
+  if (!res.ok) throw new Error(`SpreadsheetBench 2 HTTP ${res.status}`);
+  const data = await res.json();
+  if (!Array.isArray(data)) return [];
+  return data
+    .filter((e) => typeof e?.score === 'number' && Number.isFinite(e.score))
+    .map((e) => ({
+      model: String(e.model || '').trim(),
+      slug: '',
+      creator: String(e.organization || e.model || '').trim(),
+      score: e.score,
+      date: normalizeDate(e.date),
+      sourceUrl,
+    }));
+}
+
+async function scrapeLongBenchV2() {
+  const sourceUrl = 'https://longbench2.github.io/';
+  const res = await fetch(sourceUrl, {
+    headers: { 'User-Agent': 'frontier-benchmark-tracker/0.1 (+https://github.com)' },
+    cache: 'no-store',
+  });
+  if (!res.ok) throw new Error(`LongBench v2 HTTP ${res.status}`);
+  const html = await res.text();
+  const tableMatch = html.match(/<table[^>]*id="results"[\s\S]*?<tbody[^>]*>([\s\S]*?)<\/tbody>/i);
+  if (!tableMatch) return [];
+
+  const rows = [];
+  for (const tr of tableMatch[1].matchAll(/<tr[^>]*>([\s\S]*?)<\/tr>/gi)) {
+    const tds = [...tr[1].matchAll(/<td[^>]*>([\s\S]*?)<\/td>/gi)].map((m) => m[1]);
+    if (tds.length < 7) continue;
+    const modelLink = tds[1].match(/<a[^>]*>([\s\S]*?)<\/a>/i);
+    const orgP = tds[1].match(/<p[^>]*>([\s\S]*?)<\/p>/i);
+    const model = stripHtml(modelLink ? modelLink[1] : tds[1]).replace(/[^\x20-\x7E]+/g, '').trim();
+    const creator = stripHtml(orgP ? orgP[1] : model);
+    const date = normalizeDate(stripHtml(tds[4]));
+    const overallNoCot = Number(stripHtml(tds[5]).replace(/[^0-9.-]/g, ''));
+    const overallCot = Number(stripHtml(tds[6]).replace(/[^0-9.-]/g, ''));
+    const validScores = [overallNoCot, overallCot].filter((n) => Number.isFinite(n) && n > 0);
+    if (!model || validScores.length === 0) continue;
+    rows.push({
+      model,
+      slug: '',
+      creator,
+      score: Math.max(...validScores),
+      date,
+      sourceUrl,
+    });
+  }
+  return rows;
+}
+
+async function scrapeClockBench() {
+  const sourceUrl = 'https://clockbench.ai/';
+  const res = await fetch(sourceUrl, {
+    headers: { 'User-Agent': 'frontier-benchmark-tracker/0.1 (+https://github.com)' },
+    cache: 'no-store',
+  });
+  if (!res.ok) throw new Error(`ClockBench HTTP ${res.status}`);
+  const html = await res.text();
+  const tableMatch = html.match(/<table[\s\S]*?<tbody[^>]*>([\s\S]*?)<\/tbody>/i);
+  if (!tableMatch) return [];
+
+  const rows = [];
+  for (const tr of tableMatch[1].matchAll(/<tr[^>]*>([\s\S]*?)<\/tr>/gi)) {
+    const tds = [...tr[1].matchAll(/<td[^>]*>([\s\S]*?)<\/td>/gi)].map((m) => stripHtml(m[1]));
+    if (tds.length < 4) continue;
+    const model = tds[1];
+    const score = Number(tds[2].replace(/[^0-9.-]/g, ''));
+    const creator = tds[3];
+    if (!model || !creator || !Number.isFinite(score)) continue;
+    rows.push({
+      model,
+      slug: '',
+      creator,
+      score,
+      date: null,
+      sourceUrl,
+    });
+  }
+  return rows;
+}
+
+async function scrapeSlopCodeBench() {
+  const sourceUrl = 'https://www.scbench.ai/leaderboard';
+  const res = await fetch(sourceUrl, {
+    headers: { 'User-Agent': 'frontier-benchmark-tracker/0.1 (+https://github.com)' },
+    cache: 'no-store',
+  });
+  if (!res.ok) throw new Error(`SlopCodeBench HTTP ${res.status}`);
+  const html = await res.text();
+  const tableMatch = html.match(/<table[\s\S]*?<tbody[^>]*>([\s\S]*?)<\/tbody>/i);
+  if (!tableMatch) return [];
+
+  const rows = [];
+  for (const tr of tableMatch[1].matchAll(/<tr[^>]*>([\s\S]*?)<\/tr>/gi)) {
+    const tds = [...tr[1].matchAll(/<td[^>]*>([\s\S]*?)<\/td>/gi)].map((m) => stripHtml(m[1]));
+    if (tds.length < 4) continue;
+    const model = tds[0];
+    const score = Number(tds[3].replace(/[^0-9.-]/g, ''));
+    if (!model || !Number.isFinite(score)) continue;
+    rows.push({
+      model,
+      slug: '',
+      creator: model,
+      score,
+      date: null,
+      sourceUrl,
+    });
+  }
+  return rows;
+}
+
+async function scrapeTerminalBenchHardAA() {
+  const res = await fetch(TERMINAL_BENCH_HARD_AA_URL, {
+    headers: { 'User-Agent': 'frontier-benchmark-tracker/0.1 (+https://github.com)' },
+    cache: 'no-store',
+  });
+  if (!res.ok) throw new Error(`Terminal-Bench Hard AA HTTP ${res.status}`);
+  const html = await res.text();
+  // Next.js RSC payload escapes quotes as \" inside self.__next_f.push([...])
+  const unescaped = html.replace(/\\"/g, '"');
+
+  const rows = [];
+  // Split on top-level model objects (distinguished from nested creator objects by "shortName")
+  const chunks = unescaped.split(/\{"id":"[0-9a-f-]{36}",(?="slug":"[^"]+","name":"[^"]+","shortName":)/);
+  for (const chunk of chunks.slice(1)) {
+    const slugM = chunk.match(/^"slug":"([^"]+)"/);
+    const nameM = chunk.match(/"name":"([^"]+)"/);
+    const dateM = chunk.match(/"releaseDate":"(\d{4}-\d{2}-\d{2})"/);
+    const creatorM = chunk.match(/"creator":\{[^}]*"name":"([^"]+)"/);
+    const scoreM = chunk.match(/"score":([0-9]+(?:\.[0-9]+)?)/);
+    if (!slugM || !nameM || !dateM || !creatorM || !scoreM) continue;
+    const score = Number(scoreM[1]);
+    if (!Number.isFinite(score)) continue;
+    rows.push({
+      model: nameM[1],
+      slug: slugM[1],
+      creator: creatorM[1],
+      score,
+      date: dateM[1],
+      sourceUrl: 'https://artificialanalysis.ai/evaluations/terminalbench-hard',
+    });
+  }
+  return rows;
+}
+
+/**
+ * Dedicated authoritative connectors for specific benchmarks.
+ * `replaceExisting: true` replaces existing CSV rows (used when transforming a metric).
+ */
+const CUSTOM_BENCHMARK_SOURCES = {
+  CyberGym: { label: 'cybergym.io', fetchRows: scrapeCyberGym, replaceExisting: true },
+  ZeroBench: { label: 'zerobench.github.io', fetchRows: scrapeZeroBench, replaceExisting: true },
+  'AA-Omniscience v1.1 Non-Hallucination Rate': {
+    label: 'benchlm:omnisciencehallucinationrate (100 - rate)',
+    fetchRows: scrapeOmniscienceNonHallucination,
+    replaceExisting: true,
+  },
+  'MMLU-Pro': {
+    label: 'benchlm:mmlu-pro',
+    fetchRows: async () => (await scrapeBenchLm('mmlu-pro')).rows,
+    replaceExisting: false,
+  },
+  'SpreadsheetBench 2': {
+    label: 'spreadsheetbench.github.io (v2-verified)',
+    fetchRows: scrapeSpreadsheetBench2,
+    replaceExisting: true,
+  },
+  'LongBench v2': {
+    label: 'longbench2.github.io',
+    fetchRows: scrapeLongBenchV2,
+    replaceExisting: true,
+  },
+  ClockBench: { label: 'clockbench.ai', fetchRows: scrapeClockBench, replaceExisting: true },
+  SlopCodeBench: {
+    label: 'scbench.ai/leaderboard',
+    fetchRows: scrapeSlopCodeBench,
+    replaceExisting: true,
+  },
+  'Terminal-Bench Hard (AA)': {
+    label: 'artificialanalysis.ai/evaluations/terminalbench-hard',
+    fetchRows: scrapeTerminalBenchHardAA,
+    replaceExisting: true,
+  },
+  'OSWorld 2.1': {
+    label: 'benchlm:osworld-2-1',
+    fetchRows: async () => (await scrapeBenchLm('osworld-2-1')).rows,
+    replaceExisting: false,
+  },
+  CharXiv: {
+    label: 'benchlm:charxiv',
+    fetchRows: async () => (await scrapeBenchLm('charxiv')).rows,
+    replaceExisting: false,
+  },
+};
 
 /**
  * Attempt to parse Markdown leaderboard tables from an official GitHub repo README.
@@ -628,8 +917,12 @@ async function main() {
     const meta = manifestBySlug.get(slug);
     if (opts.all) return true;
     if (opts.onlyEmpty) return !meta?.dataAvailable;
-    // Default: benchmarks with no data OR missing at least one tracked lab
-    return !meta?.dataAvailable || (meta.labsPresent?.length ?? 0) < TRACKED_LABS.length;
+    // Default: custom-configured sources, benchmarks with no data, or missing at least one tracked lab
+    return (
+      Boolean(CUSTOM_BENCHMARK_SOURCES[name]) ||
+      !meta?.dataAvailable ||
+      (meta.labsPresent?.length ?? 0) < TRACKED_LABS.length
+    );
   });
 
   console.log(
@@ -663,9 +956,25 @@ async function main() {
 
     let candidates = [];
     const sourcesUsed = [];
+    let replaceExisting = false;
 
-    // Stage 1: BenchLM catalog
-    const benchLmSlug = findBenchLmSlug(name, slug, benchLmSlugs);
+    // Stage 0: Dedicated authoritative custom source if configured
+    const customSource = CUSTOM_BENCHMARK_SOURCES[name];
+    if (customSource) {
+      try {
+        const customRows = await customSource.fetchRows();
+        if (customRows.length > 0) {
+          candidates.push(...customRows);
+          sourcesUsed.push(customSource.label);
+          replaceExisting = Boolean(customSource.replaceExisting);
+        }
+      } catch (err) {
+        console.warn(`  [warn] Custom source (${customSource.label}) failed for ${name}: ${err.message}`);
+      }
+    }
+
+    // Stage 1: BenchLM catalog (if no custom source returned rows)
+    const benchLmSlug = candidates.length === 0 ? findBenchLmSlug(name, slug, benchLmSlugs) : null;
     if (benchLmSlug) {
       try {
         const res = await scrapeBenchLm(benchLmSlug);
@@ -702,12 +1011,13 @@ async function main() {
 
     if (candidates.length === 0) continue;
 
-    const merged = mergeAndRecomputeFrontier(existingRows, candidates, unit, dateByKey, retrievedAt);
+    const baseRows = replaceExisting ? [] : existingRows;
+    const merged = mergeAndRecomputeFrontier(baseRows, candidates, unit, dateByKey, retrievedAt);
     if (merged.changed) {
       updatedBenchmarks++;
       totalAddedPoints += merged.addedCount;
       console.log(
-        `  [+] ${name} (${slug}): +${merged.addedCount} point(s) -> ${merged.points.length} total via [${sourcesUsed.join(', ')}]`
+        `  [+] ${name} (${slug}): ${replaceExisting ? 'replaced with' : `+${merged.addedCount} ->`} ${merged.points.length} total via [${sourcesUsed.join(', ')}]`
       );
       if (!opts.dryRun) {
         writeCsv(csvPath, merged.points);

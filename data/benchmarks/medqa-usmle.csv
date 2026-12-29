@@ -14,7 +14,7 @@ date,lab,model_name,score,unit,is_frontier,source_url,retrieved_at
 2025-04-09,SpaceXAI,Grok 3,83.85,%,false,https://benchlm.ai/benchmarks/valsmedqa,2026-12-29T19:04:00.773Z
 2025-04-14,OpenAI,GPT-4.1,91.18,%,false,https://benchlm.ai/benchmarks/valsmedqa,2026-12-29T19:04:00.773Z
 2025-04-16,OpenAI,o3,96.06,%,false,https://benchlm.ai/benchmarks/valsmedqa,2026-12-29T19:04:00.773Z
-2025-04-17,Google DeepMind,Gemini 2.5 Flash Preview 04 17,86.73,%,false,https://benchlm.ai/benchmarks/valsmedqa,2026-12-29T19:04:00.773Z
+2025-04-17,Google DeepMind,Gemini 2.5 Flash Preview 04 17 Thinking,91.02,%,false,https://benchlm.ai/benchmarks/valsmedqa,2026-12-29T20:16:17.578Z
 2025-05-22,Anthropic,Claude Opus 4,92.87,%,true,https://benchlm.ai/benchmarks/valsmedqa,2026-12-29T19:04:00.773Z
 2025-07-09,SpaceXAI,Grok 4 0709,92.49,%,true,https://benchlm.ai/benchmarks/valsmedqa,2026-12-29T19:04:00.773Z
 2025-08-05,Anthropic,Claude Opus 4.1 20250805 Thinking,93.59,%,true,https://benchlm.ai/benchmarks/valsmedqa,2026-12-29T19:04:00.773Z
@@ -22,13 +22,15 @@ date,lab,model_name,score,unit,is_frontier,source_url,retrieved_at
 2025-08-07,OpenAI,GPT-5,96.32,%,false,https://benchlm.ai/benchmarks/valsmedqa,2026-12-29T19:04:00.773Z
 2025-09-19,SpaceXAI,Grok 4 Fast (Reasoning),92.07,%,false,https://benchlm.ai/benchmarks/valsmedqa,2026-12-29T19:04:00.773Z
 2025-09-25,Google DeepMind,Gemini 2.5 Flash Preview 09 2025,91.43,%,false,https://benchlm.ai/benchmarks/valsmedqa,2026-12-29T19:04:00.773Z
+2025-09-29,Anthropic,Claude Sonnet 4.5 Thinking,94.71,%,true,https://benchlm.ai/benchmarks/valsmedqa,2026-12-29T20:16:17.578Z
+2025-10-15,Anthropic,Claude Haiku 4.5 Thinking,79.57,%,false,https://benchlm.ai/benchmarks/valsmedqa,2026-12-29T20:16:17.578Z
 2025-11-13,OpenAI,GPT-5.1,96.38,%,false,https://benchlm.ai/benchmarks/valsmedqa,2026-12-29T19:04:00.773Z
 2025-11-18,Google DeepMind,Gemini 3 Pro Preview,96.03,%,true,https://benchlm.ai/benchmarks/valsmedqa,2026-12-29T19:04:00.773Z
 2025-11-19,SpaceXAI,Grok 4.1 Fast (Reasoning),92.08,%,false,https://benchlm.ai/benchmarks/valsmedqa,2026-12-29T19:04:00.773Z
-2025-11-24,Anthropic,Claude Opus 4.5,93.16,%,false,https://benchlm.ai/benchmarks/valsmedqa,2026-12-29T19:04:00.773Z
+2025-11-24,Anthropic,Claude Opus 4.5 Thinking,95.88,%,true,https://benchlm.ai/benchmarks/valsmedqa,2026-12-29T20:16:17.578Z
 2025-12-11,OpenAI,GPT-5.2,94.13,%,false,https://benchlm.ai/benchmarks/valsmedqa,2026-12-29T19:04:00.773Z
 2025-12-17,Google DeepMind,Gemini 3 Flash Preview,95.81,%,false,https://benchlm.ai/benchmarks/valsmedqa,2026-12-29T19:04:00.773Z
-2026-02-05,Anthropic,Claude Opus 4.6 (Adaptive),95.41,%,true,https://benchlm.ai/benchmarks/valsmedqa,2026-12-29T19:04:00.773Z
+2026-02-05,Anthropic,Claude Opus 4.6 (Adaptive),95.41,%,false,https://benchlm.ai/benchmarks/valsmedqa,2026-12-29T19:04:00.773Z
 2026-02-17,Anthropic,Claude Sonnet 4.6,92.06,%,false,https://benchlm.ai/benchmarks/valsmedqa,2026-12-29T19:04:00.773Z
 2026-02-17,SpaceXAI,Grok 4.20 0309 Reasoning,94.55,%,true,https://benchlm.ai/benchmarks/valsmedqa,2026-12-29T19:04:00.773Z
 2026-02-19,Google DeepMind,Gemini 3.1 Pro Preview,96.37,%,true,https://benchlm.ai/benchmarks/valsmedqa,2026-12-29T19:04:00.773Z
