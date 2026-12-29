@@ -876,6 +876,48 @@ async function scrapeAABriefcaseRubric() {
 }
 
 /**
+ * Agents' Last Exam (ALE v1.1) official leaderboard API:
+ * https://agents-last-exam.org/api/demo/leaderboard (split === 'full')
+ */
+async function scrapeAgentsLastExam() {
+  const pageUrl = 'https://agents-last-exam.org/leaderboard';
+  const apiUrl = 'https://agents-last-exam.org/api/demo/leaderboard';
+  const res = await fetch(apiUrl, {
+    headers: { 'User-Agent': 'frontier-benchmark-tracker/0.1 (+https://github.com)' },
+    cache: 'no-store',
+  });
+  if (!res.ok) throw new Error(`ALE v1.1 HTTP ${res.status}`);
+  const payload = await res.json();
+  const rawRows = Array.isArray(payload?.rows) ? payload.rows : [];
+
+  const rows = [];
+  for (const r of rawRows) {
+    if (r?.split !== 'full') continue;
+    const rawScore = Number(r?.avgScore);
+    if (!Number.isFinite(rawScore)) continue;
+    const score =
+      rawScore <= 1.01 ? Number((rawScore * 100).toFixed(2)) : Number(rawScore.toFixed(2));
+    if (score < 0 || score > 100) continue;
+
+    const rawModel = String(r?.model || '').trim();
+    if (!rawModel) continue;
+    const cleanModel = rawModel.replace(/^(?:anthropic|openai|google|meta|xai)-/i, '');
+    const creator = normalizeLab(rawModel) || normalizeLab(cleanModel);
+    if (!creator) continue;
+
+    rows.push({
+      model: cleanModel,
+      slug: cleanModel,
+      creator,
+      score,
+      date: null,
+      sourceUrl: pageUrl,
+    });
+  }
+  return rows;
+}
+
+/**
  * Zapier AutomationBench 1.5.3 leaderboard: https://zapier.com/benchmarks
  * Dynamically locates the Framer client bundle containing the 135-row v1.5.3 pass^5 dataset.
  */
@@ -1064,6 +1106,11 @@ const CUSTOM_BENCHMARK_SOURCES = {
   'AA-Briefcase v1.1': {
     label: 'artificialanalysis.ai/evaluations/aa-briefcase (rubric-score)',
     fetchRows: scrapeAABriefcaseRubric,
+    replaceExisting: false,
+  },
+  "Agents' Last Exam (ALE v1.1)": {
+    label: 'agents-last-exam.org/leaderboard (full split)',
+    fetchRows: scrapeAgentsLastExam,
     replaceExisting: false,
   },
 };
