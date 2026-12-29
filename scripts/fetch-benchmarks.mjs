@@ -111,13 +111,6 @@ const EPOCH_BENCHMARK_MAP = {
     scaleMode: 'percent',
     sourceUrl: 'https://simple-bench.com/',
   },
-  'CritPt (Critical Point Physics)': {
-    file: 'critpt_external.csv',
-    scoreColumns: ['Accuracy', 'Score'],
-    unit: '%',
-    scaleMode: 'percent',
-    sourceUrl: 'https://github.com/CritPt-Benchmark/CritPt',
-  },
   DeepSWE: {
     file: 'deepswe_external.csv',
     scoreColumns: ['Pass@1', 'Score'],
