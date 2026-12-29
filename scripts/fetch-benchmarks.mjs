@@ -888,6 +888,31 @@ function buildModelReleaseDateMap(epochFiles, aaModels) {
  * Fetch benchmark leaderboard table from benchlm.ai (reads embedded Next.js
  * __NEXT_DATA__ leaderboard table with an HTML <table> fallback).
  */
+const benchLmModelDateCache = new Map();
+
+async function fetchBenchLmModelDate(slug) {
+  if (!slug) return null;
+  if (benchLmModelDateCache.has(slug)) return benchLmModelDateCache.get(slug);
+  try {
+    const res = await fetch(`https://benchlm.ai/models/${encodeURIComponent(slug)}`, {
+      headers: { 'User-Agent': 'frontier-benchmark-tracker/0.1 (+https://github.com)' },
+      cache: 'no-store',
+    });
+    if (!res.ok) {
+      benchLmModelDateCache.set(slug, null);
+      return null;
+    }
+    const html = await res.text();
+    const m = html.match(/"datePublished"\s*:\s*"(\d{4}-\d{2}-\d{2})"/i);
+    const dt = m ? m[1] : null;
+    benchLmModelDateCache.set(slug, dt);
+    return dt;
+  } catch {
+    benchLmModelDateCache.set(slug, null);
+    return null;
+  }
+}
+
 async function fetchBenchLmRows(url) {
   const res = await fetch(url, {
     headers: { 'User-Agent': 'frontier-benchmark-tracker/0.1 (+https://github.com)' },
@@ -1105,6 +1130,24 @@ async function main() {
     try {
       console.log(`Fetching ${benchName} table from ${cfg.url}...`);
       const rows = await fetchBenchLmRows(cfg.url);
+      for (const r of rows) {
+        if (r.date || !r.slug) continue;
+        if (!normalizeLab(r.creator)) continue;
+        if (
+          modelReleaseDates.has(normalizeModelKey(r.model)) ||
+          modelReleaseDates.has(normalizeModelKey(r.slug))
+        ) {
+          continue;
+        }
+        const dt = await fetchBenchLmModelDate(r.slug);
+        if (dt) {
+          r.date = dt;
+          const k1 = normalizeModelKey(r.model);
+          const k2 = normalizeModelKey(r.slug);
+          if (k1) modelReleaseDates.set(k1, dt);
+          if (k2) modelReleaseDates.set(k2, dt);
+        }
+      }
       benchLmCache.set(benchName, rows);
       console.log(`Extracted ${rows.length} leaderboard rows from ${cfg.url}.`);
     } catch (err) {
