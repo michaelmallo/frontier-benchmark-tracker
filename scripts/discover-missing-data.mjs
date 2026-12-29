@@ -598,13 +598,19 @@ async function scrapeSlopCodeBench() {
   for (const tr of tableMatch[1].matchAll(/<tr[^>]*>([\s\S]*?)<\/tr>/gi)) {
     const tds = [...tr[1].matchAll(/<td[^>]*>([\s\S]*?)<\/td>/gi)].map((m) => stripHtml(m[1]));
     if (tds.length < 4) continue;
-    const model = tds[0];
+    const rawModel = tds[0];
     const score = Number(tds[3].replace(/[^0-9.-]/g, ''));
-    if (!model || !Number.isFinite(score)) continue;
+    if (!rawModel || !Number.isFinite(score)) continue;
+
+    // scbench.ai omits the "Claude " prefix on Opus/Sonnet/Haiku/Fable rows
+    const isShortAnthropic = /^(?:opus|sonnet|haiku|fable)\s+\d/i.test(rawModel);
+    const model = isShortAnthropic ? `Claude ${rawModel}` : rawModel;
+    const creator = isShortAnthropic ? 'Anthropic' : model;
+
     rows.push({
       model,
       slug: '',
-      creator: model,
+      creator,
       score,
       date: null,
       sourceUrl,
