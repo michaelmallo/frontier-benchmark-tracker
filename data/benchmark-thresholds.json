@@ -27,6 +27,10 @@
     "humanBaseline": 67.7,
     "humanBaselineSource": "Suzgun et al. (2022) average human rater"
   },
+  "CharXiv": {
+    "humanBaseline": 92.1,
+    "humanBaselineSource": "CharXiv published human baseline"
+  },
   "GDPval-AA v2.1": {
     "humanBaseline": 50,
     "humanBaselineSource": "50% win-rate parity vs. human industry experts"

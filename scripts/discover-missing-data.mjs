@@ -652,6 +652,11 @@ const CUSTOM_BENCHMARK_SOURCES = {
     fetchRows: async () => (await scrapeBenchLm('osworld-2-1')).rows,
     replaceExisting: false,
   },
+  CharXiv: {
+    label: 'benchlm:charxiv',
+    fetchRows: async () => (await scrapeBenchLm('charxiv')).rows,
+    replaceExisting: false,
+  },
 };
 
 /**

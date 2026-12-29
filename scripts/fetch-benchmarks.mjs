@@ -16,6 +16,11 @@ const FRONTIER_CACHE_PATH = path.join(BENCHMARKS_DIR, 'frontier-cache.json');
 const EPOCH_ZIP_URL = 'https://epoch.ai/data/benchmark_data.zip';
 const ARTIFICIAL_ANALYSIS_API_URL = 'https://artificialanalysis.ai/api/v2/language/models/free';
 const BENCHLM_BENCHMARK_MAP = {
+  CharXiv: {
+    url: 'https://benchlm.ai/benchmarks/charxiv',
+    unit: '%',
+    scaleMode: 'percent',
+  },
   "Humanity's Last Exam Diamond": {
     url: 'https://benchlm.ai/benchmarks/hle-diamond',
     unit: '%',
