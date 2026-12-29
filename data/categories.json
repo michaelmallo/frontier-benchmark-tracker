@@ -23,10 +23,6 @@
     "slug": "general-knowledge-and-nlu",
     "description": "Covers broad natural language understanding, reading comprehension, and multi-domain academic knowledge from foundational NLP suites (GLUE, SQuAD, MMLU) to expert-authored, Google-proof frontier exams (Humanity's Last Exam)."
   },
-  "Instruction Following": {
-    "slug": "instruction-following",
-    "description": "Measures how faithfully and consistently models obey complex system prompts, formatting rules, behavioral constraints, and multi-turn instructions without drifting or violating user specifications."
-  },
   "Knowledge Work & Business Automation": {
     "slug": "knowledge-work-and-business-automation",
     "description": "Benchmarks economically valuable, long-horizon professional workflows across real occupations—producing spreadsheets, memos, presentations, freelance deliverables, and running simulated business operations."
@@ -54,9 +50,5 @@
   "Spatial Reasoning, Physics & Robotics": {
     "slug": "spatial-reasoning-physics-and-robotics",
     "description": "Evaluates 3D spatial mental modeling, intuitive physics, video world-model understanding, and embodied robotic manipulation and navigation across simulated household and physical environments."
-  },
-  "Speech & Audio": {
-    "slug": "speech-and-audio",
-    "description": "Measures automatic speech recognition (ASR) accuracy and conversational audio understanding on read speech corpora and spontaneous telephone conversations, typically tracked via Word Error Rate (WER)."
   }
 }

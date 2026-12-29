@@ -1,4 +1,0 @@
-date,lab,model_name,score,unit,is_frontier,source_url,retrieved_at
-2024-02-29,Anthropic,Claude 3 Sonnet,89.5,%,true,https://benchlm.ai/benchmarks/docvqa,2026-12-29T19:04:00.773Z
-2024-03-07,Anthropic,Claude 3 Haiku,88.8,%,false,https://benchlm.ai/benchmarks/docvqa,2026-12-29T19:04:00.773Z
-2024-06-20,Anthropic,Claude 3.5 Sonnet (initial June 2024),95.2,%,true,https://benchlm.ai/benchmarks/docvqa,2026-12-29T19:04:00.773Z
