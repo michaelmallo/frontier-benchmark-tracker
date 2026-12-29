@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-29T20:49:49.942Z",
+  "generatedAt": "2026-12-29T20:56:47.698Z",
   "trackedLabs": [
     "OpenAI",
     "Anthropic",
@@ -7,6 +7,10 @@
     "Meta",
     "SpaceXAI"
   ],
+  "globalDateRange": {
+    "minDate": "2019-11-05",
+    "maxDate": "2026-12-21"
+  },
   "attribution": {
     "epochAi": "Benchmark evaluation scores sourced from Epoch AI (https://epoch.ai/benchmarks/use-this-data) under CC-BY 4.0.",
     "artificialAnalysis": "Artificial Analysis benchmark evaluations sourced via Artificial Analysis API v2 (https://artificialanalysis.ai/)."
@@ -16,7 +20,7 @@
     "saturatedCount": 30,
     "unsaturatedCount": 33,
     "benchmarksWithData": 63,
-    "totalDataPoints": 1697
+    "totalDataPoints": 1706
   },
   "benchmarks": [
     {
@@ -41,7 +45,7 @@
       "unit": "%",
       "dataAvailable": true,
       "dataSource": "Local CSV",
-      "pointCount": 69,
+      "pointCount": 73,
       "frontierPointCount": 21,
       "labsPresent": [
         "Anthropic",
@@ -50,7 +54,7 @@
         "SpaceXAI",
         "Meta"
       ],
-      "lastUpdated": "2026-12-29T20:49:49.942Z"
+      "lastUpdated": "2026-12-29T20:56:47.698Z"
     },
     {
       "name": "AIME 2024",
@@ -83,7 +87,7 @@
         "SpaceXAI",
         "Google DeepMind"
       ],
-      "lastUpdated": "2026-12-29T20:49:49.942Z"
+      "lastUpdated": "2026-12-29T20:56:47.698Z"
     },
     {
       "name": "AIME 2025",
@@ -107,14 +111,14 @@
       "unit": "%",
       "dataAvailable": true,
       "dataSource": "Local CSV",
-      "pointCount": 7,
-      "frontierPointCount": 5,
+      "pointCount": 9,
+      "frontierPointCount": 7,
       "labsPresent": [
         "Google DeepMind",
         "OpenAI",
         "Anthropic"
       ],
-      "lastUpdated": "2026-12-29T20:49:49.942Z"
+      "lastUpdated": "2026-12-29T20:56:47.698Z"
     },
     {
       "name": "ARC-AGI-1",
@@ -147,7 +151,7 @@
         "Meta",
         "SpaceXAI"
       ],
-      "lastUpdated": "2026-12-29T20:49:49.942Z"
+      "lastUpdated": "2026-12-29T20:56:47.698Z"
     },
     {
       "name": "ARC-AGI-2",
@@ -180,7 +184,7 @@
         "Meta",
         "SpaceXAI"
       ],
-      "lastUpdated": "2026-12-29T20:49:49.942Z"
+      "lastUpdated": "2026-12-29T20:56:47.698Z"
     },
     {
       "name": "ARC-Challenge",
@@ -212,7 +216,7 @@
         "Meta",
         "Anthropic"
       ],
-      "lastUpdated": "2026-12-29T20:49:49.942Z"
+      "lastUpdated": "2026-12-29T20:56:47.698Z"
     },
     {
       "name": "BIG-Bench Hard (BBH)",
@@ -243,7 +247,7 @@
         "OpenAI",
         "Google DeepMind"
       ],
-      "lastUpdated": "2026-12-29T20:49:49.942Z"
+      "lastUpdated": "2026-12-29T20:56:47.698Z"
     },
     {
       "name": "BrowseComp",
@@ -267,13 +271,13 @@
       "unit": "%",
       "dataAvailable": true,
       "dataSource": "Local CSV",
-      "pointCount": 10,
+      "pointCount": 11,
       "frontierPointCount": 8,
       "labsPresent": [
         "OpenAI",
         "Anthropic"
       ],
-      "lastUpdated": "2026-12-29T20:49:49.942Z"
+      "lastUpdated": "2026-12-29T20:56:47.698Z"
     },
     {
       "name": "CharXiv",
@@ -306,7 +310,7 @@
         "SpaceXAI",
         "Meta"
       ],
-      "lastUpdated": "2026-12-29T20:49:49.942Z"
+      "lastUpdated": "2026-12-29T20:56:47.698Z"
     },
     {
       "name": "CyberGym",
@@ -339,7 +343,7 @@
         "Meta",
         "SpaceXAI"
       ],
-      "lastUpdated": "2026-12-29T20:49:49.942Z"
+      "lastUpdated": "2026-12-29T20:56:47.698Z"
     },
     {
       "name": "FrontierMath v2 Tiers 1-4",
@@ -372,7 +376,7 @@
         "SpaceXAI",
         "Meta"
       ],
-      "lastUpdated": "2026-12-29T20:49:49.942Z"
+      "lastUpdated": "2026-12-29T20:56:47.698Z"
     },
     {
       "name": "GPQA Diamond",
@@ -405,7 +409,7 @@
         "Google DeepMind",
         "SpaceXAI"
       ],
-      "lastUpdated": "2026-12-29T20:49:49.942Z"
+      "lastUpdated": "2026-12-29T20:56:47.698Z"
     },
     {
       "name": "GraphWalks BFS 256K-1M",
@@ -436,7 +440,7 @@
         "OpenAI",
         "Google DeepMind"
       ],
-      "lastUpdated": "2026-12-29T20:49:49.942Z"
+      "lastUpdated": "2026-12-29T20:56:47.698Z"
     },
     {
       "name": "GSM8K",
@@ -468,7 +472,7 @@
         "Meta",
         "Anthropic"
       ],
-      "lastUpdated": "2026-12-29T20:49:49.942Z"
+      "lastUpdated": "2026-12-29T20:56:47.698Z"
     },
     {
       "name": "HumanEval",
@@ -500,7 +504,7 @@
         "SpaceXAI",
         "Anthropic"
       ],
-      "lastUpdated": "2026-12-29T20:49:49.942Z"
+      "lastUpdated": "2026-12-29T20:56:47.698Z"
     },
     {
       "name": "MATH / MATH-500",
@@ -533,7 +537,7 @@
         "Google DeepMind",
         "SpaceXAI"
       ],
-      "lastUpdated": "2026-12-29T20:49:49.942Z"
+      "lastUpdated": "2026-12-29T20:56:47.698Z"
     },
     {
       "name": "MedQA (USMLE)",
@@ -565,7 +569,7 @@
         "Google DeepMind",
         "SpaceXAI"
       ],
-      "lastUpdated": "2026-12-29T20:49:49.942Z"
+      "lastUpdated": "2026-12-29T20:56:47.698Z"
     },
     {
       "name": "MMLU",
@@ -597,7 +601,7 @@
         "Meta",
         "Anthropic"
       ],
-      "lastUpdated": "2026-12-29T20:49:49.942Z"
+      "lastUpdated": "2026-12-29T20:56:47.698Z"
     },
     {
       "name": "MMLU-Pro",
@@ -621,7 +625,7 @@
       "unit": "%",
       "dataAvailable": true,
       "dataSource": "Local CSV",
-      "pointCount": 9,
+      "pointCount": 10,
       "frontierPointCount": 7,
       "labsPresent": [
         "Meta",
@@ -629,7 +633,7 @@
         "Anthropic",
         "Google DeepMind"
       ],
-      "lastUpdated": "2026-12-29T20:49:49.942Z"
+      "lastUpdated": "2026-12-29T20:56:47.698Z"
     },
     {
       "name": "ProofBench",
@@ -662,7 +666,7 @@
         "SpaceXAI",
         "Meta"
       ],
-      "lastUpdated": "2026-12-29T20:49:49.942Z"
+      "lastUpdated": "2026-12-29T20:56:47.698Z"
     },
     {
       "name": "ScienceQA",
@@ -694,7 +698,7 @@
         "Google DeepMind",
         "Anthropic"
       ],
-      "lastUpdated": "2026-12-29T20:49:49.942Z"
+      "lastUpdated": "2026-12-29T20:56:47.698Z"
     },
     {
       "name": "SimpleBench",
@@ -727,7 +731,7 @@
         "Google DeepMind",
         "SpaceXAI"
       ],
-      "lastUpdated": "2026-12-29T20:49:49.942Z"
+      "lastUpdated": "2026-12-29T20:56:47.698Z"
     },
     {
       "name": "SimpleQA Verified",
@@ -760,7 +764,7 @@
         "SpaceXAI",
         "Meta"
       ],
-      "lastUpdated": "2026-12-29T20:49:49.942Z"
+      "lastUpdated": "2026-12-29T20:56:47.698Z"
     },
     {
       "name": "SWE-bench Pro V2 Full",
@@ -792,7 +796,7 @@
         "Google DeepMind",
         "Meta"
       ],
-      "lastUpdated": "2026-12-29T20:49:49.942Z"
+      "lastUpdated": "2026-12-29T20:56:47.698Z"
     },
     {
       "name": "SWE-bench Verified",
@@ -823,7 +827,7 @@
         "Anthropic",
         "Google DeepMind"
       ],
-      "lastUpdated": "2026-12-29T20:49:49.942Z"
+      "lastUpdated": "2026-12-29T20:56:47.698Z"
     },
     {
       "name": "Tau-Squared-Bench",
@@ -856,7 +860,7 @@
         "Google DeepMind",
         "SpaceXAI"
       ],
-      "lastUpdated": "2026-12-29T20:49:49.942Z"
+      "lastUpdated": "2026-12-29T20:56:47.698Z"
     },
     {
       "name": "TriviaQA",
@@ -888,7 +892,7 @@
         "Meta",
         "Anthropic"
       ],
-      "lastUpdated": "2026-12-29T20:49:49.942Z"
+      "lastUpdated": "2026-12-29T20:56:47.698Z"
     },
     {
       "name": "AA ITBench (IBM Research / AA)",
@@ -912,15 +916,15 @@
       "unit": "%",
       "dataAvailable": true,
       "dataSource": "Local CSV",
-      "pointCount": 10,
-      "frontierPointCount": 7,
+      "pointCount": 11,
+      "frontierPointCount": 8,
       "labsPresent": [
+        "Google DeepMind",
         "Anthropic",
         "OpenAI",
-        "Google DeepMind",
         "SpaceXAI"
       ],
-      "lastUpdated": "2026-12-29T20:49:49.942Z"
+      "lastUpdated": "2026-12-29T20:56:47.698Z"
     },
     {
       "name": "AA-Briefcase v1.1",
@@ -951,7 +955,7 @@
         "OpenAI",
         "Google DeepMind"
       ],
-      "lastUpdated": "2026-12-29T20:49:49.942Z"
+      "lastUpdated": "2026-12-29T20:56:47.698Z"
     },
     {
       "name": "AA-LCR v1.1 (Long Context Reasoning)",
@@ -984,7 +988,7 @@
         "Meta",
         "Google DeepMind"
       ],
-      "lastUpdated": "2026-12-29T20:49:49.942Z"
+      "lastUpdated": "2026-12-29T20:56:47.698Z"
     },
     {
       "name": "AA-Omniscience v1.1",
@@ -1017,7 +1021,7 @@
         "SpaceXAI",
         "Meta"
       ],
-      "lastUpdated": "2026-12-29T20:49:49.942Z"
+      "lastUpdated": "2026-12-29T20:56:47.698Z"
     },
     {
       "name": "Agents' Last Exam (ALE v1.1)",
@@ -1047,7 +1051,7 @@
         "Google DeepMind",
         "OpenAI"
       ],
-      "lastUpdated": "2026-12-29T20:49:49.942Z"
+      "lastUpdated": "2026-12-29T20:56:47.698Z"
     },
     {
       "name": "ARC-AGI-3",
@@ -1080,7 +1084,7 @@
         "OpenAI",
         "Meta"
       ],
-      "lastUpdated": "2026-12-29T20:49:49.942Z"
+      "lastUpdated": "2026-12-29T20:56:47.698Z"
     },
     {
       "name": "Artificial Analysis Agentic Index",
@@ -1113,7 +1117,7 @@
         "Anthropic",
         "SpaceXAI"
       ],
-      "lastUpdated": "2026-12-29T20:49:49.942Z"
+      "lastUpdated": "2026-12-29T20:56:47.698Z"
     },
     {
       "name": "Artificial Analysis Coding Index",
@@ -1146,7 +1150,7 @@
         "Meta",
         "SpaceXAI"
       ],
-      "lastUpdated": "2026-12-29T20:49:49.942Z"
+      "lastUpdated": "2026-12-29T20:56:47.698Z"
     },
     {
       "name": "Artificial Analysis Engineering Index",
@@ -1169,7 +1173,7 @@
       "csvPath": "data/benchmarks/artificial-analysis-engineering-index.csv",
       "unit": "Index",
       "dataAvailable": true,
-      "dataSource": "Artificial Analysis API v2",
+      "dataSource": "Local CSV",
       "pointCount": 20,
       "frontierPointCount": 12,
       "labsPresent": [
@@ -1179,7 +1183,7 @@
         "OpenAI",
         "Google DeepMind"
       ],
-      "lastUpdated": "2026-12-29T20:49:49.942Z"
+      "lastUpdated": "2026-12-29T20:56:47.698Z"
     },
     {
       "name": "Artificial Analysis Intelligence Index",
@@ -1202,7 +1206,7 @@
       "csvPath": "data/benchmarks/artificial-analysis-intelligence-index.csv",
       "unit": "Index",
       "dataAvailable": true,
-      "dataSource": "Artificial Analysis API v2",
+      "dataSource": "Local CSV",
       "pointCount": 18,
       "frontierPointCount": 12,
       "labsPresent": [
@@ -1212,7 +1216,7 @@
         "OpenAI",
         "Google DeepMind"
       ],
-      "lastUpdated": "2026-12-29T20:49:49.942Z"
+      "lastUpdated": "2026-12-29T20:56:47.698Z"
     },
     {
       "name": "AutomationBench 1.5.3 (Zapier)",
@@ -1244,7 +1248,7 @@
         "Meta",
         "OpenAI"
       ],
-      "lastUpdated": "2026-12-29T20:49:49.942Z"
+      "lastUpdated": "2026-12-29T20:56:47.698Z"
     },
     {
       "name": "ClockBench",
@@ -1277,7 +1281,7 @@
         "SpaceXAI",
         "Meta"
       ],
-      "lastUpdated": "2026-12-29T20:49:49.942Z"
+      "lastUpdated": "2026-12-29T20:56:47.698Z"
     },
     {
       "name": "CritPt (Critical Point Physics)",
@@ -1310,7 +1314,7 @@
         "Google DeepMind",
         "SpaceXAI"
       ],
-      "lastUpdated": "2026-12-29T20:49:49.942Z"
+      "lastUpdated": "2026-12-29T20:56:47.698Z"
     },
     {
       "name": "DeepSWE",
@@ -1343,7 +1347,7 @@
         "SpaceXAI",
         "Meta"
       ],
-      "lastUpdated": "2026-12-29T20:49:49.942Z"
+      "lastUpdated": "2026-12-29T20:56:47.698Z"
     },
     {
       "name": "EnigmaEval",
@@ -1375,7 +1379,7 @@
         "OpenAI",
         "Google DeepMind"
       ],
-      "lastUpdated": "2026-12-29T20:49:49.942Z"
+      "lastUpdated": "2026-12-29T20:56:47.698Z"
     },
     {
       "name": "ERQA",
@@ -1408,7 +1412,7 @@
         "SpaceXAI",
         "Meta"
       ],
-      "lastUpdated": "2026-12-29T20:49:49.942Z"
+      "lastUpdated": "2026-12-29T20:56:47.698Z"
     },
     {
       "name": "FrontierMath Erdos",
@@ -1440,7 +1444,7 @@
         "Google DeepMind",
         "SpaceXAI"
       ],
-      "lastUpdated": "2026-12-29T20:49:49.942Z"
+      "lastUpdated": "2026-12-29T20:56:47.698Z"
     },
     {
       "name": "GDPval-AA v2.1",
@@ -1472,7 +1476,7 @@
         "SpaceXAI",
         "Anthropic"
       ],
-      "lastUpdated": "2026-12-29T20:49:49.942Z"
+      "lastUpdated": "2026-12-29T20:56:47.698Z"
     },
     {
       "name": "Humanity's Last Exam (HLE)",
@@ -1504,7 +1508,7 @@
         "OpenAI",
         "Meta"
       ],
-      "lastUpdated": "2026-12-29T20:49:49.942Z"
+      "lastUpdated": "2026-12-29T20:56:47.698Z"
     },
     {
       "name": "Humanity's Last Exam Diamond",
@@ -1537,7 +1541,7 @@
         "Meta",
         "SpaceXAI"
       ],
-      "lastUpdated": "2026-12-29T20:49:49.942Z"
+      "lastUpdated": "2026-12-29T20:56:47.698Z"
     },
     {
       "name": "LongBench v2",
@@ -1569,7 +1573,7 @@
         "Anthropic",
         "Google DeepMind"
       ],
-      "lastUpdated": "2026-12-29T20:49:49.942Z"
+      "lastUpdated": "2026-12-29T20:56:47.698Z"
     },
     {
       "name": "MCP Atlas",
@@ -1601,7 +1605,7 @@
         "Google DeepMind",
         "Meta"
       ],
-      "lastUpdated": "2026-12-29T20:49:49.942Z"
+      "lastUpdated": "2026-12-29T20:56:47.698Z"
     },
     {
       "name": "MindCube",
@@ -1631,7 +1635,7 @@
         "Google DeepMind",
         "Anthropic"
       ],
-      "lastUpdated": "2026-12-29T20:49:49.942Z"
+      "lastUpdated": "2026-12-29T20:56:47.698Z"
     },
     {
       "name": "MLE-bench (Full 75 Kaggle Tasks)",
@@ -1663,7 +1667,7 @@
         "OpenAI",
         "Google DeepMind"
       ],
-      "lastUpdated": "2026-12-29T20:49:49.942Z"
+      "lastUpdated": "2026-12-29T20:56:47.698Z"
     },
     {
       "name": "NL2Repo",
@@ -1692,7 +1696,7 @@
       "labsPresent": [
         "Anthropic"
       ],
-      "lastUpdated": "2026-12-29T20:49:49.942Z"
+      "lastUpdated": "2026-12-29T20:56:47.698Z"
     },
     {
       "name": "OSWorld 2.1",
@@ -1723,7 +1727,7 @@
         "OpenAI",
         "Meta"
       ],
-      "lastUpdated": "2026-12-29T20:49:49.942Z"
+      "lastUpdated": "2026-12-29T20:56:47.698Z"
     },
     {
       "name": "ProgramBench",
@@ -1755,7 +1759,7 @@
         "Google DeepMind",
         "Meta"
       ],
-      "lastUpdated": "2026-12-29T20:49:49.942Z"
+      "lastUpdated": "2026-12-29T20:56:47.698Z"
     },
     {
       "name": "Remote Labor Index (RLI)",
@@ -1786,7 +1790,7 @@
         "OpenAI",
         "Anthropic"
       ],
-      "lastUpdated": "2026-12-29T20:49:49.942Z"
+      "lastUpdated": "2026-12-29T20:56:47.698Z"
     },
     {
       "name": "SciCode",
@@ -1819,7 +1823,7 @@
         "Google DeepMind",
         "SpaceXAI"
       ],
-      "lastUpdated": "2026-12-29T20:49:49.942Z"
+      "lastUpdated": "2026-12-29T20:56:47.698Z"
     },
     {
       "name": "SlopCodeBench",
@@ -1849,7 +1853,7 @@
         "OpenAI",
         "Anthropic"
       ],
-      "lastUpdated": "2026-12-29T20:49:49.942Z"
+      "lastUpdated": "2026-12-29T20:56:47.698Z"
     },
     {
       "name": "SpreadsheetBench 2",
@@ -1882,7 +1886,7 @@
         "Meta",
         "SpaceXAI"
       ],
-      "lastUpdated": "2026-12-29T20:49:49.942Z"
+      "lastUpdated": "2026-12-29T20:56:47.698Z"
     },
     {
       "name": "SWE-Bench Pro",
@@ -1915,7 +1919,7 @@
         "Meta",
         "Google DeepMind"
       ],
-      "lastUpdated": "2026-12-29T20:49:49.942Z"
+      "lastUpdated": "2026-12-29T20:56:47.698Z"
     },
     {
       "name": "Terminal-Bench 4.1",
@@ -1947,7 +1951,7 @@
         "Anthropic",
         "OpenAI"
       ],
-      "lastUpdated": "2026-12-29T20:49:49.942Z"
+      "lastUpdated": "2026-12-29T20:56:47.698Z"
     },
     {
       "name": "Terminal-Bench Hard (AA)",
@@ -1979,7 +1983,7 @@
         "Google DeepMind",
         "Meta"
       ],
-      "lastUpdated": "2026-12-29T20:49:49.942Z"
+      "lastUpdated": "2026-12-29T20:56:47.698Z"
     },
     {
       "name": "Vending-Bench 2",
@@ -2012,7 +2016,7 @@
         "SpaceXAI",
         "Meta"
       ],
-      "lastUpdated": "2026-12-29T20:49:49.942Z"
+      "lastUpdated": "2026-12-29T20:56:47.698Z"
     },
     {
       "name": "ZeroBench",
@@ -2045,7 +2049,7 @@
         "Meta",
         "SpaceXAI"
       ],
-      "lastUpdated": "2026-12-29T20:49:49.942Z"
+      "lastUpdated": "2026-12-29T20:56:47.698Z"
     }
   ]
 }

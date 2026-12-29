@@ -11,16 +11,28 @@ interface BenchmarkChartProps {
   thresholdLine?: ThresholdLine | null;
   minScore?: number | null;
   maxScore?: number | null;
+  globalMinTs?: number | null;
+  globalMaxTs?: number | null;
+  expanded?: boolean;
 }
 
-const CHART_WIDTH = 640;
-const CHART_HEIGHT = 270;
-const PAD_LEFT = 54;
-const PAD_RIGHT = 20;
-const PAD_TOP = 18;
-const PAD_BOTTOM = 38;
-const PLOT_W = CHART_WIDTH - PAD_LEFT - PAD_RIGHT;
-const PLOT_H = CHART_HEIGHT - PAD_TOP - PAD_BOTTOM;
+const COMPACT_DIMS = {
+  width: 640,
+  height: 270,
+  padLeft: 54,
+  padRight: 20,
+  padTop: 18,
+  padBottom: 38,
+};
+
+const EXPANDED_DIMS = {
+  width: 960,
+  height: 430,
+  padLeft: 62,
+  padRight: 28,
+  padTop: 22,
+  padBottom: 42,
+};
 
 function formatScore(score: number, unit: string): string {
   if (unit === '%') return `${score.toFixed(1)}%`;
@@ -122,9 +134,22 @@ export function BenchmarkChart({
   thresholdLine,
   minScore: knownMinScore,
   maxScore: knownMaxScore,
+  globalMinTs,
+  globalMaxTs,
+  expanded = false,
 }: BenchmarkChartProps) {
   const [hovered, setHovered] = useState<BenchmarkDataPoint | null>(null);
   const svgRef = useRef<SVGSVGElement | null>(null);
+
+  const dims = expanded ? EXPANDED_DIMS : COMPACT_DIMS;
+  const chartWidth = dims.width;
+  const chartHeight = dims.height;
+  const padLeft = dims.padLeft;
+  const padRight = dims.padRight;
+  const padTop = dims.padTop;
+  const padBottom = dims.padBottom;
+  const plotW = chartWidth - padLeft - padRight;
+  const plotH = chartHeight - padTop - padBottom;
 
   const frontierPoints = useMemo(
     () => points.filter((p) => p.isFrontier && activeLabs.has(p.lab)),
@@ -144,17 +169,32 @@ export function BenchmarkChart({
       };
     }
 
-    const timestamps = frontierPoints.map((p) => p.timestamp);
-    let tMin = Math.min(...timestamps);
-    let tMax = Math.max(...timestamps);
-    if (tMin === tMax) {
-      const monthMs = 30 * 24 * 60 * 60 * 1000;
-      tMin -= monthMs * 2;
-      tMax += monthMs * 2;
+    const hasGlobalBounds =
+      typeof globalMinTs === 'number' &&
+      Number.isFinite(globalMinTs) &&
+      typeof globalMaxTs === 'number' &&
+      Number.isFinite(globalMaxTs) &&
+      globalMaxTs > globalMinTs;
+
+    let tMin: number;
+    let tMax: number;
+
+    if (hasGlobalBounds) {
+      tMin = globalMinTs;
+      tMax = globalMaxTs;
     } else {
-      const pad = (tMax - tMin) * 0.05;
-      tMin -= pad;
-      tMax += pad;
+      const timestamps = frontierPoints.map((p) => p.timestamp);
+      tMin = Math.min(...timestamps);
+      tMax = Math.max(...timestamps);
+      if (tMin === tMax) {
+        const monthMs = 30 * 24 * 60 * 60 * 1000;
+        tMin -= monthMs * 2;
+        tMax += monthMs * 2;
+      } else {
+        const pad = (tMax - tMin) * 0.05;
+        tMin -= pad;
+        tMax += pad;
+      }
     }
 
     const scores = frontierPoints.map((p) => p.score);
@@ -197,13 +237,13 @@ export function BenchmarkChart({
       }
     }
 
-    const yTickCount = 4;
+    const yTickCount = expanded ? 5 : 4;
     const computedYTicks: number[] = [];
     for (let i = 0; i <= yTickCount; i++) {
       computedYTicks.push(sMin + ((sMax - sMin) * i) / yTickCount);
     }
 
-    const xTickCount = 4;
+    const xTickCount = expanded ? 6 : 4;
     const computedXTicks: number[] = [];
     for (let i = 0; i <= xTickCount; i++) {
       computedXTicks.push(tMin + ((tMax - tMin) * i) / xTickCount);
@@ -218,7 +258,7 @@ export function BenchmarkChart({
       yTicks: computedYTicks,
       xTicks: computedXTicks,
     };
-  }, [frontierPoints, unit, thresholdLine, knownMinScore, knownMaxScore]);
+  }, [frontierPoints, unit, thresholdLine, knownMinScore, knownMaxScore, globalMinTs, globalMaxTs, expanded]);
 
   if (frontierPoints.length === 0) {
     return (
@@ -228,9 +268,9 @@ export function BenchmarkChart({
     );
   }
 
-  const xScale = (ts: number) => PAD_LEFT + ((ts - minTs) / (maxTs - minTs)) * PLOT_W;
+  const xScale = (ts: number) => padLeft + ((ts - minTs) / (maxTs - minTs)) * plotW;
   const yScale = (score: number) =>
-    PAD_TOP + PLOT_H - ((score - minScore) / (maxScore - minScore)) * PLOT_H;
+    padTop + plotH - ((score - minScore) / (maxScore - minScore)) * plotH;
 
   const satTs = parseSaturationTs(saturationDate);
   const showSatLine = satTs !== null && satTs >= minTs && satTs <= maxTs;
@@ -247,8 +287,8 @@ export function BenchmarkChart({
     if (!svg || frontierPoints.length === 0) return;
     const rect = svg.getBoundingClientRect();
     if (rect.width === 0 || rect.height === 0) return;
-    const svgX = ((clientX - rect.left) / rect.width) * CHART_WIDTH;
-    const svgY = ((clientY - rect.top) / rect.height) * CHART_HEIGHT;
+    const svgX = ((clientX - rect.left) / rect.width) * chartWidth;
+    const svgY = ((clientY - rect.top) / rect.height) * chartHeight;
 
     let nearest: BenchmarkDataPoint | null = null;
     let bestDistSq = Infinity;
@@ -261,17 +301,18 @@ export function BenchmarkChart({
         nearest = pt;
       }
     }
-    if (nearest && bestDistSq <= 90 * 90) {
+    const maxRadius = expanded ? 120 : 90;
+    if (nearest && bestDistSq <= maxRadius * maxRadius) {
       setHovered(nearest);
     }
   };
 
   return (
-    <div className="chart-shell">
+    <div className={`chart-shell ${expanded ? 'chart-shell-expanded' : ''}`}>
       <svg
         ref={svgRef}
-        className="benchmark-svg"
-        viewBox={`0 0 ${CHART_WIDTH} ${CHART_HEIGHT}`}
+        className={`benchmark-svg ${expanded ? 'benchmark-svg-expanded' : ''}`}
+        viewBox={`0 0 ${chartWidth} ${chartHeight}`}
         role="img"
         aria-label={`Frontier model scores over time for ${benchmarkName}`}
         onPointerDown={(e) => selectNearestPoint(e.clientX, e.clientY)}
@@ -288,13 +329,13 @@ export function BenchmarkChart({
           return (
             <g key={`y-${idx}`}>
               <line
-                x1={PAD_LEFT}
+                x1={padLeft}
                 y1={y}
-                x2={CHART_WIDTH - PAD_RIGHT}
+                x2={chartWidth - padRight}
                 y2={y}
                 className="chart-grid-line"
               />
-              <text x={PAD_LEFT - 8} y={y + 4} textAnchor="end" className="chart-axis-text">
+              <text x={padLeft - 8} y={y + 4} textAnchor="end" className="chart-axis-text">
                 {formatAxisScore(tick, unit)}
               </text>
             </g>
@@ -308,14 +349,14 @@ export function BenchmarkChart({
             <g key={`x-${idx}`}>
               <line
                 x1={x}
-                y1={PAD_TOP + PLOT_H}
+                y1={padTop + plotH}
                 x2={x}
-                y2={PAD_TOP + PLOT_H + 5}
+                y2={padTop + plotH + 5}
                 className="chart-axis-tick"
               />
               <text
                 x={x}
-                y={CHART_HEIGHT - 12}
+                y={chartHeight - 12}
                 textAnchor={idx === 0 ? 'start' : idx === xTicks.length - 1 ? 'end' : 'middle'}
                 className="chart-axis-text"
               >
@@ -328,20 +369,20 @@ export function BenchmarkChart({
         {/* Horizontal human-baseline or estimated-saturation reference line */}
         {thresholdLine && Number.isFinite(thresholdLine.value) && (() => {
           const ty = yScale(thresholdLine.value);
-          const placeBelow = ty < PAD_TOP + 16;
+          const placeBelow = ty < padTop + 16;
           return (
             <g className={`chart-threshold-marker ${thresholdLine.type}`}>
               <line
-                x1={PAD_LEFT}
+                x1={padLeft}
                 y1={ty}
-                x2={CHART_WIDTH - PAD_RIGHT}
+                x2={chartWidth - padRight}
                 y2={ty}
                 strokeDasharray="6 4"
                 className="chart-threshold-line"
               />
               <text
-                x={CHART_WIDTH - PAD_RIGHT - 4}
-                y={placeBelow ? ty + 13 : ty - 5}
+                x={chartWidth - padRight - 4}
+                y={placeBelow ? ty + 14 : ty - 6}
                 textAnchor="end"
                 className="chart-threshold-label"
               >
@@ -356,16 +397,16 @@ export function BenchmarkChart({
           <g className="chart-saturation-marker">
             <line
               x1={xScale(satTs)}
-              y1={PAD_TOP}
+              y1={padTop}
               x2={xScale(satTs)}
-              y2={PAD_TOP + PLOT_H}
+              y2={padTop + plotH}
               strokeDasharray="4 4"
               className="chart-saturation-line"
             />
             <text
-              x={Math.min(xScale(satTs) + 4, CHART_WIDTH - PAD_RIGHT - 4)}
-              y={PAD_TOP + 12}
-              textAnchor={xScale(satTs) > CHART_WIDTH - 120 ? 'end' : 'start'}
+              x={Math.min(xScale(satTs) + 4, chartWidth - padRight - 4)}
+              y={padTop + 12}
+              textAnchor={xScale(satTs) > chartWidth - 120 ? 'end' : 'start'}
               className="chart-saturation-label"
             >
               Sat. {saturationDate}
@@ -380,6 +421,9 @@ export function BenchmarkChart({
             .map((p, i) => `${i === 0 ? 'M' : 'L'} ${xScale(p.timestamp).toFixed(1)} ${yScale(p.score).toFixed(1)}`)
             .join(' ');
 
+          const baseMarker = expanded ? 5.2 : 4.2;
+          const activeMarker = expanded ? 7 : 5.5;
+
           return (
             <g key={labId}>
               {labPoints.length > 1 && (
@@ -387,7 +431,7 @@ export function BenchmarkChart({
                   d={pathD}
                   fill="none"
                   stroke={labCfg.cssVar}
-                  strokeWidth={2.5}
+                  strokeWidth={expanded ? 3 : 2.5}
                   strokeLinejoin="round"
                   strokeLinecap="round"
                 />
@@ -412,8 +456,8 @@ export function BenchmarkChart({
                     onFocus={() => setHovered(p)}
                     onBlur={() => setHovered(null)}
                   >
-                    <circle cx={cx} cy={cy} r={10} fill="transparent" />
-                    {renderMarker(labCfg.marker, cx, cy, isActive ? 5.5 : 4.2, labCfg.cssVar)}
+                    <circle cx={cx} cy={cy} r={expanded ? 13 : 10} fill="transparent" />
+                    {renderMarker(labCfg.marker, cx, cy, isActive ? activeMarker : baseMarker, labCfg.cssVar)}
                   </g>
                 );
               })}
@@ -425,9 +469,9 @@ export function BenchmarkChart({
         {hoveredCoords && (
           <line
             x1={hoveredCoords.x}
-            y1={PAD_TOP}
+            y1={padTop}
             x2={hoveredCoords.x}
-            y2={PAD_TOP + PLOT_H}
+            y2={padTop + plotH}
             className="chart-crosshair"
           />
         )}

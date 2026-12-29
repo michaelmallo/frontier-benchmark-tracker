@@ -35,6 +35,10 @@ export interface BenchmarkManifestEntry {
 export interface BenchmarkManifest {
   generatedAt: string;
   trackedLabs: LabName[];
+  globalDateRange?: {
+    minDate: string;
+    maxDate: string;
+  } | null;
   attribution: {
     epochAi: string;
     artificialAnalysis?: string;

@@ -1,50 +1,50 @@
 date,lab,model_name,score,unit,is_frontier,source_url,retrieved_at
-2024-02-29,Anthropic,Claude 3 Opus,0,%,true,https://zerobench.github.io/,2026-12-29T20:45:36.444Z
-2024-03-07,Anthropic,Claude 3 Haiku,0,%,false,https://zerobench.github.io/,2026-12-29T20:45:36.444Z
-2024-05-23,Google DeepMind,Gemini 1.5 Flash,0,%,true,https://zerobench.github.io/,2026-12-29T20:45:36.444Z
-2024-06-20,Anthropic,Claude 3.5 Sonnet,0,%,false,https://zerobench.github.io/,2026-12-29T20:45:36.444Z
-2024-07-18,OpenAI,GPT-4o mini,0,%,true,https://zerobench.github.io/,2026-12-29T20:45:36.444Z
-2024-09-24,Google DeepMind,Gemini 1.5 Pro,0,%,false,https://zerobench.github.io/,2026-12-29T20:45:36.444Z
-2024-09-24,Meta,Llama 3.2 90B,0,%,true,https://zerobench.github.io/,2026-12-29T20:45:36.444Z
-2024-11-20,OpenAI,GPT-4o,0,%,false,https://zerobench.github.io/,2026-12-29T20:45:36.444Z
-2024-12-17,OpenAI,o1,0,%,false,https://zerobench.github.io/,2026-12-29T20:45:36.444Z
-2025-02-24,Anthropic,Claude Sonnet 3.7 (thinking),2.4,%,true,https://zerobench.github.io/,2026-12-29T20:45:36.444Z
-2025-02-27,OpenAI,GPT-4.5,2,%,true,https://zerobench.github.io/,2026-12-29T20:45:36.444Z
-2025-03-19,OpenAI,o1 pro,0,%,false,https://zerobench.github.io/,2026-12-29T20:45:36.444Z
-2025-04-05,Meta,Llama 4 Scout,1.6,%,true,https://zerobench.github.io/,2026-12-29T20:45:36.444Z
-2025-04-14,OpenAI,GPT-4.1,0.6,%,false,https://zerobench.github.io/,2026-12-29T20:45:36.444Z
-2025-04-16,OpenAI,o4-mini,4.6,%,true,https://zerobench.github.io/,2026-12-29T20:45:36.444Z
-2025-04-17,Google DeepMind,Gemini 2.5 Flash,1.4,%,true,https://zerobench.github.io/,2026-12-29T20:45:36.444Z
-2025-05-22,Anthropic,Claude Sonnet 4 (thinking),2.8,%,true,https://zerobench.github.io/,2026-12-29T20:45:36.444Z
-2025-06-17,Google DeepMind,Gemini 2.5 Pro,2.8,%,true,https://zerobench.github.io/,2026-12-29T20:45:36.444Z
-2025-07-09,SpaceXAI,Grok 4,1.4,%,true,https://zerobench.github.io/,2026-12-29T20:45:36.444Z
-2025-08-05,Anthropic,Claude Opus 4.1 (thinking),3.4,%,true,https://zerobench.github.io/,2026-12-29T20:45:36.444Z
-2025-08-07,OpenAI,GPT-5-mini (high reasoning),6.2,%,true,https://zerobench.github.io/,2026-12-29T20:45:36.444Z
-2025-09-29,Anthropic,Claude Sonnet 4.5 (thinking),2,%,false,https://zerobench.github.io/,2026-12-29T20:45:36.444Z
-2025-11-13,OpenAI,GPT-5.1 (medium reasoning),1.8,%,false,https://zerobench.github.io/,2026-12-29T20:45:36.444Z
-2025-11-18,Google DeepMind,Gemini 3 Pro,10,%,true,https://zerobench.github.io/,2026-12-29T20:45:36.444Z
-2025-11-24,Anthropic,Claude Opus 4.5,3.6,%,true,https://zerobench.github.io/,2026-12-29T20:45:36.444Z
-2025-12-11,OpenAI,GPT-5.2 (medium reasoning),11.2,%,true,https://zerobench.github.io/,2026-12-29T20:45:36.444Z
-2025-12-17,Google DeepMind,Gemini 3 Flash,9.4,%,false,https://zerobench.github.io/,2026-12-29T20:45:36.444Z
-2026-02-05,Anthropic,Claude Opus 4.6,6.4,%,true,https://zerobench.github.io/,2026-12-29T20:45:36.444Z
-2026-02-17,Anthropic,Claude Sonnet 4.6,7.8,%,true,https://zerobench.github.io/,2026-12-29T20:45:36.444Z
-2026-02-17,SpaceXAI,Grok 4.20 (non-reasoning),6.2,%,true,https://zerobench.github.io/,2026-12-29T20:45:36.444Z
-2026-02-19,Google DeepMind,Gemini 3.1 Pro,11.6,%,true,https://zerobench.github.io/,2026-12-29T20:45:36.444Z
-2026-03-03,Google DeepMind,Gemini 3.1 Flash Lite,3.4,%,false,https://zerobench.github.io/,2026-12-29T20:45:36.444Z
-2026-03-05,OpenAI,GPT-5.4 (xhigh),16.4,%,true,https://zerobench.github.io/,2026-12-29T20:45:36.444Z
-2026-03-17,OpenAI,GPT-5.4 mini,9,%,false,https://zerobench.github.io/,2026-12-29T20:45:36.444Z
-2026-04-16,Anthropic,Claude Opus 4.7 (xhigh),8.8,%,true,https://zerobench.github.io/,2026-12-29T20:45:36.444Z
-2026-04-17,SpaceXAI,Grok 4.3 (high),6.4,%,true,https://zerobench.github.io/,2026-12-29T20:45:36.444Z
-2026-04-23,OpenAI,GPT-5.5 (xhigh),17.2,%,true,https://zerobench.github.io/,2026-12-29T20:45:36.444Z
-2026-05-19,Google DeepMind,Gemini 3.5 Flash,12.8,%,true,https://zerobench.github.io/,2026-12-29T20:45:36.444Z
-2026-05-28,Anthropic,Claude Opus 4.8,10.4,%,true,https://zerobench.github.io/,2026-12-29T20:45:36.444Z
-2026-06-09,Anthropic,Claude Fable 5 (max),15.8,%,true,https://zerobench.github.io/,2026-12-29T20:45:36.444Z
-2026-06-30,Anthropic,Claude Sonnet 5 (max),9.4,%,false,https://zerobench.github.io/,2026-12-29T20:45:36.444Z
-2026-07-08,SpaceXAI,Grok 4.5 (high),11.4,%,true,https://zerobench.github.io/,2026-12-29T20:45:36.444Z
-2026-07-09,OpenAI,GPT-5.6 Sol (max),22,%,true,https://zerobench.github.io/,2026-12-29T20:45:36.444Z
-2026-07-21,Google DeepMind,Gemini 3.6 Flash (high),12.2,%,false,https://zerobench.github.io/,2026-12-29T20:45:36.444Z
-2026-07-24,Anthropic,Claude Opus 5 (max),17.2,%,true,https://zerobench.github.io/,2026-12-29T20:45:36.444Z
-2026-08-12,SpaceXAI,Grok 4.6 (xhigh),11,%,false,https://zerobench.github.io/,2026-12-29T20:45:36.444Z
-2026-09-03,OpenAI,GPT-6 Astra (max),43.2,%,true,https://zerobench.github.io/,2026-12-29T20:45:36.444Z
-2026-09-22,Anthropic,Claude Opus 5.5 (max),35,%,true,https://zerobench.github.io/,2026-12-29T20:45:36.444Z
-2026-09-22,OpenAI,GPT-6 Sol (max),28.8,%,false,https://zerobench.github.io/,2026-12-29T20:45:36.444Z
+2024-02-29,Anthropic,Claude 3 Opus,0,%,true,https://zerobench.github.io/,2026-12-29T20:56:38.172Z
+2024-03-07,Anthropic,Claude 3 Haiku,0,%,false,https://zerobench.github.io/,2026-12-29T20:56:38.172Z
+2024-05-23,Google DeepMind,Gemini 1.5 Flash,0,%,true,https://zerobench.github.io/,2026-12-29T20:56:38.172Z
+2024-06-20,Anthropic,Claude 3.5 Sonnet,0,%,false,https://zerobench.github.io/,2026-12-29T20:56:38.172Z
+2024-07-18,OpenAI,GPT-4o mini,0,%,true,https://zerobench.github.io/,2026-12-29T20:56:38.172Z
+2024-09-24,Google DeepMind,Gemini 1.5 Pro,0,%,false,https://zerobench.github.io/,2026-12-29T20:56:38.172Z
+2024-09-24,Meta,Llama 3.2 90B,0,%,true,https://zerobench.github.io/,2026-12-29T20:56:38.172Z
+2024-11-20,OpenAI,GPT-4o,0,%,false,https://zerobench.github.io/,2026-12-29T20:56:38.172Z
+2024-12-17,OpenAI,o1,0,%,false,https://zerobench.github.io/,2026-12-29T20:56:38.172Z
+2025-02-24,Anthropic,Claude Sonnet 3.7 (thinking),2.4,%,true,https://zerobench.github.io/,2026-12-29T20:56:38.172Z
+2025-02-27,OpenAI,GPT-4.5,2,%,true,https://zerobench.github.io/,2026-12-29T20:56:38.172Z
+2025-03-19,OpenAI,o1 pro,0,%,false,https://zerobench.github.io/,2026-12-29T20:56:38.172Z
+2025-04-05,Meta,Llama 4 Scout,1.6,%,true,https://zerobench.github.io/,2026-12-29T20:56:38.172Z
+2025-04-14,OpenAI,GPT-4.1,0.6,%,false,https://zerobench.github.io/,2026-12-29T20:56:38.172Z
+2025-04-16,OpenAI,o4-mini,4.6,%,true,https://zerobench.github.io/,2026-12-29T20:56:38.172Z
+2025-04-17,Google DeepMind,Gemini 2.5 Flash,1.4,%,true,https://zerobench.github.io/,2026-12-29T20:56:38.172Z
+2025-05-22,Anthropic,Claude Sonnet 4 (thinking),2.8,%,true,https://zerobench.github.io/,2026-12-29T20:56:38.172Z
+2025-06-17,Google DeepMind,Gemini 2.5 Pro,2.8,%,true,https://zerobench.github.io/,2026-12-29T20:56:38.172Z
+2025-07-09,SpaceXAI,Grok 4,1.4,%,true,https://zerobench.github.io/,2026-12-29T20:56:38.172Z
+2025-08-05,Anthropic,Claude Opus 4.1 (thinking),3.4,%,true,https://zerobench.github.io/,2026-12-29T20:56:38.172Z
+2025-08-07,OpenAI,GPT-5-mini (high reasoning),6.2,%,true,https://zerobench.github.io/,2026-12-29T20:56:38.172Z
+2025-09-29,Anthropic,Claude Sonnet 4.5 (thinking),2,%,false,https://zerobench.github.io/,2026-12-29T20:56:38.172Z
+2025-11-13,OpenAI,GPT-5.1 (medium reasoning),1.8,%,false,https://zerobench.github.io/,2026-12-29T20:56:38.172Z
+2025-11-18,Google DeepMind,Gemini 3 Pro,10,%,true,https://zerobench.github.io/,2026-12-29T20:56:38.172Z
+2025-11-24,Anthropic,Claude Opus 4.5,3.6,%,true,https://zerobench.github.io/,2026-12-29T20:56:38.172Z
+2025-12-11,OpenAI,GPT-5.2 (medium reasoning),11.2,%,true,https://zerobench.github.io/,2026-12-29T20:56:38.172Z
+2025-12-17,Google DeepMind,Gemini 3 Flash,9.4,%,false,https://zerobench.github.io/,2026-12-29T20:56:38.172Z
+2026-02-05,Anthropic,Claude Opus 4.6,6.4,%,true,https://zerobench.github.io/,2026-12-29T20:56:38.172Z
+2026-02-17,Anthropic,Claude Sonnet 4.6,7.8,%,true,https://zerobench.github.io/,2026-12-29T20:56:38.172Z
+2026-02-17,SpaceXAI,Grok 4.20 (non-reasoning),6.2,%,true,https://zerobench.github.io/,2026-12-29T20:56:38.172Z
+2026-02-19,Google DeepMind,Gemini 3.1 Pro,11.6,%,true,https://zerobench.github.io/,2026-12-29T20:56:38.172Z
+2026-03-03,Google DeepMind,Gemini 3.1 Flash Lite,3.4,%,false,https://zerobench.github.io/,2026-12-29T20:56:38.172Z
+2026-03-05,OpenAI,GPT-5.4 (xhigh),16.4,%,true,https://zerobench.github.io/,2026-12-29T20:56:38.172Z
+2026-03-17,OpenAI,GPT-5.4 mini,9,%,false,https://zerobench.github.io/,2026-12-29T20:56:38.172Z
+2026-04-16,Anthropic,Claude Opus 4.7 (xhigh),8.8,%,true,https://zerobench.github.io/,2026-12-29T20:56:38.172Z
+2026-04-17,SpaceXAI,Grok 4.3 (high),6.4,%,true,https://zerobench.github.io/,2026-12-29T20:56:38.172Z
+2026-04-23,OpenAI,GPT-5.5 (xhigh),17.2,%,true,https://zerobench.github.io/,2026-12-29T20:56:38.172Z
+2026-05-19,Google DeepMind,Gemini 3.5 Flash,12.8,%,true,https://zerobench.github.io/,2026-12-29T20:56:38.172Z
+2026-05-28,Anthropic,Claude Opus 4.8,10.4,%,true,https://zerobench.github.io/,2026-12-29T20:56:38.172Z
+2026-06-09,Anthropic,Claude Fable 5 (max),15.8,%,true,https://zerobench.github.io/,2026-12-29T20:56:38.172Z
+2026-06-30,Anthropic,Claude Sonnet 5 (max),9.4,%,false,https://zerobench.github.io/,2026-12-29T20:56:38.172Z
+2026-07-08,SpaceXAI,Grok 4.5 (high),11.4,%,true,https://zerobench.github.io/,2026-12-29T20:56:38.172Z
+2026-07-09,OpenAI,GPT-5.6 Sol (max),22,%,true,https://zerobench.github.io/,2026-12-29T20:56:38.172Z
+2026-07-21,Google DeepMind,Gemini 3.6 Flash (high),12.2,%,false,https://zerobench.github.io/,2026-12-29T20:56:38.172Z
+2026-07-24,Anthropic,Claude Opus 5 (max),17.2,%,true,https://zerobench.github.io/,2026-12-29T20:56:38.172Z
+2026-08-12,SpaceXAI,Grok 4.6 (xhigh),11,%,false,https://zerobench.github.io/,2026-12-29T20:56:38.172Z
+2026-09-03,OpenAI,GPT-6 Astra (max),43.2,%,true,https://zerobench.github.io/,2026-12-29T20:56:38.172Z
+2026-09-22,Anthropic,Claude Opus 5.5 (max),35,%,true,https://zerobench.github.io/,2026-12-29T20:56:38.172Z
+2026-09-22,OpenAI,GPT-6 Sol (max),28.8,%,false,https://zerobench.github.io/,2026-12-29T20:56:38.172Z
