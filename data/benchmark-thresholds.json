@@ -63,5 +63,9 @@
   "FrontierMath v2 Tiers 1-4": {
     "estimatedSaturation": 95,
     "estimatedSaturationSource": "Epoch AI estimated ceiling"
+  },
+  "ZeroBench": {
+    "humanBaseline": 30,
+    "humanBaselineSource": "ZeroBench published human baseline"
   }
 }
