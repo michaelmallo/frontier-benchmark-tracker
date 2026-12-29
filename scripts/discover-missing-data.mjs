@@ -23,47 +23,70 @@ const CSV_HEADER = 'date,lab,model_name,score,unit,is_frontier,source_url,retrie
  * The script also auto-matches against all ~800 slugs discovered from https://benchlm.ai/benchmarks.
  */
 const BENCHLM_SLUG_HINTS = {
+  'AA ITBench (IBM Research / AA)': ['aaitbench'],
+  'AA-Briefcase v1.1': ['aa-briefcase-rubric', 'aabriefcaseelo'],
+  'AA-LCR v1.1 (Long Context Reasoning)': ['aamlcr', 'aa-lcr'],
+  'AA-Omniscience v1.1': ['aaomniscienceindex'],
+  'AA-Omniscience v1.1 Non-Hallucination Rate': [
+    'omnisciencehallucinationrate',
+    'aa-omniscience-decision-non-hallucination',
+  ],
   "Agents' Last Exam (ALE v1.1)": ['agentslastexam', 'agents-last-exam-linux', 'agentslastexamcli'],
   AI2D: ['ai2d-test', 'ai2d'],
   'AIME 2024': ['aime2024', 'aime-2024'],
   'AIME 2025': ['aime2025', 'aime-2025', 'aa-aime-2025'],
   'ARC-AGI-3': ['arcagi3', 'arc-agi-3'],
+  'Artificial Analysis Agentic Index': ['aaagenticindex'],
+  'Artificial Analysis Coding Index': ['aacodingindex'],
   'AutomationBench 1.5.3 (Zapier)': ['automationbench', 'automationbenchzapier106', 'aaautomationbench'],
   'BFCL v4 (Berkeley Function Calling)': ['bfcl-v4', 'bfclv4'],
   'BIG-Bench Extra Hard (BBEH)': ['bbeh', 'big-bench-extra-hard'],
   BixBench: ['bixbench'],
+  BoolQ: ['boolq'],
   BrowseComp: ['browsecomp'],
   ChartQA: ['chartqa'],
   CharXiv: ['charxiv', 'charxiv-overall', 'charxiv-no-tools'],
   ClockBench: ['clockbench'],
   CyberGym: ['cybergym', 'aa-cybergym-e2e'],
+  'DesignArena (Builder)': ['designarenawebsite', 'designarenaagenticwebdev'],
   DocVQA: ['docvqa'],
   DROP: ['drop'],
+  'EQ-Bench Creative Writing v3': ['eqbench3'],
   ERQA: ['erqa'],
+  'GDPval-AA v2.1': ['gdpvalaa'],
   'GraphWalks BFS 256K-1M': ['graphwalks-bfs-256k-1m', 'graphwalks-bfs-128k'],
+  GSM8K: ['gsm8k'],
+  HellaSwag: ['hellaswag'],
   HumanEval: ['humaneval', 'human-eval'],
   "Humanity's Last Exam Diamond": ['hle-diamond', 'scale-hle-diamond'],
   'LongBench v2': ['longbench-v2', 'longbenchv2'],
   'MCP Atlas': ['scale-mcp-atlas', 'mcp-atlas'],
   'MedQA (USMLE)': ['valsmedqa', 'medqa'],
   MGSM: ['mgsm'],
+  MindCube: ['mindcube'],
   'MLE-bench (Full 75 Kaggle Tasks)': ['mle-bench', 'mlebench'],
   'MMLongBench-Doc': ['mmlongbench-doc'],
+  MMLU: ['mmlu'],
   'MMLU-Pro': ['mmlu-pro', 'mmlupro'],
   NL2Repo: ['nl2repo'],
   OmniSpatial: ['omnispatial'],
   'Online-Mind2Web': ['online-mind2web'],
+  OpenBookQA: ['openbookqa'],
+  PIQA: ['piqa'],
   ProgramBench: ['programbench', 'valsprogrambench'],
   SimpleQA: ['simpleqa'],
   SlopCodeBench: ['slopcodebench'],
   'SpreadsheetBench 2': ['spreadsheetbench2', 'spreadsheetbench-2'],
+  SuperGLUE: ['superglue'],
   'SWE-Bench Pro': ['swe-bench-pro'],
   'SWE-bench Pro V2 Full': ['scale-swe-bench-pro-public-v2-full'],
   SysBench: ['sysbench'],
   'Tau-Cubed-Banking (tau-knowledge)': ['aatau3banking', 'tau3-bench'],
   'Tau-Squared-Bench': ['tau2-bench', 'tau-bench'],
+  'Terminal-Bench Hard (AA)': ['terminal-bench-hard'],
   'Toolathlon / Toolathlon-Verified': ['toolathlonverified', 'toolathlon'],
   'VSI-Bench': ['vsi-bench', 'vsibench'],
+  WinoGrande: ['winogrande'],
   WorldBench: ['worldbench'],
   ZeroBench: ['zerobench'],
 };
@@ -638,13 +661,24 @@ async function main() {
   let updatedBenchmarks = 0;
   let totalAddedPoints = 0;
 
+  const BENCHMARK_UNIT_OVERRIDES = {
+    'AA-Omniscience v1.1': 'Index',
+    'Artificial Analysis Agentic Index': 'Index',
+    'Artificial Analysis Coding Index': 'Index',
+    'Artificial Analysis Engineering Index': 'Index',
+    'Artificial Analysis Intelligence Index': 'Index',
+    'DesignArena (Builder)': 'pts',
+    'EQ-Bench Creative Writing v3': 'pts',
+    'LMArena (Text & WebDev Arena)': 'pts',
+  };
+
   for (const row of targets) {
     const name = row['Benchmark Name'];
     const slug = slugify(name);
     const website = row['Website'] || '';
     const csvPath = path.join(BENCHMARKS_DIR, `${slug}.csv`);
     const existingRows = fs.existsSync(csvPath) ? parseCsv(fs.readFileSync(csvPath, 'utf-8')) : [];
-    const unit = manifestBySlug.get(slug)?.unit || '%';
+    const unit = BENCHMARK_UNIT_OVERRIDES[name] || manifestBySlug.get(slug)?.unit || '%';
 
     const existingLabs = new Set(existingRows.map((r) => normalizeLab(r.lab)).filter(Boolean));
     const missingLabs = TRACKED_LABS.filter((l) => !existingLabs.has(l));

@@ -1,0 +1,38 @@
+date,lab,model_name,score,unit,is_frontier,source_url,retrieved_at
+2023-11-06,OpenAI,GPT-4 Turbo,21.49,Index,true,https://benchlm.ai/benchmarks/aacodingindex,2026-12-29T19:15:05.882Z
+2024-02-29,Anthropic,Claude 3 Opus,19.53,Index,true,https://benchlm.ai/benchmarks/aacodingindex,2026-12-29T19:15:05.882Z
+2024-07-18,OpenAI,GPT-4o mini,11.38,Index,false,https://benchlm.ai/benchmarks/aacodingindex,2026-12-29T19:15:05.882Z
+2024-09-12,OpenAI,o1-preview,34.05,Index,true,https://benchlm.ai/benchmarks/aacodingindex,2026-12-29T19:15:05.882Z
+2024-09-24,Google DeepMind,Gemini 1.5 Pro,23.63,Index,true,https://benchlm.ai/benchmarks/aacodingindex,2026-12-29T19:15:05.882Z
+2024-12-17,OpenAI,o1,39.72,Index,true,https://benchlm.ai/benchmarks/aacodingindex,2026-12-29T19:15:05.882Z
+2025-03-11,Google DeepMind,Gemma 3 27B,10.06,Index,false,https://benchlm.ai/benchmarks/aacodingindex,2026-12-29T19:15:05.882Z
+2025-04-05,Meta,Llama 4 Maverick,16.28,Index,true,https://benchlm.ai/benchmarks/aacodingindex,2026-12-29T19:15:05.882Z
+2025-04-14,OpenAI,GPT-4.1 mini,20.21,Index,false,https://benchlm.ai/benchmarks/aacodingindex,2026-12-29T19:15:05.882Z
+2025-06-17,Google DeepMind,Gemini 2.5 Pro,33.25,Index,true,https://benchlm.ai/benchmarks/aacodingindex,2026-12-29T19:15:05.882Z
+2025-08-05,OpenAI,GPT-OSS 120B,30.44,Index,false,https://benchlm.ai/benchmarks/aacodingindex,2026-12-29T19:15:05.882Z
+2025-08-07,OpenAI,GPT-5,37.78,Index,false,https://benchlm.ai/benchmarks/aacodingindex,2026-12-29T19:15:05.882Z
+2025-11-13,OpenAI,GPT-5.1,49.39,Index,true,https://benchlm.ai/benchmarks/aacodingindex,2026-12-29T19:15:05.882Z
+2026-02-19,Google DeepMind,Gemini 3.1 Pro,68.83,Index,true,https://benchlm.ai/benchmarks/aacodingindex,2026-12-29T19:15:05.882Z
+2026-03-05,OpenAI,GPT-5.4,71.05,Index,true,https://benchlm.ai/benchmarks/aacodingindex,2026-12-29T19:15:05.882Z
+2026-03-17,OpenAI,GPT-5.4 mini,56.08,Index,false,https://benchlm.ai/benchmarks/aacodingindex,2026-12-29T19:15:05.882Z
+2026-04-02,Google DeepMind,Gemma 4 26B A4B,39.32,Index,false,https://benchlm.ai/benchmarks/aacodingindex,2026-12-29T19:15:05.882Z
+2026-04-08,Meta,Muse Spark,58.62,Index,true,https://benchlm.ai/benchmarks/aacodingindex,2026-12-29T19:15:05.882Z
+2026-04-16,Anthropic,Claude Opus 4.7,73.6,Index,true,https://benchlm.ai/benchmarks/aacodingindex,2026-12-29T19:15:05.882Z
+2026-04-17,SpaceXAI,Grok 4.3,42.25,Index,true,https://benchlm.ai/benchmarks/aacodingindex,2026-12-29T19:15:05.882Z
+2026-04-23,OpenAI,GPT-5.5,74.89,Index,true,https://benchlm.ai/benchmarks/aacodingindex,2026-12-29T19:15:05.882Z
+2026-05-19,Google DeepMind,Gemini 3.5 Flash,70.14,Index,true,https://benchlm.ai/benchmarks/aacodingindex,2026-12-29T19:15:05.882Z
+2026-05-28,Anthropic,Claude Opus 4.8,74.25,Index,true,https://benchlm.ai/benchmarks/aacodingindex,2026-12-29T19:15:05.882Z
+2026-06-09,Anthropic,Claude Fable 5,76.49,Index,true,https://benchlm.ai/benchmarks/aacodingindex,2026-12-29T19:15:05.882Z
+2026-06-30,Anthropic,Claude Sonnet 5,71.55,Index,false,https://benchlm.ai/benchmarks/aacodingindex,2026-12-29T19:15:05.882Z
+2026-07-08,SpaceXAI,Grok 4.5,72.45,Index,true,https://benchlm.ai/benchmarks/aacodingindex,2026-12-29T19:15:05.882Z
+2026-07-09,Meta,Muse Spark 1.1,71.34,Index,true,https://benchlm.ai/benchmarks/aacodingindex,2026-12-29T19:15:05.882Z
+2026-07-09,OpenAI,GPT-5.6 Sol,77.39,Index,true,https://benchlm.ai/benchmarks/aacodingindex,2026-12-29T19:15:05.882Z
+2026-07-21,Google DeepMind,Gemini 3.6 Flash,69.24,Index,false,https://benchlm.ai/benchmarks/aacodingindex,2026-12-29T19:15:05.882Z
+2026-07-24,Anthropic,Claude Opus 5,77.98,Index,true,https://benchlm.ai/benchmarks/aacodingindex,2026-12-29T19:15:05.882Z
+2026-08-05,Meta,Muse Spark 1.2,72.22,Index,true,https://benchlm.ai/benchmarks/aacodingindex,2026-12-29T19:15:05.882Z
+2026-08-12,SpaceXAI,Grok 4.6,76.79,Index,true,https://benchlm.ai/benchmarks/aacodingindex,2026-12-29T19:15:05.882Z
+2026-08-13,Google DeepMind,Gemini 3.7 Flash,76.12,Index,true,https://benchlm.ai/benchmarks/aacodingindex,2026-12-29T19:15:05.882Z
+2026-09-01,Anthropic,Claude Fable 5.1,81.6,Index,true,https://benchlm.ai/benchmarks/aacodingindex,2026-12-29T19:15:05.882Z
+2026-09-02,Google DeepMind,Gemini 3.8 Flash,76.29,Index,true,https://benchlm.ai/benchmarks/aacodingindex,2026-12-29T19:15:05.882Z
+2026-09-02,Meta,Muse Spark 1.3,75.78,Index,true,https://benchlm.ai/benchmarks/aacodingindex,2026-12-29T19:15:05.882Z
+2026-09-03,OpenAI,GPT-6 Astra,76.94,Index,false,https://benchlm.ai/benchmarks/aacodingindex,2026-12-29T19:15:05.882Z
