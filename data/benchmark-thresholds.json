@@ -47,6 +47,10 @@
     "humanBaseline": 83.7,
     "humanBaselineSource": "SimpleBench published human baseline"
   },
+  "Terminal-Bench 4.1": {
+    "humanBaseline": 84,
+    "humanBaselineSource": "Terminal-Bench 4.1 human baseline"
+  },
   "TriviaQA": {
     "humanBaseline": 79.7,
     "humanBaselineSource": "Joshi et al. (2017) human accuracy"
