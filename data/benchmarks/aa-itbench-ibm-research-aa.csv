@@ -1,4 +1,5 @@
 date,lab,model_name,score,unit,is_frontier,source_url,retrieved_at
+2026-04-02,Google DeepMind,Gemma 4 31B,37.3,%,true,https://benchlm.ai/benchmarks/aaitbench,2026-12-29T20:56:38.172Z
 2026-04-16,Anthropic,Claude Opus 4.7,46.7,%,true,https://benchlm.ai/benchmarks/aaitbench,2026-12-29T19:15:05.882Z
 2026-04-23,OpenAI,GPT-5.5,45.8,%,true,https://benchlm.ai/benchmarks/aaitbench,2026-12-29T19:15:05.882Z
 2026-05-19,Google DeepMind,Gemini 3.5 Flash,40.3,%,true,https://benchlm.ai/benchmarks/aaitbench,2026-12-29T19:15:05.882Z

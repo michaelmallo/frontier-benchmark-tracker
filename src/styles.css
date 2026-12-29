@@ -749,6 +749,209 @@ code {
   padding: 0.65rem;
 }
 
+.plot-toolbar {
+  display: flex;
+  justify-content: flex-end;
+  margin-block-end: 0.25rem;
+}
+
+.chart-expand-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: max(30px, var(--target-size));
+  block-size: max(30px, var(--target-size));
+  padding: 0;
+  border-radius: 7px;
+  border: 1px solid var(--border-color);
+  background: var(--surface-card);
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: border-color 140ms ease, color 140ms ease, background-color 140ms ease;
+}
+
+.chart-expand-button:hover,
+.chart-expand-button:focus-visible {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--surface-subtle);
+}
+
+/* Expanded Chart Modal */
+dialog.chart-modal {
+  padding: 0;
+  margin: auto;
+  inline-size: min(94vw, 1380px);
+  max-inline-size: 94vw;
+  max-block-size: 92dvb;
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  background: var(--surface-card);
+  color: var(--text-primary);
+  box-shadow: 0 24px 64px rgb(0 0 0 / 0.35);
+  overflow: hidden;
+}
+
+dialog.chart-modal::backdrop {
+  background: rgb(0 0 0 / 0.65);
+  backdrop-filter: blur(4px);
+}
+
+.chart-modal-surface {
+  display: flex;
+  flex-direction: column;
+  max-block-size: 92dvb;
+  overflow: hidden;
+}
+
+.chart-modal-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-block: 1rem 0.85rem;
+  padding-inline: 1.25rem;
+  border-block-end: 1px solid var(--border-color);
+  flex-shrink: 0;
+}
+
+.chart-modal-title-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  min-inline-size: 0;
+}
+
+.chart-modal-title {
+  margin: 0;
+  font-size: clamp(1.1rem, 2vw, 1.4rem);
+  line-height: 1.25;
+}
+
+.chart-modal-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: max(36px, var(--target-size));
+  block-size: max(36px, var(--target-size));
+  padding: 0;
+  border-radius: 8px;
+  border: 1px solid var(--border-color);
+  background: var(--surface-subtle);
+  color: var(--text-primary);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.chart-modal-close:hover,
+.chart-modal-close:focus-visible {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.chart-modal-body {
+  flex: 1 1 auto;
+  min-block-size: 0;
+  overflow-y: auto;
+  padding-block: 1rem;
+  padding-inline: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.chart-modal-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+}
+
+.chart-modal-plot {
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  background: var(--bg-page);
+  padding: 0.85rem;
+}
+
+.chart-shell-expanded .benchmark-svg-expanded {
+  max-block-size: 58dvb;
+  margin-inline: auto;
+}
+
+.chart-shell-expanded .chart-axis-text {
+  font-size: 12.5px;
+}
+
+.chart-shell-expanded .chart-threshold-label {
+  font-size: 12px;
+}
+
+.chart-shell-expanded .chart-readout {
+  min-block-size: 2.25rem;
+  padding-block: 0.45rem;
+  padding-inline: 0.75rem;
+  font-size: 0.88rem;
+}
+
+.chart-modal-description {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  line-height: 1.55;
+}
+
+.chart-modal-footer {
+  display: flex;
+  justify-content: flex-end;
+  padding-block: 0.75rem;
+  padding-inline: 1.25rem;
+  border-block-start: 1px solid var(--border-color);
+  flex-shrink: 0;
+}
+
+@media (max-width: 640px) {
+  dialog.chart-modal {
+    inline-size: 100vw;
+    max-inline-size: 100vw;
+    block-size: 100dvb;
+    max-block-size: 100dvb;
+    margin: 0;
+    border: 0;
+    border-radius: 0;
+  }
+
+  .chart-modal-surface {
+    block-size: 100dvb;
+    max-block-size: 100dvb;
+  }
+
+  .chart-modal-header {
+    padding-block: max(0.85rem, env(safe-area-inset-top, 0px)) 0.75rem;
+    padding-inline: max(0.9rem, env(safe-area-inset-left, 0px))
+      max(0.9rem, env(safe-area-inset-right, 0px));
+  }
+
+  .chart-modal-body {
+    padding-block: 0.75rem;
+    padding-inline: max(0.9rem, env(safe-area-inset-left, 0px))
+      max(0.9rem, env(safe-area-inset-right, 0px));
+  }
+
+  .chart-modal-plot {
+    padding: 0.5rem;
+  }
+
+  .chart-shell-expanded .benchmark-svg-expanded {
+    max-block-size: none;
+  }
+
+  .chart-modal-footer {
+    padding-block: 0.65rem max(0.75rem, env(safe-area-inset-bottom, 0px));
+    padding-inline: max(0.9rem, env(safe-area-inset-left, 0px))
+      max(0.9rem, env(safe-area-inset-right, 0px));
+  }
+}
+
 .chart-shell {
   display: flex;
   flex-direction: column;

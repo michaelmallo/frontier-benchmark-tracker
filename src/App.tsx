@@ -181,6 +181,31 @@ export function App() {
     [filteredGrouped]
   );
 
+  const globalDateBounds = useMemo(() => {
+    let minTs = Infinity;
+    let maxTs = -Infinity;
+
+    if (manifest?.globalDateRange) {
+      const mMin = Date.parse(manifest.globalDateRange.minDate);
+      const mMax = Date.parse(manifest.globalDateRange.maxDate);
+      if (Number.isFinite(mMin)) minTs = Math.min(minTs, mMin);
+      if (Number.isFinite(mMax)) maxTs = Math.max(maxTs, mMax);
+    }
+
+    for (const pts of Object.values(cachedSeries)) {
+      for (const p of pts) {
+        if (!p.isFrontier || !Number.isFinite(p.timestamp)) continue;
+        if (p.timestamp < minTs) minTs = p.timestamp;
+        if (p.timestamp > maxTs) maxTs = p.timestamp;
+      }
+    }
+
+    if (!Number.isFinite(minTs) || !Number.isFinite(maxTs) || maxTs <= minTs) {
+      return null;
+    }
+    return { minTs, maxTs };
+  }, [manifest, cachedSeries]);
+
   if (loadError) {
     return (
       <main className="error-screen">
@@ -431,6 +456,8 @@ export function App() {
                           benchmark={benchmark}
                           cachedPoints={cachedSeries[benchmark.slug]}
                           activeLabs={activeLabs}
+                          globalMinTs={globalDateBounds?.minTs ?? null}
+                          globalMaxTs={globalDateBounds?.maxTs ?? null}
                         />
                       ))}
                     </div>

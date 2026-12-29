@@ -1,13 +1,13 @@
 date,lab,model_name,score,unit,is_frontier,source_url,retrieved_at
-2024-07-18,OpenAI,GPT-4o mini OpenAI,32.4,%,true,https://longbench2.github.io/,2026-12-29T20:45:36.444Z
-2024-07-23,Meta,Llama 3.1 70B Meta,36.2,%,true,https://longbench2.github.io/,2026-12-29T20:45:36.444Z
-2024-08-06,OpenAI,GPT-4o,51.2,%,true,https://longbench2.github.io/,2026-12-29T20:45:36.444Z
-2024-09-12,OpenAI,o1-preview,57.7,%,true,https://longbench2.github.io/,2026-12-29T20:45:36.444Z
-2024-10-22,Anthropic,Claude 3.5 Sonnet Anthropic,46.7,%,true,https://longbench2.github.io/,2026-12-29T20:45:36.444Z
-2024-11-20,OpenAI,GPT-4o,51.4,%,false,https://longbench2.github.io/,2026-12-29T20:45:36.444Z
-2024-12-06,Google DeepMind,Gemini-Exp-1206,52.5,%,true,https://longbench2.github.io/,2026-12-29T20:45:36.444Z
-2024-12-06,Meta,Llama 3.3 70B Meta,36.2,%,false,https://longbench2.github.io/,2026-12-29T20:45:36.444Z
-2024-12-11,Google DeepMind,Gemini-2.0-Flash,51.1,%,false,https://longbench2.github.io/,2026-12-29T20:45:36.444Z
-2025-01-21,Google DeepMind,Gemini-2.0-Flash-Thinking,56,%,true,https://longbench2.github.io/,2026-12-29T20:45:36.444Z
-2025-03-25,Google DeepMind,Gemini-2.5-Pro,63.3,%,true,https://longbench2.github.io/,2026-12-29T20:45:36.444Z
-2025-04-17,Google DeepMind,Gemini-2.5-Flash,62.1,%,false,https://longbench2.github.io/,2026-12-29T20:45:36.444Z
+2024-07-18,OpenAI,GPT-4o mini OpenAI,32.4,%,true,https://longbench2.github.io/,2026-12-29T20:56:38.172Z
+2024-07-23,Meta,Llama 3.1 70B Meta,36.2,%,true,https://longbench2.github.io/,2026-12-29T20:56:38.172Z
+2024-08-06,OpenAI,GPT-4o,51.2,%,true,https://longbench2.github.io/,2026-12-29T20:56:38.172Z
+2024-09-12,OpenAI,o1-preview,57.7,%,true,https://longbench2.github.io/,2026-12-29T20:56:38.172Z
+2024-10-22,Anthropic,Claude 3.5 Sonnet Anthropic,46.7,%,true,https://longbench2.github.io/,2026-12-29T20:56:38.172Z
+2024-11-20,OpenAI,GPT-4o,51.4,%,false,https://longbench2.github.io/,2026-12-29T20:56:38.172Z
+2024-12-06,Google DeepMind,Gemini-Exp-1206,52.5,%,true,https://longbench2.github.io/,2026-12-29T20:56:38.172Z
+2024-12-06,Meta,Llama 3.3 70B Meta,36.2,%,false,https://longbench2.github.io/,2026-12-29T20:56:38.172Z
+2024-12-11,Google DeepMind,Gemini-2.0-Flash,51.1,%,false,https://longbench2.github.io/,2026-12-29T20:56:38.172Z
+2025-01-21,Google DeepMind,Gemini-2.0-Flash-Thinking,56,%,true,https://longbench2.github.io/,2026-12-29T20:56:38.172Z
+2025-03-25,Google DeepMind,Gemini-2.5-Pro,63.3,%,true,https://longbench2.github.io/,2026-12-29T20:56:38.172Z
+2025-04-17,Google DeepMind,Gemini-2.5-Flash,62.1,%,false,https://longbench2.github.io/,2026-12-29T20:56:38.172Z
