@@ -12,8 +12,9 @@ date,lab,model_name,score,unit,is_frontier,source_url,retrieved_at
 2025-01-31,OpenAI,o3-mini-2025-01-31,78.69,%,false,https://www.vals.ai/benchmarks/mmlu_pro,2026-12-29T21:19:57.400Z
 2025-02-05,Google DeepMind,gemini-2.0-flash-001,77.38,%,true,https://www.vals.ai/benchmarks/mmlu_pro,2026-12-29T21:19:57.400Z
 2025-02-19,Anthropic,claude-3-7-sonnet-20250219-thinking,82.73,%,true,https://www.vals.ai/benchmarks/mmlu_pro,2026-12-29T21:19:57.400Z
+2025-02-19,SpaceXAI,grok-3,79.95,%,true,https://www.vals.ai/benchmarks/mmlu_pro,2026-12-29T22:49:28.822Z
 2025-03-25,Google DeepMind,gemini-2.5-pro-exp-03-25,84.06,%,true,https://www.vals.ai/benchmarks/mmlu_pro,2026-12-29T21:19:57.400Z
-2025-04-09,SpaceXAI,grok-3,79.95,%,true,https://www.vals.ai/benchmarks/mmlu_pro,2026-12-29T21:19:57.400Z
+2025-04-09,SpaceXAI,grok-3,79.95,%,false,https://www.vals.ai/benchmarks/mmlu_pro,2026-12-29T21:19:57.400Z
 2025-04-14,OpenAI,gpt-4.1-2025-04-14,80.5,%,false,https://www.vals.ai/benchmarks/mmlu_pro,2026-12-29T21:19:57.400Z
 2025-04-16,OpenAI,o3-2025-04-16,85.6,%,true,https://www.vals.ai/benchmarks/mmlu_pro,2026-12-29T21:19:57.400Z
 2025-05-14,Anthropic,claude-opus-4-20250514,86.17,%,true,https://www.vals.ai/benchmarks/mmlu_pro,2026-12-29T21:19:57.400Z
@@ -39,10 +40,12 @@ date,lab,model_name,score,unit,is_frontier,source_url,retrieved_at
 2026-03-05,OpenAI,gpt-5.4-2026-03-05,87.48,%,true,https://www.vals.ai/benchmarks/mmlu_pro,2026-12-29T21:19:57.400Z
 2026-03-17,OpenAI,gpt-5.4-mini-2026-03-17,84.55,%,false,https://www.vals.ai/benchmarks/mmlu_pro,2026-12-29T21:19:57.400Z
 2026-04-02,Google DeepMind,Gemma 4 31B,85.2,%,false,https://benchlm.ai/benchmarks/mmlu-pro,2026-12-29T20:56:38.172Z
+2026-04-03,Google DeepMind,Gemma 4 E4B,69.4,%,false,https://benchlm.ai/benchmarks/mmlu-pro,2026-12-29T22:49:28.822Z
 2026-04-08,Meta,muse-spark,87.32,%,true,https://www.vals.ai/benchmarks/mmlu_pro,2026-12-29T21:19:57.400Z
 2026-04-16,Anthropic,claude-opus-4-7,89.87,%,true,https://www.vals.ai/benchmarks/mmlu_pro,2026-12-29T21:19:57.400Z
 2026-04-17,SpaceXAI,grok-4.3,85.84,%,false,https://www.vals.ai/benchmarks/mmlu_pro,2026-12-29T21:19:57.400Z
 2026-04-23,OpenAI,gpt-5.5,88.14,%,true,https://www.vals.ai/benchmarks/mmlu_pro,2026-12-29T21:19:57.400Z
+2026-04-30,SpaceXAI,grok-4.3,85.84,%,false,https://www.vals.ai/benchmarks/mmlu_pro,2026-12-29T22:46:31.776Z
 2026-05-19,Google DeepMind,gemini-3.5-flash,89.52,%,false,https://www.vals.ai/benchmarks/mmlu_pro,2026-12-29T21:19:57.400Z
 2026-05-28,Anthropic,claude-opus-4-8,89.59,%,false,https://www.vals.ai/benchmarks/mmlu_pro,2026-12-29T21:19:57.400Z
 2026-06-03,Google DeepMind,Gemma 4 12B,77.2,%,false,https://benchlm.ai/benchmarks/mmlu-pro,2026-12-29T20:56:38.172Z

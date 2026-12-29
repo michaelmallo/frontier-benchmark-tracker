@@ -111,13 +111,6 @@ const EPOCH_BENCHMARK_MAP = {
     scaleMode: 'percent',
     sourceUrl: 'https://simple-bench.com/',
   },
-  'CritPt (Critical Point Physics)': {
-    file: 'critpt_external.csv',
-    scoreColumns: ['Accuracy', 'Score'],
-    unit: '%',
-    scaleMode: 'percent',
-    sourceUrl: 'https://github.com/CritPt-Benchmark/CritPt',
-  },
   DeepSWE: {
     file: 'deepswe_external.csv',
     scoreColumns: ['Pass@1', 'Score'],
@@ -1134,9 +1127,27 @@ async function main() {
           : epochPoints;
       dataSource = `Epoch AI (${epochConfig.file})`;
     } else if (benchLmPoints.length > 0) {
-      points = benchLmPoints;
-      dataSource = `BenchLM (${benchLmConfig.url})`;
       unit = benchLmConfig.unit;
+      // Preserve any previously discovered local points (e.g. BenchLeader / Scale Labs) alongside BenchLM rows
+      const existingRows = fs.existsSync(csvPath)
+        ? parseCsv(fs.readFileSync(csvPath, 'utf-8'))
+            .map((r) => ({
+              date: r.date,
+              lab: r.lab,
+              model_name: r.model_name,
+              score: Number(r.score),
+              unit: r.unit || unit,
+              is_frontier: String(r.is_frontier).toLowerCase() === 'true',
+              source_url: r.source_url || '',
+              retrieved_at: r.retrieved_at || retrievedAt,
+            }))
+            .filter((p) => p.date && p.lab && Number.isFinite(p.score))
+        : [];
+      points =
+        existingRows.length > 0
+          ? mergeFrontierPointSets([existingRows, benchLmPoints], unit)
+          : benchLmPoints;
+      dataSource = `BenchLM (${benchLmConfig.url})`;
     } else if (aaPoints.length > 0) {
       unit = aaConfig.unit;
       // Preserve any previously discovered local points (e.g. BenchLM / Vals AI) alongside AA API rows
