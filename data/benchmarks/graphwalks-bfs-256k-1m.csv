@@ -1,1 +1,6 @@
 date,lab,model_name,score,unit,is_frontier,source_url,retrieved_at
+2026-09-01,Anthropic,Claude Fable 5.1,65,%,true,https://benchlm.ai/benchmarks/graphwalks-bfs-256k-1m,2026-12-29T19:04:00.773Z
+2026-09-03,OpenAI,GPT-6 Astra,71.8,%,true,https://benchlm.ai/benchmarks/graphwalks-bfs-256k-1m,2026-12-29T19:04:00.773Z
+2026-09-22,Anthropic,Claude Opus 5.5,66.8,%,true,https://benchlm.ai/benchmarks/graphwalks-bfs-256k-1m,2026-12-29T19:04:00.773Z
+2026-10-13,Google DeepMind,Gemini 4 Argon,84.2,%,true,https://benchlm.ai/benchmarks/graphwalks-bfs-256k-1m,2026-12-29T19:04:00.773Z
+2026-11-10,Google DeepMind,Gemini 4 Carbon,96.2,%,true,https://benchlm.ai/benchmarks/graphwalks-bfs-256k-1m,2026-12-29T19:04:00.773Z

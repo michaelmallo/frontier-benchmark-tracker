@@ -1,1 +1,6 @@
 date,lab,model_name,score,unit,is_frontier,source_url,retrieved_at
+2026-08-13,Google DeepMind,Gemini 3.7 Flash,26.3,%,true,https://benchlm.ai/benchmarks/agentslastexam,2026-12-29T19:04:00.773Z
+2026-09-03,OpenAI,GPT-6 Astra,59.3,%,true,https://benchlm.ai/benchmarks/agentslastexam,2026-12-29T19:04:00.773Z
+2026-09-22,OpenAI,GPT-6 Sol,56.4,%,false,https://benchlm.ai/benchmarks/agentslastexam,2026-12-29T19:04:00.773Z
+2026-10-13,Google DeepMind,Gemini 4 Argon,39.5,%,true,https://benchlm.ai/benchmarks/agentslastexam,2026-12-29T19:04:00.773Z
+2026-10-26,OpenAI,GPT-6.1 Terra,60,%,true,https://benchlm.ai/benchmarks/agentslastexam,2026-12-29T19:04:00.773Z

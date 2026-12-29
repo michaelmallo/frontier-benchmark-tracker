@@ -1,0 +1,722 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { execFileSync } from 'node:child_process';
+import { unzipSync, strFromU8 } from 'fflate';
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+const ROOT_DIR = path.resolve(__dirname, '..');
+const DATA_DIR = path.join(ROOT_DIR, 'data');
+const BENCHMARKS_DIR = path.join(DATA_DIR, 'benchmarks');
+const CATALOG_CSV_PATH = path.join(DATA_DIR, 'ai_benchmarks_saturated_vs_unsaturated_2026.csv');
+const MANIFEST_PATH = path.join(BENCHMARKS_DIR, 'manifest.json');
+
+const EPOCH_ZIP_URL = 'https://epoch.ai/data/benchmark_data.zip';
+const ARTIFICIAL_ANALYSIS_API_URL = 'https://artificialanalysis.ai/api/v2/language/models/free';
+const BENCHLM_INDEX_URL = 'https://benchlm.ai/benchmarks';
+const TRACKED_LABS = ['OpenAI', 'Anthropic', 'Google DeepMind', 'Meta', 'SpaceXAI'];
+const CSV_HEADER = 'date,lab,model_name,score,unit,is_frontier,source_url,retrieved_at';
+
+/**
+ * Known BenchLM slug hints for benchmarks whose BenchLM slug differs from our local slug.
+ * The script also auto-matches against all ~800 slugs discovered from https://benchlm.ai/benchmarks.
+ */
+const BENCHLM_SLUG_HINTS = {
+  "Agents' Last Exam (ALE v1.1)": ['agentslastexam', 'agents-last-exam-linux', 'agentslastexamcli'],
+  AI2D: ['ai2d-test', 'ai2d'],
+  'AIME 2024': ['aime2024', 'aime-2024'],
+  'AIME 2025': ['aime2025', 'aime-2025', 'aa-aime-2025'],
+  'ARC-AGI-3': ['arcagi3', 'arc-agi-3'],
+  'AutomationBench 1.5.3 (Zapier)': ['automationbench', 'automationbenchzapier106', 'aaautomationbench'],
+  'BFCL v4 (Berkeley Function Calling)': ['bfcl-v4', 'bfclv4'],
+  'BIG-Bench Extra Hard (BBEH)': ['bbeh', 'big-bench-extra-hard'],
+  BixBench: ['bixbench'],
+  BrowseComp: ['browsecomp'],
+  ChartQA: ['chartqa'],
+  CharXiv: ['charxiv', 'charxiv-overall', 'charxiv-no-tools'],
+  ClockBench: ['clockbench'],
+  CyberGym: ['cybergym', 'aa-cybergym-e2e'],
+  DocVQA: ['docvqa'],
+  DROP: ['drop'],
+  ERQA: ['erqa'],
+  'GraphWalks BFS 256K-1M': ['graphwalks-bfs-256k-1m', 'graphwalks-bfs-128k'],
+  HumanEval: ['humaneval', 'human-eval'],
+  "Humanity's Last Exam Diamond": ['hle-diamond', 'scale-hle-diamond'],
+  'LongBench v2': ['longbench-v2', 'longbenchv2'],
+  'MCP Atlas': ['scale-mcp-atlas', 'mcp-atlas'],
+  'MedQA (USMLE)': ['valsmedqa', 'medqa'],
+  MGSM: ['mgsm'],
+  'MLE-bench (Full 75 Kaggle Tasks)': ['mle-bench', 'mlebench'],
+  'MMLongBench-Doc': ['mmlongbench-doc'],
+  'MMLU-Pro': ['mmlu-pro', 'mmlupro'],
+  NL2Repo: ['nl2repo'],
+  OmniSpatial: ['omnispatial'],
+  'Online-Mind2Web': ['online-mind2web'],
+  ProgramBench: ['programbench', 'valsprogrambench'],
+  SimpleQA: ['simpleqa'],
+  SlopCodeBench: ['slopcodebench'],
+  'SpreadsheetBench 2': ['spreadsheetbench2', 'spreadsheetbench-2'],
+  'SWE-Bench Pro': ['swe-bench-pro'],
+  'SWE-bench Pro V2 Full': ['scale-swe-bench-pro-public-v2-full'],
+  SysBench: ['sysbench'],
+  'Tau-Cubed-Banking (tau-knowledge)': ['aatau3banking', 'tau3-bench'],
+  'Tau-Squared-Bench': ['tau2-bench', 'tau-bench'],
+  'Toolathlon / Toolathlon-Verified': ['toolathlonverified', 'toolathlon'],
+  'VSI-Bench': ['vsi-bench', 'vsibench'],
+  WorldBench: ['worldbench'],
+  ZeroBench: ['zerobench'],
+};
+
+function parseArgs(argv) {
+  const opts = {
+    benchmark: null,
+    all: false,
+    onlyEmpty: false,
+    dryRun: false,
+    useAi: false,
+    refreshManifest: true,
+    concurrency: 4,
+  };
+  for (let i = 0; i < argv.length; i++) {
+    const arg = argv[i];
+    if (arg === '--benchmark' && argv[i + 1]) {
+      opts.benchmark = argv[++i].toLowerCase();
+    } else if (arg === '--all') {
+      opts.all = true;
+    } else if (arg === '--only-empty') {
+      opts.onlyEmpty = true;
+    } else if (arg === '--dry-run') {
+      opts.dryRun = true;
+    } else if (arg === '--use-ai') {
+      opts.useAi = true;
+    } else if (arg === '--no-refresh-manifest') {
+      opts.refreshManifest = false;
+    } else if (arg === '--help' || arg === '-h') {
+      console.log(`Usage: node scripts/discover-missing-data.mjs [options]
+
+Options:
+  --benchmark <slug|name>  Only search for a specific benchmark
+  --only-empty             Only search benchmarks that currently have 0 data points
+  --all                    Search all benchmarks (including ones already populated) to backfill missing labs
+  --use-ai                 Also use Gemini API with Google Search grounding (requires GEMINI_API_KEY)
+  --dry-run                Preview discovered points without writing any CSV files
+  --no-refresh-manifest    Skip re-running fetch-benchmarks.mjs after updating CSVs
+`);
+      process.exit(0);
+    }
+  }
+  return opts;
+}
+
+function slugify(name) {
+  return name
+    .toLowerCase()
+    .replace(/['’]/g, '')
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '');
+}
+
+function normalizeModelKey(name) {
+  return String(name || '')
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, ' ')
+    .trim();
+}
+
+function normalizeLab(raw) {
+  if (!raw) return null;
+  const s = String(raw).toLowerCase();
+  if (s.includes('openai') || /\bgpt[-\s]?\d|\bo[134](?:[-\s]|$)/.test(s)) return 'OpenAI';
+  if (s.includes('anthropic') || s.includes('claude')) return 'Anthropic';
+  if (s.includes('deepmind') || s.includes('google') || s.includes('gemini') || s.includes('gemma')) {
+    return 'Google DeepMind';
+  }
+  if (s.includes('meta') || s.includes('facebook') || s.includes('llama') || s.includes('muse ')) {
+    return 'Meta';
+  }
+  if (s.includes('xai') || s.includes('x.ai') || s.includes('spacexai') || s.includes('grok')) {
+    return 'SpaceXAI';
+  }
+  return null;
+}
+
+function normalizeDate(raw) {
+  if (!raw) return null;
+  const trimmed = String(raw).trim();
+  const full = trimmed.match(/^(\d{4})-(\d{2})-(\d{2})/);
+  if (full) return `${full[1]}-${full[2]}-${full[3]}`;
+  const ym = trimmed.match(/^(\d{4})-(\d{2})$/);
+  if (ym) return `${ym[1]}-${ym[2]}-01`;
+  return null;
+}
+
+function parseCsv(text) {
+  const rows = [];
+  let row = [];
+  let field = '';
+  let inQuotes = false;
+
+  const clean = text.replace(/^\uFEFF/, '');
+  for (let i = 0; i < clean.length; i++) {
+    const ch = clean[i];
+    if (inQuotes) {
+      if (ch === '"') {
+        if (clean[i + 1] === '"') {
+          field += '"';
+          i++;
+        } else {
+          inQuotes = false;
+        }
+      } else {
+        field += ch;
+      }
+    } else if (ch === '"') {
+      inQuotes = true;
+    } else if (ch === ',') {
+      row.push(field);
+      field = '';
+    } else if (ch === '\r') {
+      if (clean[i + 1] === '\n') i++;
+      row.push(field);
+      rows.push(row);
+      row = [];
+      field = '';
+    } else if (ch === '\n') {
+      row.push(field);
+      rows.push(row);
+      row = [];
+      field = '';
+    } else {
+      field += ch;
+    }
+  }
+  if (field.length > 0 || row.length > 0) {
+    row.push(field);
+    rows.push(row);
+  }
+  if (rows.length === 0) return [];
+  const headers = rows[0].map((h) => h.trim());
+  return rows
+    .slice(1)
+    .filter((r) => r.some((cell) => cell.trim() !== ''))
+    .map((r) => {
+      const obj = {};
+      for (let i = 0; i < headers.length; i++) {
+        obj[headers[i]] = (r[i] ?? '').trim();
+      }
+      return obj;
+    });
+}
+
+function escapeCsvCell(value) {
+  const s = String(value ?? '');
+  if (s.includes(',') || s.includes('"') || s.includes('\n') || s.includes('\r')) {
+    return `"${s.replace(/"/g, '""')}"`;
+  }
+  return s;
+}
+
+async function buildReleaseDateLookup() {
+  const dateByKey = new Map();
+
+  const register = (name, date) => {
+    const dt = normalizeDate(date);
+    if (!dt) return;
+    const key = normalizeModelKey(name);
+    if (key && !dateByKey.has(key)) {
+      dateByKey.set(key, dt);
+    }
+  };
+
+  // 1. Existing local benchmark CSVs
+  if (fs.existsSync(BENCHMARKS_DIR)) {
+    for (const file of fs.readdirSync(BENCHMARKS_DIR)) {
+      if (!file.endsWith('.csv')) continue;
+      const rows = parseCsv(fs.readFileSync(path.join(BENCHMARKS_DIR, file), 'utf-8'));
+      for (const r of rows) {
+        register(r.model_name, r.date);
+      }
+    }
+  }
+
+  // 2. Epoch AI model_metadata.csv
+  try {
+    console.log('Loading model release dates from Epoch AI model_metadata.csv...');
+    const res = await fetch(EPOCH_ZIP_URL, {
+      headers: { 'User-Agent': 'frontier-benchmark-tracker/0.1 (+https://github.com)' },
+    });
+    if (res.ok) {
+      const files = unzipSync(new Uint8Array(await res.arrayBuffer()));
+      if (files['model_metadata.csv']) {
+        const rows = parseCsv(strFromU8(files['model_metadata.csv']));
+        for (const row of rows) {
+          for (const candidate of [row['display_name'], row['model_group'], row['model_version']]) {
+            register(candidate, row['date']);
+          }
+        }
+      }
+    }
+  } catch (err) {
+    console.warn(`Warning: Could not fetch Epoch AI model metadata (${err.message}).`);
+  }
+
+  // 3. Artificial Analysis API (if key is present)
+  const aaKey = process.env.ARTIFICIAL_ANALYSIS_API_KEY?.trim();
+  if (aaKey) {
+    try {
+      let page = 1;
+      let totalPages = 1;
+      while (page <= totalPages) {
+        const res = await fetch(`${ARTIFICIAL_ANALYSIS_API_URL}?page=${page}`, {
+          headers: { accept: 'application/json', 'x-api-key': aaKey },
+        });
+        if (!res.ok) break;
+        const payload = await res.json();
+        if (!Array.isArray(payload.data)) break;
+        for (const m of payload.data) {
+          register(m.name, m.release_date);
+          register(m.slug, m.release_date);
+        }
+        totalPages = payload.pagination?.total_pages ?? (payload.pagination?.has_more ? page + 1 : page);
+        page++;
+      }
+    } catch {
+      // Non-fatal
+    }
+  }
+
+  console.log(`Loaded ${dateByKey.size} known model release dates.`);
+  return dateByKey;
+}
+
+function resolveModelDate(modelName, slug, dateByKey) {
+  const candidates = [modelName, slug, String(modelName || '').replace(/\s*\([^)]*\)/g, '')];
+  for (const c of candidates) {
+    const key = normalizeModelKey(c);
+    if (key && dateByKey.has(key)) return dateByKey.get(key);
+  }
+  return null;
+}
+
+async function fetchBenchLmIndex() {
+  try {
+    const res = await fetch(BENCHLM_INDEX_URL, {
+      headers: { 'User-Agent': 'frontier-benchmark-tracker/0.1 (+https://github.com)' },
+    });
+    if (!res.ok) return new Set();
+    const html = await res.text();
+    const slugs = new Set(
+      [...html.matchAll(/\/benchmarks\/([a-z0-9-]+)/gi)].map((m) => m[1].toLowerCase())
+    );
+    console.log(`Discovered ${slugs.size} benchmark pages on benchlm.ai.`);
+    return slugs;
+  } catch (err) {
+    console.warn(`Warning: Could not fetch BenchLM index (${err.message}).`);
+    return new Set();
+  }
+}
+
+function findBenchLmSlug(benchmarkName, benchmarkSlug, availableSlugs) {
+  const hints = BENCHLM_SLUG_HINTS[benchmarkName] || [];
+  for (const h of hints) {
+    if (availableSlugs.has(h.toLowerCase())) return h.toLowerCase();
+  }
+  const directCandidates = [
+    benchmarkSlug,
+    benchmarkSlug.replace(/-/g, ''),
+  ];
+  for (const c of directCandidates) {
+    if (availableSlugs.has(c)) return c;
+  }
+  return null;
+}
+
+async function scrapeBenchLm(slug) {
+  const url = `https://benchlm.ai/benchmarks/${slug}`;
+  const res = await fetch(url, {
+    headers: { 'User-Agent': 'frontier-benchmark-tracker/0.1 (+https://github.com)' },
+    cache: 'no-store',
+  });
+  if (!res.ok) return { url, rows: [] };
+  const html = await res.text();
+
+  const nextDataMatch = html.match(
+    /<script id="__NEXT_DATA__" type="application\/json">([\s\S]*?)<\/script>/
+  );
+  if (nextDataMatch) {
+    try {
+      const payload = JSON.parse(nextDataMatch[1]);
+      const leaderboard = payload?.props?.pageProps?.leaderboard;
+      if (Array.isArray(leaderboard) && leaderboard.length > 0) {
+        const rows = leaderboard
+          .filter((row) => typeof row?.score === 'number' && Number.isFinite(row.score))
+          .map((row) => ({
+            model: String(row.model || row.sourceLabel || '').trim(),
+            slug: String(row.slug || '').trim(),
+            creator: String(row.creator || '').trim(),
+            score: row.score,
+            date: normalizeDate(row.releaseDate || row.date),
+            sourceUrl: url,
+          }));
+        return { url, rows };
+      }
+    } catch {
+      // Fall through to HTML table parser
+    }
+  }
+
+  return { url, rows: [] };
+}
+
+/**
+ * Attempt to parse Markdown leaderboard tables from an official GitHub repo README.
+ */
+async function scrapeGitHubReadmeTable(websiteUrl) {
+  const match = String(websiteUrl || '').match(/^https?:\/\/github\.com\/([^/]+)\/([^/#?]+)/i);
+  if (!match) return [];
+  const [, owner, repo] = match;
+
+  for (const branch of ['main', 'master']) {
+    const rawUrl = `https://raw.githubusercontent.com/${owner}/${repo}/${branch}/README.md`;
+    try {
+      const res = await fetch(rawUrl, {
+        headers: { 'User-Agent': 'frontier-benchmark-tracker/0.1 (+https://github.com)' },
+      });
+      if (!res.ok) continue;
+      const md = await res.text();
+      const rows = [];
+      const lines = md.split(/\r?\n/);
+
+      for (const line of lines) {
+        if (!line.trim().startsWith('|') || !line.includes('|')) continue;
+        const cells = line
+          .split('|')
+          .map((c) => c.replace(/\[([^\]]+)\]\([^)]+\)/g, '$1').replace(/[*_`]/g, '').trim())
+          .filter(Boolean);
+        if (cells.length < 2) continue;
+
+        const modelCell = cells.find((c) => normalizeLab(c) !== null);
+        if (!modelCell) continue;
+        const lab = normalizeLab(modelCell);
+        if (!lab) continue;
+
+        // Pick first plausible percentage/score cell (0..100)
+        const numCell = cells
+          .filter((c) => c !== modelCell)
+          .map((c) => c.match(/^(\d{1,3}(?:\.\d+)?)\s*%?$/))
+          .find(Boolean);
+        if (!numCell) continue;
+
+        const score = Number(numCell[1]);
+        if (!Number.isFinite(score) || score < 0 || score > 100) continue;
+
+        rows.push({
+          model: modelCell,
+          slug: '',
+          creator: lab,
+          score,
+          date: null,
+          sourceUrl: websiteUrl,
+        });
+      }
+
+      if (rows.length > 0) return rows;
+    } catch {
+      // Try next branch
+    }
+  }
+  return [];
+}
+
+/**
+ * Optional Stage 3: Use Gemini API with Google Search grounding when --use-ai and GEMINI_API_KEY are set.
+ */
+async function discoverWithGeminiSearch(benchmarkName, websiteUrl, missingLabs) {
+  const apiKey = process.env.GEMINI_API_KEY?.trim();
+  if (!apiKey) return [];
+
+  const prompt = `Search the web for official, published benchmark scores on "${benchmarkName}" (${websiteUrl}) for frontier models from these labs: ${missingLabs.join(', ')}.
+Return ONLY a valid JSON array (no markdown fences) of objects with keys:
+- "lab": one of "OpenAI", "Anthropic", "Google DeepMind", "Meta", "SpaceXAI"
+- "model": exact model name
+- "date": model release date in YYYY-MM-DD format
+- "score": numeric score (percentage 0-100 if accuracy/pass-rate)
+- "sourceUrl": direct URL where the score is reported
+Only include scores you can verify from real published sources. If none are found, return [].`;
+
+  const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`;
+  const res = await fetch(endpoint, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      contents: [{ parts: [{ text: prompt }] }],
+      tools: [{ google_search: {} }],
+    }),
+  });
+  if (!res.ok) return [];
+  const data = await res.json();
+  const text =
+    data?.candidates?.[0]?.content?.parts?.map((p) => p.text || '').join('') || '';
+  const jsonMatch = text.match(/\[[\s\S]*\]/);
+  if (!jsonMatch) return [];
+
+  try {
+    const parsed = JSON.parse(jsonMatch[0]);
+    if (!Array.isArray(parsed)) return [];
+    return parsed
+      .filter(
+        (item) =>
+          normalizeLab(item?.lab) &&
+          typeof item?.model === 'string' &&
+          normalizeDate(item?.date) &&
+          typeof item?.score === 'number' &&
+          Number.isFinite(item.score) &&
+          typeof item?.sourceUrl === 'string' &&
+          item.sourceUrl.startsWith('http')
+      )
+      .map((item) => ({
+        model: item.model.trim(),
+        slug: '',
+        creator: normalizeLab(item.lab),
+        score: item.score,
+        date: normalizeDate(item.date),
+        sourceUrl: item.sourceUrl.trim(),
+      }));
+  } catch {
+    return [];
+  }
+}
+
+function mergeAndRecomputeFrontier(existingRows, candidateRows, unit, dateByKey, retrievedAt) {
+  const byLabDate = new Map();
+
+  for (const r of existingRows) {
+    const lab = normalizeLab(r.lab);
+    const date = normalizeDate(r.date);
+    const score = Number(r.score);
+    if (!lab || !date || !Number.isFinite(score)) continue;
+    const key = `${lab}__${date}`;
+    const prev = byLabDate.get(key);
+    if (!prev || score > prev.score) {
+      byLabDate.set(key, {
+        date,
+        lab,
+        model_name: r.model_name || 'Unknown Model',
+        score,
+        unit: r.unit || unit,
+        source_url: r.source_url || '',
+        retrieved_at: r.retrieved_at || retrievedAt,
+      });
+    }
+  }
+
+  const initialCount = byLabDate.size;
+
+  // Normalize 0..1 percent scores if needed
+  const validCandidates = [];
+  for (const c of candidateRows) {
+    const lab = normalizeLab(c.creator) || normalizeLab(c.model);
+    if (!lab) continue;
+    const date = c.date || resolveModelDate(c.model, c.slug, dateByKey);
+    if (!date) continue;
+    if (typeof c.score !== 'number' || !Number.isFinite(c.score)) continue;
+    validCandidates.push({ ...c, lab, date });
+  }
+
+  let multiplyBy100 = false;
+  if (unit === '%' && validCandidates.length > 0) {
+    const maxRaw = Math.max(...validCandidates.map((c) => c.score));
+    if (maxRaw > 0 && maxRaw <= 1.01) {
+      multiplyBy100 = true;
+    }
+  }
+
+  let addedOrImproved = 0;
+  for (const c of validCandidates) {
+    const score = multiplyBy100 ? Number((c.score * 100).toFixed(2)) : Number(c.score.toFixed(2));
+    if (unit === '%' && (score < 0 || score > 100)) continue;
+    const key = `${c.lab}__${c.date}`;
+    const prev = byLabDate.get(key);
+    if (!prev) {
+      byLabDate.set(key, {
+        date: c.date,
+        lab: c.lab,
+        model_name: c.model,
+        score,
+        unit,
+        source_url: c.sourceUrl,
+        retrieved_at: retrievedAt,
+      });
+      addedOrImproved++;
+    } else if (score > prev.score + 0.01) {
+      byLabDate.set(key, {
+        date: c.date,
+        lab: c.lab,
+        model_name: c.model,
+        score,
+        unit,
+        source_url: c.sourceUrl,
+        retrieved_at: retrievedAt,
+      });
+      addedOrImproved++;
+    }
+  }
+
+  if (addedOrImproved === 0 && byLabDate.size === initialCount) {
+    return { changed: false, addedCount: 0, points: [] };
+  }
+
+  // Recompute monotonic frontier envelope per lab
+  const results = [];
+  for (const lab of TRACKED_LABS) {
+    const labPoints = [...byLabDate.values()]
+      .filter((p) => p.lab === lab)
+      .sort((a, b) => a.date.localeCompare(b.date));
+
+    let bestSoFar = -Infinity;
+    for (const point of labPoints) {
+      const isFrontier = point.score > bestSoFar;
+      if (isFrontier) bestSoFar = point.score;
+      results.push({ ...point, is_frontier: isFrontier });
+    }
+  }
+
+  results.sort((a, b) => a.date.localeCompare(b.date) || a.lab.localeCompare(b.lab));
+  return { changed: true, addedCount: addedOrImproved, points: results };
+}
+
+function writeCsv(filePath, points) {
+  const lines = [CSV_HEADER];
+  for (const p of points) {
+    lines.push(
+      [
+        escapeCsvCell(p.date),
+        escapeCsvCell(p.lab),
+        escapeCsvCell(p.model_name),
+        escapeCsvCell(p.score),
+        escapeCsvCell(p.unit),
+        escapeCsvCell(p.is_frontier ? 'true' : 'false'),
+        escapeCsvCell(p.source_url),
+        escapeCsvCell(p.retrieved_at),
+      ].join(',')
+    );
+  }
+  fs.writeFileSync(filePath, lines.join('\n') + '\n', 'utf-8');
+}
+
+async function main() {
+  const opts = parseArgs(process.argv.slice(2));
+  const retrievedAt = new Date().toISOString();
+
+  const catalogRows = parseCsv(fs.readFileSync(CATALOG_CSV_PATH, 'utf-8'));
+  const manifest = fs.existsSync(MANIFEST_PATH)
+    ? JSON.parse(fs.readFileSync(MANIFEST_PATH, 'utf-8'))
+    : null;
+  const manifestBySlug = new Map((manifest?.benchmarks || []).map((b) => [b.slug, b]));
+
+  const dateByKey = await buildReleaseDateLookup();
+  const benchLmSlugs = await fetchBenchLmIndex();
+
+  const targets = catalogRows.filter((row) => {
+    const name = row['Benchmark Name'];
+    const slug = slugify(name);
+    if (opts.benchmark) {
+      return slug.includes(opts.benchmark) || name.toLowerCase().includes(opts.benchmark);
+    }
+    const meta = manifestBySlug.get(slug);
+    if (opts.all) return true;
+    if (opts.onlyEmpty) return !meta?.dataAvailable;
+    // Default: benchmarks with no data OR missing at least one tracked lab
+    return !meta?.dataAvailable || (meta.labsPresent?.length ?? 0) < TRACKED_LABS.length;
+  });
+
+  console.log(
+    `Scanning ${targets.length} benchmark(s) for missing tracked-lab data${opts.dryRun ? ' (DRY RUN)' : ''}...`
+  );
+
+  let updatedBenchmarks = 0;
+  let totalAddedPoints = 0;
+
+  for (const row of targets) {
+    const name = row['Benchmark Name'];
+    const slug = slugify(name);
+    const website = row['Website'] || '';
+    const csvPath = path.join(BENCHMARKS_DIR, `${slug}.csv`);
+    const existingRows = fs.existsSync(csvPath) ? parseCsv(fs.readFileSync(csvPath, 'utf-8')) : [];
+    const unit = manifestBySlug.get(slug)?.unit || '%';
+
+    const existingLabs = new Set(existingRows.map((r) => normalizeLab(r.lab)).filter(Boolean));
+    const missingLabs = TRACKED_LABS.filter((l) => !existingLabs.has(l));
+
+    let candidates = [];
+    const sourcesUsed = [];
+
+    // Stage 1: BenchLM catalog
+    const benchLmSlug = findBenchLmSlug(name, slug, benchLmSlugs);
+    if (benchLmSlug) {
+      try {
+        const res = await scrapeBenchLm(benchLmSlug);
+        if (res.rows.length > 0) {
+          candidates.push(...res.rows);
+          sourcesUsed.push(`benchlm:${benchLmSlug}`);
+        }
+      } catch (err) {
+        console.warn(`  [warn] BenchLM scrape failed for ${name}: ${err.message}`);
+      }
+    }
+
+    // Stage 2: Official GitHub README table fallback (if still empty)
+    if (candidates.length === 0 && website.includes('github.com')) {
+      const ghRows = await scrapeGitHubReadmeTable(website);
+      if (ghRows.length > 0) {
+        candidates.push(...ghRows);
+        sourcesUsed.push('github-readme');
+      }
+    }
+
+    // Stage 3: Optional Gemini Google Search grounding
+    if (opts.useAi && (candidates.length === 0 || missingLabs.length > 0)) {
+      const aiRows = await discoverWithGeminiSearch(
+        name,
+        website,
+        missingLabs.length > 0 ? missingLabs : TRACKED_LABS
+      );
+      if (aiRows.length > 0) {
+        candidates.push(...aiRows);
+        sourcesUsed.push('gemini-search');
+      }
+    }
+
+    if (candidates.length === 0) continue;
+
+    const merged = mergeAndRecomputeFrontier(existingRows, candidates, unit, dateByKey, retrievedAt);
+    if (merged.changed) {
+      updatedBenchmarks++;
+      totalAddedPoints += merged.addedCount;
+      console.log(
+        `  [+] ${name} (${slug}): +${merged.addedCount} point(s) -> ${merged.points.length} total via [${sourcesUsed.join(', ')}]`
+      );
+      if (!opts.dryRun) {
+        writeCsv(csvPath, merged.points);
+      }
+    }
+  }
+
+  console.log(
+    `\nDiscovery complete: ${updatedBenchmarks} benchmark CSV(s) ${opts.dryRun ? 'would be' : 'were'} updated (+${totalAddedPoints} new/improved points).`
+  );
+
+  if (!opts.dryRun && opts.refreshManifest && updatedBenchmarks > 0) {
+    console.log('\nRefreshing manifest.json and frontier-cache.json via fetch-benchmarks.mjs...');
+    execFileSync(process.execPath, [path.join(__dirname, 'fetch-benchmarks.mjs')], {
+      cwd: ROOT_DIR,
+      stdio: 'inherit',
+    });
+  }
+}
+
+main().catch((err) => {
+  console.error(err);
+  process.exit(1);
+});

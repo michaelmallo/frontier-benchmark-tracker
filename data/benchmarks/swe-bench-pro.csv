@@ -1,1 +1,23 @@
 date,lab,model_name,score,unit,is_frontier,source_url,retrieved_at
+2025-11-24,Anthropic,Claude Opus 4.5,57.1,%,true,https://benchlm.ai/benchmarks/swe-bench-pro,2026-12-29T19:04:00.773Z
+2025-12-11,OpenAI,GPT-5.2,55.6,%,true,https://benchlm.ai/benchmarks/swe-bench-pro,2026-12-29T19:04:00.773Z
+2026-02-05,Anthropic,Claude Opus 4.6,53.4,%,false,https://benchlm.ai/benchmarks/swe-bench-pro,2026-12-29T19:04:00.773Z
+2026-02-05,OpenAI,GPT-5.3 Codex,56.8,%,true,https://benchlm.ai/benchmarks/swe-bench-pro,2026-12-29T19:04:00.773Z
+2026-02-17,SpaceXAI,Grok 4.20,51.8,%,true,https://benchlm.ai/benchmarks/swe-bench-pro,2026-12-29T19:04:00.773Z
+2026-03-05,OpenAI,GPT-5.4,57.7,%,true,https://benchlm.ai/benchmarks/swe-bench-pro,2026-12-29T19:04:00.773Z
+2026-04-08,Meta,Muse Spark,52.4,%,true,https://benchlm.ai/benchmarks/swe-bench-pro,2026-12-29T19:04:00.773Z
+2026-04-16,Anthropic,Claude Opus 4.7,64.3,%,true,https://benchlm.ai/benchmarks/swe-bench-pro,2026-12-29T19:04:00.773Z
+2026-04-23,OpenAI,GPT-5.5,58.6,%,true,https://benchlm.ai/benchmarks/swe-bench-pro,2026-12-29T19:04:00.773Z
+2026-05-19,Google DeepMind,Gemini 3.5 Flash,55.1,%,true,https://benchlm.ai/benchmarks/swe-bench-pro,2026-12-29T19:04:00.773Z
+2026-05-28,Anthropic,Claude Opus 4.8,69.2,%,true,https://benchlm.ai/benchmarks/swe-bench-pro,2026-12-29T19:04:00.773Z
+2026-06-09,Anthropic,Claude Fable 5,80,%,true,https://benchlm.ai/benchmarks/swe-bench-pro,2026-12-29T19:04:00.773Z
+2026-06-30,Anthropic,Claude Sonnet 5,63.2,%,false,https://benchlm.ai/benchmarks/swe-bench-pro,2026-12-29T19:04:00.773Z
+2026-07-08,SpaceXAI,Grok 4.5,64.7,%,true,https://benchlm.ai/benchmarks/swe-bench-pro,2026-12-29T19:04:00.773Z
+2026-07-09,Meta,Muse Spark 1.1,61.5,%,true,https://benchlm.ai/benchmarks/swe-bench-pro,2026-12-29T19:04:00.773Z
+2026-07-09,OpenAI,GPT-5.6 Sol,64.6,%,true,https://benchlm.ai/benchmarks/swe-bench-pro,2026-12-29T19:04:00.773Z
+2026-07-21,Google DeepMind,Gemini 3.5 Flash-Lite,54.2,%,false,https://benchlm.ai/benchmarks/swe-bench-pro,2026-12-29T19:04:00.773Z
+2026-07-24,Anthropic,Claude Opus 5,79.2,%,false,https://benchlm.ai/benchmarks/swe-bench-pro,2026-12-29T19:04:00.773Z
+2026-09-01,Anthropic,Claude Fable 5.1,81.2,%,true,https://benchlm.ai/benchmarks/swe-bench-pro,2026-12-29T19:04:00.773Z
+2026-09-22,Anthropic,Claude Opus 5.5,89.9,%,true,https://benchlm.ai/benchmarks/swe-bench-pro,2026-12-29T19:04:00.773Z
+2026-09-28,Anthropic,Claude Sonnet 5.5,81.3,%,false,https://benchlm.ai/benchmarks/swe-bench-pro,2026-12-29T19:04:00.773Z
+2026-11-09,Anthropic,Claude Fable 5.2,93,%,true,https://benchlm.ai/benchmarks/swe-bench-pro,2026-12-29T19:04:00.773Z
