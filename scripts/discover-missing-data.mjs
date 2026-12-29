@@ -212,9 +212,16 @@ async function buildReleaseDateLookup() {
   const register = (name, date) => {
     const dt = normalizeDate(date);
     if (!dt) return;
-    const key = normalizeModelKey(name);
-    if (key && !dateByKey.has(key)) {
-      dateByKey.set(key, dt);
+    const raw = String(name || '').trim();
+    const stripped = raw
+      .replace(/\s*\([^)]*\)/g, '')
+      .replace(/\s+(?:max|xhigh|high|medium|low|minimal|thinking|adaptive|reasoning|non-thinking|no-thinking|none)$/i, '')
+      .trim();
+    for (const candidate of [raw, stripped]) {
+      const key = normalizeModelKey(candidate);
+      if (key && !dateByKey.has(key)) {
+        dateByKey.set(key, dt);
+      }
     }
   };
 
@@ -918,6 +925,102 @@ async function scrapeAgentsLastExam() {
 }
 
 /**
+ * Scale Labs generic leaderboard scraper: https://labs.scale.com/leaderboard/<slug>
+ * Extracts the primary variant's `entries` array from the Next.js RSC payload (`self.__next_f`).
+ */
+async function scrapeScaleLeaderboard(slug, preferredVariantKeys = ['full', 'public']) {
+  const pageUrl = `https://labs.scale.com/leaderboard/${slug}`;
+  const res = await fetch(pageUrl, {
+    headers: { 'User-Agent': 'frontier-benchmark-tracker/0.1 (+https://github.com)' },
+    cache: 'no-store',
+  });
+  if (!res.ok) return [];
+  const html = await res.text();
+  const chunks = [...html.matchAll(/self\.__next_f\.push\(\[1,"([\s\S]*?)"\]\)/g)]
+    .map((m) => {
+      try {
+        return JSON.parse(`"${m[1]}"`);
+      } catch {
+        return '';
+      }
+    })
+    .join('\n');
+
+  const marker = '"variants":[';
+  const idx = chunks.indexOf(marker);
+  if (idx < 0) return [];
+
+  const start = idx + '"variants":'.length;
+  let depth = 0;
+  let inStr = false;
+  let esc = false;
+  let end = -1;
+  for (let i = start; i < chunks.length; i++) {
+    const ch = chunks[i];
+    if (esc) {
+      esc = false;
+      continue;
+    }
+    if (ch === '\\') {
+      esc = true;
+      continue;
+    }
+    if (ch === '"') {
+      inStr = !inStr;
+      continue;
+    }
+    if (inStr) continue;
+    if (ch === '[' || ch === '{') depth++;
+    else if (ch === ']' || ch === '}') {
+      depth--;
+      if (depth === 0) {
+        end = i + 1;
+        break;
+      }
+    }
+  }
+  if (end < 0) return [];
+
+  let variants;
+  try {
+    variants = JSON.parse(chunks.slice(start, end));
+  } catch {
+    return [];
+  }
+  if (!Array.isArray(variants) || variants.length === 0) return [];
+
+  const variant =
+    variants.find((v) => preferredVariantKeys.includes(String(v?.key || '').toLowerCase())) ||
+    variants[0];
+  const entries = Array.isArray(variant?.entries) ? variant.entries : [];
+
+  const rows = [];
+  for (const e of entries) {
+    const score = Number(e?.score);
+    if (!Number.isFinite(score) || score < 0 || score > 100) continue;
+
+    const rawModel = String(e?.model || '').replace(/\*+$/g, '').trim();
+    const rawVersion = String(e?.version || '').trim();
+    const versionSlug = rawVersion.includes('/')
+      ? rawVersion.slice(rawVersion.lastIndexOf('/') + 1)
+      : rawVersion;
+    const creator =
+      normalizeLab(e?.company) || normalizeLab(rawModel) || normalizeLab(rawVersion);
+    if (!creator || !rawModel) continue;
+
+    rows.push({
+      model: rawModel,
+      slug: versionSlug || rawModel,
+      creator,
+      score: Number(score.toFixed(2)),
+      date: null,
+      sourceUrl: pageUrl,
+    });
+  }
+  return rows;
+}
+
+/**
  * Zapier AutomationBench 1.5.3 leaderboard: https://zapier.com/benchmarks
  * Dynamically locates the Framer client bundle containing the 135-row v1.5.3 pass^5 dataset.
  */
@@ -1109,8 +1212,58 @@ const CUSTOM_BENCHMARK_SOURCES = {
     replaceExisting: false,
   },
   "Agents' Last Exam (ALE v1.1)": {
-    label: 'agents-last-exam.org/leaderboard (full split)',
-    fetchRows: scrapeAgentsLastExam,
+    label: 'agents-last-exam.org/leaderboard + benchleader:kaggle_agents_last_exam',
+    fetchRows: async () => {
+      const [ale, bl] = await Promise.all([
+        scrapeAgentsLastExam().catch(() => []),
+        scrapeBenchLeader('kaggle_agents_last_exam').catch(() => []),
+      ]);
+      return [...ale, ...bl];
+    },
+    replaceExisting: false,
+  },
+  'AA-LCR v1.1 (Long Context Reasoning)': {
+    label: 'benchleader:aa_lcr',
+    fetchRows: () => scrapeBenchLeader('aa_lcr'),
+    replaceExisting: false,
+  },
+  "Humanity's Last Exam Diamond": {
+    label: 'benchleader:aa_hle_diamond + labs.scale.com/leaderboard/hle-diamond',
+    fetchRows: async () => {
+      const [blAa, blScale, scale] = await Promise.all([
+        scrapeBenchLeader('aa_hle_diamond').catch(() => []),
+        scrapeBenchLeader('scale_hle_diamond').catch(() => []),
+        scrapeScaleLeaderboard('hle-diamond', ['full']).catch(() => []),
+      ]);
+      return [...blAa, ...blScale, ...scale];
+    },
+    replaceExisting: false,
+  },
+  DeepSWE: {
+    label: 'benchleader:deepswe',
+    fetchRows: () => scrapeBenchLeader('deepswe'),
+    replaceExisting: false,
+  },
+  'SWE-Bench Pro': {
+    label: 'labs.scale.com/leaderboard/swe_bench_pro + benchleader:scale_swe_bench_pro',
+    fetchRows: async () => {
+      const [scale, bl] = await Promise.all([
+        scrapeScaleLeaderboard('swe_bench_pro', ['public']).catch(() => []),
+        scrapeBenchLeader('scale_swe_bench_pro').catch(() => []),
+      ]);
+      return [...scale, ...bl];
+    },
+    replaceExisting: false,
+  },
+  'SWE-bench Pro V2 Full': {
+    label: 'labs.scale.com/leaderboard/swe_bench_pro_public_v2 + benchleader:scale_swe_bench_pro_v2',
+    fetchRows: async () => {
+      const [scale, bl] = await Promise.all([
+        scrapeScaleLeaderboard('swe_bench_pro_public_v2', ['full']).catch(() => []),
+        scrapeBenchLeader('scale_swe_bench_pro_v2').catch(() => []),
+      ]);
+      return [...scale, ...bl];
+    },
     replaceExisting: false,
   },
 };
