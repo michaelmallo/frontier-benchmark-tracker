@@ -13,11 +13,7 @@ const MANIFEST_PATH = path.join(BENCHMARKS_DIR, 'manifest.json');
 const FRONTIER_CACHE_PATH = path.join(BENCHMARKS_DIR, 'frontier-cache.json');
 
 const EPOCH_ZIP_URL = 'https://epoch.ai/data/benchmark_data.zip';
-const ARTIFICIAL_ANALYSIS_ENDPOINTS = [
-  'https://artificialanalysis.ai/api/v2/language/models',
-  'https://artificialanalysis.ai/api/v2/data/llms/models',
-  'https://artificialanalysis.ai/api/v2/language/models/free',
-];
+const ARTIFICIAL_ANALYSIS_API_URL = 'https://artificialanalysis.ai/api/v2/language/models/free';
 const TRACKED_LABS = ['OpenAI', 'Anthropic', 'Google DeepMind', 'Meta', 'SpaceXAI'];
 
 const CSV_HEADER = 'date,lab,model_name,score,unit,is_frontier,source_url,retrieved_at';
@@ -616,54 +612,44 @@ function writeBenchmarkCsvIfChanged(filePath, points) {
 
 /**
  * Fetch paginated model evaluation payloads from Artificial Analysis API v2
- * using ARTIFICIAL_ANALYSIS_API_KEY. Tries full endpoints first and falls back
- * to the free-tier endpoint if needed.
+ * using ARTIFICIAL_ANALYSIS_API_KEY.
  */
 async function fetchArtificialAnalysisModels(apiKey) {
-  for (const baseUrl of ARTIFICIAL_ANALYSIS_ENDPOINTS) {
-    const models = [];
-    let page = 1;
-    let totalPages = 1;
-    let failedEndpoint = false;
+  const models = [];
+  let page = 1;
+  let totalPages = 1;
 
-    while (page <= totalPages) {
-      const url = page === 1 ? baseUrl : `${baseUrl}?page=${page}`;
-      const res = await fetch(url, {
-        headers: {
-          accept: 'application/json',
-          'x-api-key': apiKey,
-        },
-        cache: 'no-store',
-      });
+  while (page <= totalPages) {
+    const url = `${ARTIFICIAL_ANALYSIS_API_URL}?page=${page}`;
+    const res = await fetch(url, {
+      headers: {
+        accept: 'application/json',
+        'x-api-key': apiKey,
+      },
+      cache: 'no-store',
+    });
 
-      if (!res.ok) {
-        if (res.status === 401) {
-          throw new Error('Artificial Analysis rejected ARTIFICIAL_ANALYSIS_API_KEY with HTTP 401.');
-        }
-        if ((res.status === 403 || res.status === 404) && page === 1) {
-          failedEndpoint = true;
-          break;
-        }
-        throw new Error(`Artificial Analysis API (${baseUrl}) returned HTTP ${res.status} on page ${page}.`);
+    if (!res.ok) {
+      if (res.status === 401) {
+        throw new Error('Artificial Analysis rejected ARTIFICIAL_ANALYSIS_API_KEY with HTTP 401.');
       }
-
-      const payload = await res.json();
-      if (!Array.isArray(payload.data)) {
-        failedEndpoint = true;
-        break;
+      if (res.status === 403) {
+        throw new Error('Artificial Analysis denied access with HTTP 403. Check that ARTIFICIAL_ANALYSIS_API_KEY is active.');
       }
-
-      models.push(...payload.data);
-      totalPages = payload.pagination?.total_pages ?? (payload.pagination?.has_more ? page + 1 : page);
-      page += 1;
+      throw new Error(`Artificial Analysis API (${ARTIFICIAL_ANALYSIS_API_URL}) returned HTTP ${res.status} on page ${page}.`);
     }
 
-    if (!failedEndpoint && models.length > 0) {
-      return { models, endpoint: baseUrl };
+    const payload = await res.json();
+    if (!Array.isArray(payload.data)) {
+      throw new Error(`Invalid Artificial Analysis API response on page ${page}.`);
     }
+
+    models.push(...payload.data);
+    totalPages = payload.pagination?.total_pages ?? (payload.pagination?.has_more ? page + 1 : page);
+    page += 1;
   }
 
-  return { models: [], endpoint: null };
+  return { models, endpoint: ARTIFICIAL_ANALYSIS_API_URL };
 }
 
 /**
