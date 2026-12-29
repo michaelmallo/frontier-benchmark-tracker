@@ -1,15 +1,15 @@
 date,lab,model_name,score,unit,is_frontier,source_url,retrieved_at
-2026-02-17,Anthropic,Claude Sonnet 4.6 (medium),9.3,%,true,https://osworld-v2.xlang.ai/,2026-12-29T20:35:57.168Z
-2026-04-16,Anthropic,Claude Opus 4.7 (max),18.2,%,true,https://osworld-v2.xlang.ai/,2026-12-29T20:35:57.168Z
-2026-04-23,OpenAI,GPT-5.5 (xhigh),13,%,true,https://osworld-v2.xlang.ai/,2026-12-29T20:35:57.168Z
-2026-05-28,Anthropic,Claude Opus 4.8 (max),20.6,%,true,https://osworld-v2.xlang.ai/,2026-12-29T20:35:57.168Z
-2026-06-30,Anthropic,Claude Sonnet 5,57,%,true,https://benchlm.ai/benchmarks/osworld-2-1,2026-12-29T20:35:57.168Z
-2026-07-09,OpenAI,GPT-5.6 Sol (max),27.34,%,true,https://osworld-v2.xlang.ai/,2026-12-29T20:35:57.168Z
-2026-07-24,Anthropic,Claude Opus 5,74,%,true,https://benchlm.ai/benchmarks/osworld-2-1,2026-12-29T20:35:57.168Z
-2026-09-01,Anthropic,Claude Fable 5.1,80.7,%,true,https://benchlm.ai/benchmarks/osworld-2-1,2026-12-29T20:35:57.168Z
-2026-09-03,OpenAI,GPT-6 Astra,75.8,%,true,https://benchlm.ai/benchmarks/osworld-2-1,2026-12-29T20:35:57.168Z
-2026-09-22,Anthropic,Claude Opus 5.5,81.8,%,true,https://benchlm.ai/benchmarks/osworld-2-1,2026-12-29T20:35:57.168Z
-2026-09-28,Anthropic,Claude Sonnet 5.5,80.1,%,false,https://benchlm.ai/benchmarks/osworld-2-1,2026-12-29T20:35:57.168Z
-2026-10-12,Meta,Muse Wonder,72.6,%,true,https://benchlm.ai/benchmarks/osworld-2-1,2026-12-29T20:35:57.168Z
-2026-11-09,Meta,Muse Ember,69.5,%,false,https://benchlm.ai/benchmarks/osworld-2-1,2026-12-29T20:35:57.168Z
-2026-12-08,Meta,Muse Ember 1.1,75.7,%,true,https://benchlm.ai/benchmarks/osworld-2-1,2026-12-29T20:35:57.168Z
+2026-02-17,Anthropic,Claude Sonnet 4.6 (medium),9.3,%,true,https://osworld-v2.xlang.ai/,2026-12-29T20:37:57.993Z
+2026-04-16,Anthropic,Claude Opus 4.7 (max),18.2,%,true,https://osworld-v2.xlang.ai/,2026-12-29T20:37:57.993Z
+2026-04-23,OpenAI,GPT-5.5 (xhigh),13,%,true,https://osworld-v2.xlang.ai/,2026-12-29T20:37:57.993Z
+2026-05-28,Anthropic,Claude Opus 4.8 (max),20.6,%,true,https://osworld-v2.xlang.ai/,2026-12-29T20:37:57.993Z
+2026-06-30,Anthropic,Claude Sonnet 5,57,%,true,https://benchlm.ai/benchmarks/osworld-2-1,2026-12-29T20:37:57.993Z
+2026-07-09,OpenAI,GPT-5.6 Sol (max),27.34,%,true,https://osworld-v2.xlang.ai/,2026-12-29T20:37:57.993Z
+2026-07-24,Anthropic,Claude Opus 5,74,%,true,https://benchlm.ai/benchmarks/osworld-2-1,2026-12-29T20:37:57.993Z
+2026-09-01,Anthropic,Claude Fable 5.1,80.7,%,true,https://benchlm.ai/benchmarks/osworld-2-1,2026-12-29T20:37:57.993Z
+2026-09-03,OpenAI,GPT-6 Astra,75.8,%,true,https://benchlm.ai/benchmarks/osworld-2-1,2026-12-29T20:37:57.993Z
+2026-09-22,Anthropic,Claude Opus 5.5,81.8,%,true,https://benchlm.ai/benchmarks/osworld-2-1,2026-12-29T20:37:57.993Z
+2026-09-28,Anthropic,Claude Sonnet 5.5,80.1,%,false,https://benchlm.ai/benchmarks/osworld-2-1,2026-12-29T20:37:57.993Z
+2026-10-12,Meta,Muse Wonder Full,78.4,%,true,https://benchlm.ai/benchmarks/osworld-2-1,2026-12-29T20:37:57.993Z
+2026-11-09,Meta,Muse Ember,69.5,%,false,https://benchlm.ai/benchmarks/osworld-2-1,2026-12-29T20:37:57.993Z
+2026-12-08,Meta,Muse Ember 1.1,75.7,%,false,https://benchlm.ai/benchmarks/osworld-2-1,2026-12-29T20:37:57.993Z
