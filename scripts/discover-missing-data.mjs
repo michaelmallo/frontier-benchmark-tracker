@@ -613,35 +613,52 @@ async function scrapeSlopCodeBench() {
   return rows;
 }
 
-async function scrapeTerminalBenchHardAA() {
-  const res = await fetch(TERMINAL_BENCH_HARD_AA_URL, {
-    headers: { 'User-Agent': 'frontier-benchmark-tracker/0.1 (+https://github.com)' },
+/**
+ * Artificial Analysis public evaluation models JSON API:
+ * https://artificialanalysis.ai/api/evaluations/<evalSlug>/models
+ * Returns the full model dataset (far beyond the ~30 SSR `initialModels`).
+ */
+async function scrapeAAEvaluationModels(evalSlug, scoreField = 'score', sourceUrl = null) {
+  const apiUrl = `https://artificialanalysis.ai/api/evaluations/${evalSlug}/models`;
+  const pageUrl = sourceUrl || `https://artificialanalysis.ai/evaluations/${evalSlug}`;
+  const res = await fetch(apiUrl, {
+    headers: {
+      'User-Agent': 'frontier-benchmark-tracker/0.1 (+https://github.com)',
+      Accept: 'application/json',
+    },
     cache: 'no-store',
   });
-  if (!res.ok) throw new Error(`Terminal-Bench Hard AA HTTP ${res.status}`);
-  const html = await res.text();
-  // Next.js RSC payload escapes quotes as \" inside self.__next_f.push([...])
-  const unescaped = html.replace(/\\"/g, '"');
+  if (!res.ok) throw new Error(`AA evaluations/${evalSlug} HTTP ${res.status}`);
+  const payload = await res.json();
+  const models = Array.isArray(payload)
+    ? payload
+    : Array.isArray(payload?.models)
+      ? payload.models
+      : Array.isArray(payload?.data)
+        ? payload.data
+        : [];
 
   const rows = [];
-  // Split on top-level model objects (distinguished from nested creator objects by "shortName")
-  const chunks = unescaped.split(/\{"id":"[0-9a-f-]{36}",(?="slug":"[^"]+","name":"[^"]+","shortName":)/);
-  for (const chunk of chunks.slice(1)) {
-    const slugM = chunk.match(/^"slug":"([^"]+)"/);
-    const nameM = chunk.match(/"name":"([^"]+)"/);
-    const dateM = chunk.match(/"releaseDate":"(\d{4}-\d{2}-\d{2})"/);
-    const creatorM = chunk.match(/"creator":\{[^}]*"name":"([^"]+)"/);
-    const scoreM = chunk.match(/"score":([0-9]+(?:\.[0-9]+)?)/);
-    if (!slugM || !nameM || !dateM || !creatorM || !scoreM) continue;
-    const score = Number(scoreM[1]);
-    if (!Number.isFinite(score)) continue;
+  for (const m of models) {
+    const rawScore = Number(m?.[scoreField]);
+    if (!Number.isFinite(rawScore)) continue;
+    const score =
+      rawScore <= 1.01 ? Number((rawScore * 100).toFixed(2)) : Number(rawScore.toFixed(2));
+    if (score < 0 || score > 100) continue;
+
+    const creatorName = String(m?.creator?.name || m?.creator?.slug || '').trim();
+    const modelName = String(m?.shortName || m?.name || '').trim();
+    if (!modelName) continue;
+    const creator = normalizeLab(creatorName) || normalizeLab(modelName);
+    if (!creator) continue;
+
     rows.push({
-      model: nameM[1],
-      slug: slugM[1],
-      creator: creatorM[1],
+      model: modelName,
+      slug: String(m?.slug || '').trim(),
+      creator,
       score,
-      date: dateM[1],
-      sourceUrl: 'https://artificialanalysis.ai/evaluations/terminalbench-hard',
+      date: normalizeDate(m?.releaseDate),
+      sourceUrl: pageUrl,
     });
   }
   return rows;
@@ -712,253 +729,6 @@ async function scrapeValsAiMmluPro() {
       creator,
       score: Math.round(score * 100) / 100,
       date: embeddedDate,
-      sourceUrl: pageUrl,
-    });
-  }
-  return rows;
-}
-
-/**
- * Artificial Analysis ITBench leaderboard: https://artificialanalysis.ai/evaluations/itbench-aa
- * Extracts the embedded `initialModels` JSON array from the Next.js RSC payload.
- */
-async function scrapeAAItBench() {
-  const pageUrl = 'https://artificialanalysis.ai/evaluations/itbench-aa';
-  const res = await fetch(pageUrl, {
-    headers: { 'User-Agent': 'frontier-benchmark-tracker/0.1 (+https://github.com)' },
-    cache: 'no-store',
-  });
-  if (!res.ok) throw new Error(`AA ITBench HTTP ${res.status}`);
-  const html = await res.text();
-  const norm = html.replace(/\\"/g, '"');
-  const marker = '"initialModels":[';
-  const idx = norm.indexOf(marker);
-  if (idx < 0) return [];
-
-  const start = idx + '"initialModels":'.length;
-  let depth = 0;
-  let inStr = false;
-  let esc = false;
-  let end = -1;
-  for (let i = start; i < norm.length; i++) {
-    const ch = norm[i];
-    if (esc) {
-      esc = false;
-      continue;
-    }
-    if (ch === '\\') {
-      esc = true;
-      continue;
-    }
-    if (ch === '"') {
-      inStr = !inStr;
-      continue;
-    }
-    if (inStr) continue;
-    if (ch === '[' || ch === '{') depth++;
-    else if (ch === ']' || ch === '}') {
-      depth--;
-      if (depth === 0) {
-        end = i + 1;
-        break;
-      }
-    }
-  }
-  if (end < 0) return [];
-
-  let models;
-  try {
-    models = JSON.parse(norm.slice(start, end));
-  } catch {
-    return [];
-  }
-  if (!Array.isArray(models)) return [];
-
-  const rows = [];
-  for (const m of models) {
-    const rawScore = Number(m?.score);
-    if (!Number.isFinite(rawScore)) continue;
-    const score = rawScore <= 1.01 ? Number((rawScore * 100).toFixed(2)) : Number(rawScore.toFixed(2));
-    if (score < 0 || score > 100) continue;
-
-    const creatorName = String(m?.creator?.name || m?.creator?.slug || '').trim();
-    const modelName = String(m?.shortName || m?.name || '').trim();
-    if (!modelName) continue;
-    const creator = normalizeLab(creatorName) || normalizeLab(modelName);
-    if (!creator) continue;
-
-    rows.push({
-      model: modelName,
-      slug: String(m?.slug || '').trim(),
-      creator,
-      score,
-      date: normalizeDate(m?.releaseDate),
-      sourceUrl: pageUrl,
-    });
-  }
-  return rows;
-}
-
-/**
- * Artificial Analysis CritPt v2 leaderboard:
- * https://artificialanalysis.ai/evaluations/critpt-v2
- * Extracts the embedded `initialModels` JSON array from the Next.js RSC payload.
- */
-async function scrapeAACritPtV2() {
-  const pageUrl = 'https://artificialanalysis.ai/evaluations/critpt-v2';
-  const res = await fetch(pageUrl, {
-    headers: { 'User-Agent': 'frontier-benchmark-tracker/0.1 (+https://github.com)' },
-    cache: 'no-store',
-  });
-  if (!res.ok) throw new Error(`AA CritPt v2 HTTP ${res.status}`);
-  const html = await res.text();
-  const norm = html.replace(/\\"/g, '"');
-  const marker = '"initialModels":[';
-  const idx = norm.indexOf(marker);
-  if (idx < 0) return [];
-
-  const start = idx + '"initialModels":'.length;
-  let depth = 0;
-  let inStr = false;
-  let esc = false;
-  let end = -1;
-  for (let i = start; i < norm.length; i++) {
-    const ch = norm[i];
-    if (esc) {
-      esc = false;
-      continue;
-    }
-    if (ch === '\\') {
-      esc = true;
-      continue;
-    }
-    if (ch === '"') {
-      inStr = !inStr;
-      continue;
-    }
-    if (inStr) continue;
-    if (ch === '[' || ch === '{') depth++;
-    else if (ch === ']' || ch === '}') {
-      depth--;
-      if (depth === 0) {
-        end = i + 1;
-        break;
-      }
-    }
-  }
-  if (end < 0) return [];
-
-  let models;
-  try {
-    models = JSON.parse(norm.slice(start, end));
-  } catch {
-    return [];
-  }
-  if (!Array.isArray(models)) return [];
-
-  const rows = [];
-  for (const m of models) {
-    const rawScore = Number(m?.score);
-    if (!Number.isFinite(rawScore)) continue;
-    const score =
-      rawScore <= 1.01 ? Number((rawScore * 100).toFixed(2)) : Number(rawScore.toFixed(2));
-    if (score < 0 || score > 100) continue;
-
-    const creatorName = String(m?.creator?.name || m?.creator?.slug || '').trim();
-    const modelName = String(m?.shortName || m?.name || '').trim();
-    if (!modelName) continue;
-    const creator = normalizeLab(creatorName) || normalizeLab(modelName);
-    if (!creator) continue;
-
-    rows.push({
-      model: modelName,
-      slug: String(m?.slug || '').trim(),
-      creator,
-      score,
-      date: normalizeDate(m?.releaseDate),
-      sourceUrl: pageUrl,
-    });
-  }
-  return rows;
-}
-
-/**
- * Artificial Analysis AA-Briefcase v1.1 (Rubric Score):
- * https://artificialanalysis.ai/evaluations/aa-briefcase?results=rubric-score
- * Extracts `rubricPassRate` from the embedded `initialModels` JSON array.
- */
-async function scrapeAABriefcaseRubric() {
-  const pageUrl = 'https://artificialanalysis.ai/evaluations/aa-briefcase?results=rubric-score';
-  const res = await fetch(pageUrl, {
-    headers: { 'User-Agent': 'frontier-benchmark-tracker/0.1 (+https://github.com)' },
-    cache: 'no-store',
-  });
-  if (!res.ok) throw new Error(`AA-Briefcase HTTP ${res.status}`);
-  const html = await res.text();
-  const norm = html.replace(/\\"/g, '"');
-  const marker = '"initialModels":[';
-  const idx = norm.indexOf(marker);
-  if (idx < 0) return [];
-
-  const start = idx + '"initialModels":'.length;
-  let depth = 0;
-  let inStr = false;
-  let esc = false;
-  let end = -1;
-  for (let i = start; i < norm.length; i++) {
-    const ch = norm[i];
-    if (esc) {
-      esc = false;
-      continue;
-    }
-    if (ch === '\\') {
-      esc = true;
-      continue;
-    }
-    if (ch === '"') {
-      inStr = !inStr;
-      continue;
-    }
-    if (inStr) continue;
-    if (ch === '[' || ch === '{') depth++;
-    else if (ch === ']' || ch === '}') {
-      depth--;
-      if (depth === 0) {
-        end = i + 1;
-        break;
-      }
-    }
-  }
-  if (end < 0) return [];
-
-  let models;
-  try {
-    models = JSON.parse(norm.slice(start, end));
-  } catch {
-    return [];
-  }
-  if (!Array.isArray(models)) return [];
-
-  const rows = [];
-  for (const m of models) {
-    const rawScore = Number(m?.rubricPassRate);
-    if (!Number.isFinite(rawScore)) continue;
-    const score =
-      rawScore <= 1.01 ? Number((rawScore * 100).toFixed(2)) : Number(rawScore.toFixed(2));
-    if (score < 0 || score > 100) continue;
-
-    const creatorName = String(m?.creator?.name || m?.creator?.slug || '').trim();
-    const modelName = String(m?.shortName || m?.name || '').trim();
-    if (!modelName) continue;
-    const creator = normalizeLab(creatorName) || normalizeLab(modelName);
-    if (!creator) continue;
-
-    rows.push({
-      model: modelName,
-      slug: String(m?.slug || '').trim(),
-      creator,
-      score,
-      date: normalizeDate(m?.releaseDate),
       sourceUrl: pageUrl,
     });
   }
@@ -1248,13 +1018,17 @@ const CUSTOM_BENCHMARK_SOURCES = {
     replaceExisting: true,
   },
   'Terminal-Bench Hard (AA)': {
-    label: 'benchleader:aa_terminalbench_hard + artificialanalysis.ai',
+    label: 'artificialanalysis.ai/api/evaluations/terminalbench-hard + benchleader',
     fetchRows: async () => {
-      const [bl, aa] = await Promise.all([
+      const [aa, bl] = await Promise.all([
+        scrapeAAEvaluationModels(
+          'terminalbench-hard',
+          'score',
+          'https://artificialanalysis.ai/evaluations/terminalbench-hard'
+        ).catch(() => []),
         scrapeBenchLeader('aa_terminalbench_hard').catch(() => []),
-        scrapeTerminalBenchHardAA().catch(() => []),
       ]);
-      return [...bl, ...aa];
+      return [...aa, ...bl];
     },
     replaceExisting: true,
   },
@@ -1274,13 +1048,17 @@ const CUSTOM_BENCHMARK_SOURCES = {
     replaceExisting: false,
   },
   'AA ITBench (IBM Research / AA)': {
-    label: 'benchleader:aa_itbench_sre + artificialanalysis.ai',
+    label: 'artificialanalysis.ai/api/evaluations/itbench-aa + benchleader',
     fetchRows: async () => {
-      const [bl, aa] = await Promise.all([
+      const [aa, bl] = await Promise.all([
+        scrapeAAEvaluationModels(
+          'itbench-aa',
+          'score',
+          'https://artificialanalysis.ai/evaluations/itbench-aa'
+        ).catch(() => []),
         scrapeBenchLeader('aa_itbench_sre').catch(() => []),
-        scrapeAAItBench().catch(() => []),
       ]);
-      return [...bl, ...aa];
+      return [...aa, ...bl];
     },
     replaceExisting: false,
   },
@@ -1290,8 +1068,13 @@ const CUSTOM_BENCHMARK_SOURCES = {
     replaceExisting: true,
   },
   'AA-Briefcase v1.1': {
-    label: 'artificialanalysis.ai/evaluations/aa-briefcase (rubric-score)',
-    fetchRows: scrapeAABriefcaseRubric,
+    label: 'artificialanalysis.ai/api/evaluations/aa-briefcase (rubricPassRate)',
+    fetchRows: () =>
+      scrapeAAEvaluationModels(
+        'aa-briefcase',
+        'rubricPassRate',
+        'https://artificialanalysis.ai/evaluations/aa-briefcase?results=rubric-score'
+      ),
     replaceExisting: false,
   },
   "Agents' Last Exam (ALE v1.1)": {
@@ -1350,9 +1133,25 @@ const CUSTOM_BENCHMARK_SOURCES = {
     replaceExisting: false,
   },
   'CritPt (Critical Point Physics)': {
-    label: 'artificialanalysis.ai/evaluations/critpt-v2',
-    fetchRows: scrapeAACritPtV2,
+    label: 'artificialanalysis.ai/api/evaluations/critpt-v2',
+    fetchRows: () =>
+      scrapeAAEvaluationModels(
+        'critpt-v2',
+        'score',
+        'https://artificialanalysis.ai/evaluations/critpt-v2'
+      ),
     replaceExisting: true,
+  },
+  BrowseComp: {
+    label: 'benchleader:kaggle_browsecomp + benchlm:browsecomp',
+    fetchRows: async () => {
+      const [bl, benchLm] = await Promise.all([
+        scrapeBenchLeader('kaggle_browsecomp').catch(() => []),
+        scrapeBenchLm('browsecomp').catch(() => ({ rows: [] })),
+      ]);
+      return [...bl, ...(benchLm?.rows || [])];
+    },
+    replaceExisting: false,
   },
 };
 
