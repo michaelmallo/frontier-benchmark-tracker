@@ -1248,19 +1248,15 @@ async function main() {
     });
   }
 
-  let globalMinTs = Infinity;
+  const MIN_PLOT_DATE = '2024-01-01';
+  const minPlotTs = Date.parse(MIN_PLOT_DATE);
   let globalMaxTs = -Infinity;
-  let globalMinDate = null;
   let globalMaxDate = null;
 
   for (const pts of Object.values(frontierCacheSeries)) {
     for (const p of pts) {
       const ts = Date.parse(p.date);
-      if (!Number.isFinite(ts)) continue;
-      if (ts < globalMinTs) {
-        globalMinTs = ts;
-        globalMinDate = p.date;
-      }
+      if (!Number.isFinite(ts) || ts < minPlotTs) continue;
       if (ts > globalMaxTs) {
         globalMaxTs = ts;
         globalMaxDate = p.date;
@@ -1271,10 +1267,9 @@ async function main() {
   const manifest = {
     generatedAt: retrievedAt,
     trackedLabs: TRACKED_LABS,
-    globalDateRange:
-      globalMinDate && globalMaxDate
-        ? { minDate: globalMinDate, maxDate: globalMaxDate }
-        : null,
+    globalDateRange: globalMaxDate
+      ? { minDate: MIN_PLOT_DATE, maxDate: globalMaxDate }
+      : null,
     attribution: {
       epochAi: 'Benchmark evaluation scores sourced from Epoch AI (https://epoch.ai/benchmarks/use-this-data) under CC-BY 4.0.',
       artificialAnalysis: 'Artificial Analysis benchmark evaluations sourced via Artificial Analysis API v2 (https://artificialanalysis.ai/).',
