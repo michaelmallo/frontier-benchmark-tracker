@@ -26,7 +26,7 @@ const CSV_HEADER = 'date,lab,model_name,score,unit,is_frontier,source_url,retrie
  */
 const BENCHLM_SLUG_HINTS = {
   'AA ITBench (IBM Research / AA)': ['aaitbench'],
-  'AA-Briefcase v1.1': ['aa-briefcase-rubric', 'aabriefcaseelo'],
+  'AA-Briefcase v1.1': ['aa-briefcase-rubric'],
   'AA-LCR v1.1 (Long Context Reasoning)': ['aamlcr', 'aa-lcr'],
   'AA-Omniscience v1.1': ['aaomniscienceindex'],
   'AA-Omniscience v1.1 Non-Hallucination Rate': [
@@ -44,8 +44,6 @@ const BENCHLM_SLUG_HINTS = {
   CharXiv: ['charxiv', 'charxiv-overall', 'charxiv-no-tools'],
   ClockBench: ['clockbench'],
   CyberGym: ['cybergym', 'aa-cybergym-e2e'],
-  'DesignArena (Builder)': ['designarenawebsite', 'designarenaagenticwebdev'],
-  'EQ-Bench Creative Writing v3': ['eqbench3'],
   ERQA: ['erqa'],
   'GDPval-AA v2.1': ['gdpvalaa'],
   'GraphWalks BFS 256K-1M': ['graphwalks-bfs-256k-1m', 'graphwalks-bfs-128k'],
@@ -938,9 +936,6 @@ async function main() {
     'Artificial Analysis Coding Index': 'Index',
     'Artificial Analysis Engineering Index': 'Index',
     'Artificial Analysis Intelligence Index': 'Index',
-    'DesignArena (Builder)': 'pts',
-    'EQ-Bench Creative Writing v3': 'pts',
-    'LMArena (Text & WebDev Arena)': 'pts',
   };
 
   for (const row of targets) {

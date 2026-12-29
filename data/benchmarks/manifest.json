@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-29T20:26:02.375Z",
+  "generatedAt": "2026-12-29T20:35:57.168Z",
   "trackedLabs": [
     "OpenAI",
     "Anthropic",
@@ -12,11 +12,11 @@
     "artificialAnalysis": "Artificial Analysis benchmark evaluations sourced via Artificial Analysis API v2 (https://artificialanalysis.ai/)."
   },
   "summary": {
-    "totalBenchmarks": 66,
-    "saturatedCount": 22,
-    "unsaturatedCount": 44,
-    "benchmarksWithData": 65,
-    "totalDataPoints": 1795
+    "totalBenchmarks": 63,
+    "saturatedCount": 28,
+    "unsaturatedCount": 35,
+    "benchmarksWithData": 63,
+    "totalDataPoints": 1695
   },
   "benchmarks": [
     {
@@ -27,11 +27,11 @@
       "creator": "Artificial Analysis",
       "releaseDate": "2026-10",
       "saturationDate": "2026-10-13",
-      "saturationCriterion": "max-score-95",
+      "saturationCriterion": "max-score-90",
       "thresholdLine": {
-        "type": "max-score-95",
-        "value": 95,
-        "label": "Saturation (95%)"
+        "type": "max-score-90",
+        "value": 90,
+        "label": "Saturation (90%)"
       },
       "minScore": 0,
       "maxScore": 100,
@@ -50,7 +50,7 @@
         "SpaceXAI",
         "Meta"
       ],
-      "lastUpdated": "2026-12-29T20:26:02.375Z"
+      "lastUpdated": "2026-12-29T20:35:57.168Z"
     },
     {
       "name": "AIME 2024",
@@ -59,12 +59,12 @@
       "category": "Mathematics & Formal Proof",
       "creator": "Mathematical Association of America (MAA)",
       "releaseDate": "2024-02",
-      "saturationDate": "2025-08-05",
-      "saturationCriterion": "max-score-95",
+      "saturationDate": "2025-06-17",
+      "saturationCriterion": "max-score-90",
       "thresholdLine": {
-        "type": "max-score-95",
-        "value": 95,
-        "label": "Saturation (95%)"
+        "type": "max-score-90",
+        "value": 90,
+        "label": "Saturation (90%)"
       },
       "minScore": 0,
       "maxScore": 100,
@@ -83,7 +83,7 @@
         "SpaceXAI",
         "Google DeepMind"
       ],
-      "lastUpdated": "2026-12-29T20:26:02.375Z"
+      "lastUpdated": "2026-12-29T20:35:57.168Z"
     },
     {
       "name": "AIME 2025",
@@ -92,12 +92,12 @@
       "category": "Mathematics & Formal Proof",
       "creator": "Mathematical Association of America (MAA)",
       "releaseDate": "2025-02-06",
-      "saturationDate": "2025-12-11",
-      "saturationCriterion": "max-score-95",
+      "saturationDate": "2025-04-16",
+      "saturationCriterion": "max-score-90",
       "thresholdLine": {
-        "type": "max-score-95",
-        "value": 95,
-        "label": "Saturation (95%)"
+        "type": "max-score-90",
+        "value": 90,
+        "label": "Saturation (90%)"
       },
       "minScore": 0,
       "maxScore": 100,
@@ -114,7 +114,7 @@
         "OpenAI",
         "Anthropic"
       ],
-      "lastUpdated": "2026-12-29T20:26:02.375Z"
+      "lastUpdated": "2026-12-29T20:35:57.168Z"
     },
     {
       "name": "ARC-AGI-1",
@@ -147,7 +147,7 @@
         "Meta",
         "SpaceXAI"
       ],
-      "lastUpdated": "2026-12-29T20:26:02.375Z"
+      "lastUpdated": "2026-12-29T20:35:57.168Z"
     },
     {
       "name": "ARC-AGI-2",
@@ -180,7 +180,7 @@
         "Meta",
         "SpaceXAI"
       ],
-      "lastUpdated": "2026-12-29T20:26:02.375Z"
+      "lastUpdated": "2026-12-29T20:35:57.168Z"
     },
     {
       "name": "ARC-Challenge",
@@ -190,11 +190,11 @@
       "creator": "Allen Institute for AI (AI2)",
       "releaseDate": "2018-03-14",
       "saturationDate": "2024-07-23",
-      "saturationCriterion": "max-score-95",
+      "saturationCriterion": "max-score-90",
       "thresholdLine": {
-        "type": "max-score-95",
-        "value": 95,
-        "label": "Saturation (95%)"
+        "type": "max-score-90",
+        "value": 90,
+        "label": "Saturation (90%)"
       },
       "minScore": 0,
       "maxScore": 100,
@@ -212,7 +212,7 @@
         "Meta",
         "Anthropic"
       ],
-      "lastUpdated": "2026-12-29T20:26:02.375Z"
+      "lastUpdated": "2026-12-29T20:35:57.168Z"
     },
     {
       "name": "BIG-Bench Hard (BBH)",
@@ -243,21 +243,21 @@
         "OpenAI",
         "Google DeepMind"
       ],
-      "lastUpdated": "2026-12-29T20:26:02.375Z"
+      "lastUpdated": "2026-12-29T20:35:57.168Z"
     },
     {
       "name": "BrowseComp",
       "slug": "browsecomp",
-      "status": "Unsaturated",
+      "status": "Saturated",
       "category": "Agents & Tool Use",
       "creator": "OpenAI",
       "releaseDate": "2025-04-10",
-      "saturationDate": null,
-      "saturationCriterion": "max-score-95",
+      "saturationDate": "2026-04-23",
+      "saturationCriterion": "max-score-90",
       "thresholdLine": {
-        "type": "max-score-95",
-        "value": 95,
-        "label": "Saturation (95%)"
+        "type": "max-score-90",
+        "value": 90,
+        "label": "Saturation (90%)"
       },
       "minScore": 0,
       "maxScore": 100,
@@ -273,7 +273,7 @@
         "OpenAI",
         "Anthropic"
       ],
-      "lastUpdated": "2026-12-29T20:26:02.375Z"
+      "lastUpdated": "2026-12-29T20:35:57.168Z"
     },
     {
       "name": "CharXiv",
@@ -306,21 +306,21 @@
         "SpaceXAI",
         "Meta"
       ],
-      "lastUpdated": "2026-12-29T20:26:02.375Z"
+      "lastUpdated": "2026-12-29T20:35:57.168Z"
     },
     {
       "name": "CyberGym",
       "slug": "cybergym",
-      "status": "Unsaturated",
+      "status": "Saturated",
       "category": "Cybersecurity",
       "creator": "UC Berkeley (Sunblaze Lab / Berkeley RDI)",
       "releaseDate": "2025-06-03",
-      "saturationDate": null,
-      "saturationCriterion": "max-score-95",
+      "saturationDate": "2026-02-05",
+      "saturationCriterion": "max-score-90",
       "thresholdLine": {
-        "type": "max-score-95",
-        "value": 95,
-        "label": "Saturation (95%)"
+        "type": "max-score-90",
+        "value": 90,
+        "label": "Saturation (90%)"
       },
       "minScore": 0,
       "maxScore": 100,
@@ -339,7 +339,7 @@
         "Meta",
         "SpaceXAI"
       ],
-      "lastUpdated": "2026-12-29T20:26:02.375Z"
+      "lastUpdated": "2026-12-29T20:35:57.168Z"
     },
     {
       "name": "FrontierMath v2 Tiers 1-4",
@@ -372,7 +372,7 @@
         "SpaceXAI",
         "Meta"
       ],
-      "lastUpdated": "2026-12-29T20:26:02.375Z"
+      "lastUpdated": "2026-12-29T20:35:57.168Z"
     },
     {
       "name": "GPQA Diamond",
@@ -405,7 +405,7 @@
         "Google DeepMind",
         "SpaceXAI"
       ],
-      "lastUpdated": "2026-12-29T20:26:02.375Z"
+      "lastUpdated": "2026-12-29T20:35:57.168Z"
     },
     {
       "name": "GraphWalks BFS 256K-1M",
@@ -415,11 +415,11 @@
       "creator": "OpenAI",
       "releaseDate": "2025-04-14",
       "saturationDate": "2026-11-10",
-      "saturationCriterion": "max-score-95",
+      "saturationCriterion": "max-score-90",
       "thresholdLine": {
-        "type": "max-score-95",
-        "value": 95,
-        "label": "Saturation (95%)"
+        "type": "max-score-90",
+        "value": 90,
+        "label": "Saturation (90%)"
       },
       "minScore": 0,
       "maxScore": 100,
@@ -436,21 +436,21 @@
         "OpenAI",
         "Google DeepMind"
       ],
-      "lastUpdated": "2026-12-29T20:26:02.375Z"
+      "lastUpdated": "2026-12-29T20:35:57.168Z"
     },
     {
       "name": "GSM8K",
       "slug": "gsm8k",
-      "status": "Unsaturated",
+      "status": "Saturated",
       "category": "Mathematics & Formal Proof",
       "creator": "OpenAI",
       "releaseDate": "2021-10-27",
-      "saturationDate": null,
-      "saturationCriterion": "max-score-95",
+      "saturationDate": "2023-03-14",
+      "saturationCriterion": "max-score-90",
       "thresholdLine": {
-        "type": "max-score-95",
-        "value": 95,
-        "label": "Saturation (95%)"
+        "type": "max-score-90",
+        "value": 90,
+        "label": "Saturation (90%)"
       },
       "minScore": 0,
       "maxScore": 100,
@@ -468,7 +468,7 @@
         "Meta",
         "Anthropic"
       ],
-      "lastUpdated": "2026-12-29T20:26:02.375Z"
+      "lastUpdated": "2026-12-29T20:35:57.168Z"
     },
     {
       "name": "HumanEval",
@@ -477,12 +477,12 @@
       "category": "Software Engineering & Coding",
       "creator": "OpenAI",
       "releaseDate": "2021-07-07",
-      "saturationDate": "2025-04-16",
-      "saturationCriterion": "max-score-95",
+      "saturationDate": "2024-09-12",
+      "saturationCriterion": "max-score-90",
       "thresholdLine": {
-        "type": "max-score-95",
-        "value": 95,
-        "label": "Saturation (95%)"
+        "type": "max-score-90",
+        "value": 90,
+        "label": "Saturation (90%)"
       },
       "minScore": 0,
       "maxScore": 100,
@@ -500,7 +500,7 @@
         "SpaceXAI",
         "Anthropic"
       ],
-      "lastUpdated": "2026-12-29T20:26:02.375Z"
+      "lastUpdated": "2026-12-29T20:35:57.168Z"
     },
     {
       "name": "MATH / MATH-500",
@@ -509,12 +509,12 @@
       "category": "Mathematics & Formal Proof",
       "creator": "UC Berkeley (Hendrycks et al.) / OpenAI (MATH-500)",
       "releaseDate": "2021-03-05",
-      "saturationDate": "2025-01-31",
-      "saturationCriterion": "max-score-95",
+      "saturationDate": "2024-12-17",
+      "saturationCriterion": "max-score-90",
       "thresholdLine": {
-        "type": "max-score-95",
-        "value": 95,
-        "label": "Saturation (95%)"
+        "type": "max-score-90",
+        "value": 90,
+        "label": "Saturation (90%)"
       },
       "minScore": 0,
       "maxScore": 100,
@@ -533,7 +533,7 @@
         "Google DeepMind",
         "SpaceXAI"
       ],
-      "lastUpdated": "2026-12-29T20:26:02.375Z"
+      "lastUpdated": "2026-12-29T20:35:57.168Z"
     },
     {
       "name": "MedQA (USMLE)",
@@ -542,12 +542,12 @@
       "category": "Science & Medicine",
       "creator": "MIT & Shanghai Jiao Tong University",
       "releaseDate": "2020-09-28",
-      "saturationDate": "2024-12-17",
-      "saturationCriterion": "max-score-95",
+      "saturationDate": "2024-09-12",
+      "saturationCriterion": "max-score-90",
       "thresholdLine": {
-        "type": "max-score-95",
-        "value": 95,
-        "label": "Saturation (95%)"
+        "type": "max-score-90",
+        "value": 90,
+        "label": "Saturation (90%)"
       },
       "minScore": 0,
       "maxScore": 100,
@@ -565,7 +565,7 @@
         "Google DeepMind",
         "SpaceXAI"
       ],
-      "lastUpdated": "2026-12-29T20:26:02.375Z"
+      "lastUpdated": "2026-12-29T20:35:57.168Z"
     },
     {
       "name": "MMLU",
@@ -597,7 +597,7 @@
         "Meta",
         "Anthropic"
       ],
-      "lastUpdated": "2026-12-29T20:26:02.375Z"
+      "lastUpdated": "2026-12-29T20:35:57.168Z"
     },
     {
       "name": "MMLU-Pro",
@@ -607,11 +607,11 @@
       "creator": "TIGER-AI-Lab (University of Waterloo, CMU & OSU)",
       "releaseDate": "2024-06-03",
       "saturationDate": null,
-      "saturationCriterion": "max-score-95",
+      "saturationCriterion": "max-score-90",
       "thresholdLine": {
-        "type": "max-score-95",
-        "value": 95,
-        "label": "Saturation (95%)"
+        "type": "max-score-90",
+        "value": 90,
+        "label": "Saturation (90%)"
       },
       "minScore": 0,
       "maxScore": 100,
@@ -629,7 +629,7 @@
         "Anthropic",
         "Google DeepMind"
       ],
-      "lastUpdated": "2026-12-29T20:26:02.375Z"
+      "lastUpdated": "2026-12-29T20:35:57.168Z"
     },
     {
       "name": "ProofBench",
@@ -639,11 +639,11 @@
       "creator": "Vals AI",
       "releaseDate": "2025",
       "saturationDate": "2026-06-09",
-      "saturationCriterion": "max-score-95",
+      "saturationCriterion": "max-score-90",
       "thresholdLine": {
-        "type": "max-score-95",
-        "value": 95,
-        "label": "Saturation (95%)"
+        "type": "max-score-90",
+        "value": 90,
+        "label": "Saturation (90%)"
       },
       "minScore": 0,
       "maxScore": 100,
@@ -662,7 +662,7 @@
         "SpaceXAI",
         "Meta"
       ],
-      "lastUpdated": "2026-12-29T20:26:02.375Z"
+      "lastUpdated": "2026-12-29T20:35:57.168Z"
     },
     {
       "name": "ScienceQA",
@@ -694,7 +694,7 @@
         "Google DeepMind",
         "Anthropic"
       ],
-      "lastUpdated": "2026-12-29T20:26:02.375Z"
+      "lastUpdated": "2026-12-29T20:35:57.168Z"
     },
     {
       "name": "SimpleBench",
@@ -727,21 +727,21 @@
         "Google DeepMind",
         "SpaceXAI"
       ],
-      "lastUpdated": "2026-12-29T20:26:02.375Z"
+      "lastUpdated": "2026-12-29T20:35:57.168Z"
     },
     {
       "name": "SimpleQA Verified",
       "slug": "simpleqa-verified",
-      "status": "Unsaturated",
+      "status": "Saturated",
       "category": "Factuality & Hallucination",
       "creator": "Google DeepMind & Google Research",
       "releaseDate": "2025-09-09",
-      "saturationDate": null,
-      "saturationCriterion": "max-score-95",
+      "saturationDate": "2026-11-09",
+      "saturationCriterion": "max-score-90",
       "thresholdLine": {
-        "type": "max-score-95",
-        "value": 95,
-        "label": "Saturation (95%)"
+        "type": "max-score-90",
+        "value": 90,
+        "label": "Saturation (90%)"
       },
       "minScore": 0,
       "maxScore": 100,
@@ -760,7 +760,7 @@
         "SpaceXAI",
         "Meta"
       ],
-      "lastUpdated": "2026-12-29T20:26:02.375Z"
+      "lastUpdated": "2026-12-29T20:35:57.168Z"
     },
     {
       "name": "SWE-bench Pro V2 Full",
@@ -769,12 +769,12 @@
       "category": "Software Engineering & Coding",
       "creator": "Scale Labs & Reflection",
       "releaseDate": "2026-09-22",
-      "saturationDate": "2026-07-09",
-      "saturationCriterion": "max-score-95",
+      "saturationDate": "2026-06-30",
+      "saturationCriterion": "max-score-90",
       "thresholdLine": {
-        "type": "max-score-95",
-        "value": 95,
-        "label": "Saturation (95%)"
+        "type": "max-score-90",
+        "value": 90,
+        "label": "Saturation (90%)"
       },
       "minScore": 0,
       "maxScore": 100,
@@ -792,7 +792,7 @@
         "Google DeepMind",
         "Meta"
       ],
-      "lastUpdated": "2026-12-29T20:26:02.375Z"
+      "lastUpdated": "2026-12-29T20:35:57.168Z"
     },
     {
       "name": "SWE-bench Verified",
@@ -802,11 +802,11 @@
       "creator": "OpenAI & Princeton NLP",
       "releaseDate": "2024-08-13",
       "saturationDate": null,
-      "saturationCriterion": "max-score-95",
+      "saturationCriterion": "max-score-90",
       "thresholdLine": {
-        "type": "max-score-95",
-        "value": 95,
-        "label": "Saturation (95%)"
+        "type": "max-score-90",
+        "value": 90,
+        "label": "Saturation (90%)"
       },
       "minScore": 0,
       "maxScore": 100,
@@ -823,7 +823,7 @@
         "Anthropic",
         "Google DeepMind"
       ],
-      "lastUpdated": "2026-12-29T20:26:02.375Z"
+      "lastUpdated": "2026-12-29T20:35:57.168Z"
     },
     {
       "name": "Tau-Squared-Bench",
@@ -832,12 +832,12 @@
       "category": "Agents & Tool Use",
       "creator": "Sierra Research",
       "releaseDate": "2025-06-09",
-      "saturationDate": "2026-02-19",
-      "saturationCriterion": "max-score-95",
+      "saturationDate": "2025-11-19",
+      "saturationCriterion": "max-score-90",
       "thresholdLine": {
-        "type": "max-score-95",
-        "value": 95,
-        "label": "Saturation (95%)"
+        "type": "max-score-90",
+        "value": 90,
+        "label": "Saturation (90%)"
       },
       "minScore": 0,
       "maxScore": 100,
@@ -856,7 +856,7 @@
         "Google DeepMind",
         "SpaceXAI"
       ],
-      "lastUpdated": "2026-12-29T20:26:02.375Z"
+      "lastUpdated": "2026-12-29T20:35:57.168Z"
     },
     {
       "name": "TriviaQA",
@@ -888,7 +888,7 @@
         "Meta",
         "Anthropic"
       ],
-      "lastUpdated": "2026-12-29T20:26:02.375Z"
+      "lastUpdated": "2026-12-29T20:35:57.168Z"
     },
     {
       "name": "AA ITBench (IBM Research / AA)",
@@ -898,11 +898,11 @@
       "creator": "IBM Research & Artificial Analysis",
       "releaseDate": "2026-05-27",
       "saturationDate": null,
-      "saturationCriterion": "max-score-95",
+      "saturationCriterion": "max-score-90",
       "thresholdLine": {
-        "type": "max-score-95",
-        "value": 95,
-        "label": "Saturation (95%)"
+        "type": "max-score-90",
+        "value": 90,
+        "label": "Saturation (90%)"
       },
       "minScore": 0,
       "maxScore": 100,
@@ -920,7 +920,7 @@
         "Google DeepMind",
         "SpaceXAI"
       ],
-      "lastUpdated": "2026-12-29T20:26:02.375Z"
+      "lastUpdated": "2026-12-29T20:35:57.168Z"
     },
     {
       "name": "AA-Briefcase v1.1",
@@ -930,11 +930,11 @@
       "creator": "Artificial Analysis",
       "releaseDate": "2026-06-18",
       "saturationDate": null,
-      "saturationCriterion": "max-score-95",
+      "saturationCriterion": "max-score-90",
       "thresholdLine": {
-        "type": "max-score-95",
-        "value": 95,
-        "label": "Saturation (95%)"
+        "type": "max-score-90",
+        "value": 90,
+        "label": "Saturation (90%)"
       },
       "minScore": 0,
       "maxScore": 100,
@@ -951,7 +951,7 @@
         "OpenAI",
         "Google DeepMind"
       ],
-      "lastUpdated": "2026-12-29T20:26:02.375Z"
+      "lastUpdated": "2026-12-29T20:35:57.168Z"
     },
     {
       "name": "AA-LCR v1.1 (Long Context Reasoning)",
@@ -961,11 +961,11 @@
       "creator": "Artificial Analysis",
       "releaseDate": "2025-08",
       "saturationDate": null,
-      "saturationCriterion": "max-score-95",
+      "saturationCriterion": "max-score-90",
       "thresholdLine": {
-        "type": "max-score-95",
-        "value": 95,
-        "label": "Saturation (95%)"
+        "type": "max-score-90",
+        "value": 90,
+        "label": "Saturation (90%)"
       },
       "minScore": 0,
       "maxScore": 100,
@@ -984,7 +984,7 @@
         "Meta",
         "Google DeepMind"
       ],
-      "lastUpdated": "2026-12-29T20:26:02.375Z"
+      "lastUpdated": "2026-12-29T20:35:57.168Z"
     },
     {
       "name": "AA-Omniscience v1.1",
@@ -994,11 +994,11 @@
       "creator": "Artificial Analysis",
       "releaseDate": "2026-10",
       "saturationDate": null,
-      "saturationCriterion": "max-score-95",
+      "saturationCriterion": "max-score-90",
       "thresholdLine": {
-        "type": "max-score-95",
-        "value": 95,
-        "label": "Saturation (95 Index)"
+        "type": "max-score-90",
+        "value": 90,
+        "label": "Saturation (90 Index)"
       },
       "minScore": -100,
       "maxScore": 100,
@@ -1017,7 +1017,7 @@
         "SpaceXAI",
         "Meta"
       ],
-      "lastUpdated": "2026-12-29T20:26:02.375Z"
+      "lastUpdated": "2026-12-29T20:35:57.168Z"
     },
     {
       "name": "Agents' Last Exam (ALE v1.1)",
@@ -1027,11 +1027,11 @@
       "creator": "UC Berkeley RDI & 300+ Domain Experts",
       "releaseDate": "2026-10",
       "saturationDate": null,
-      "saturationCriterion": "max-score-95",
+      "saturationCriterion": "max-score-90",
       "thresholdLine": {
-        "type": "max-score-95",
-        "value": 95,
-        "label": "Saturation (95%)"
+        "type": "max-score-90",
+        "value": 90,
+        "label": "Saturation (90%)"
       },
       "minScore": 0,
       "maxScore": 100,
@@ -1047,7 +1047,7 @@
         "Google DeepMind",
         "OpenAI"
       ],
-      "lastUpdated": "2026-12-29T20:26:02.375Z"
+      "lastUpdated": "2026-12-29T20:35:57.168Z"
     },
     {
       "name": "ARC-AGI-3",
@@ -1057,15 +1057,15 @@
       "creator": "ARC Prize Foundation",
       "releaseDate": "2025-07",
       "saturationDate": null,
-      "saturationCriterion": "max-score-95",
+      "saturationCriterion": "human-baseline",
       "thresholdLine": {
-        "type": "max-score-95",
-        "value": 95,
-        "label": "Saturation (95%)"
+        "type": "human-baseline",
+        "value": 100,
+        "label": "Human baseline (100%)"
       },
       "minScore": 0,
       "maxScore": 100,
-      "description": "Interactive reasoning benchmark by ARC Prize Foundation requiring AI agents to explore, learn rules from experience, plan, and solve novel dynamic game environments without instructions.",
+      "description": "Interactive reasoning benchmark by ARC Prize Foundation requiring AI agents to explore, learn rules from experience, plan, and solve novel dynamic game environments without instructions. Human baseline: 100%.",
       "website": "https://arcprize.org/arc-agi/3",
       "csvPath": "data/benchmarks/arc-agi-3.csv",
       "unit": "%",
@@ -1080,7 +1080,7 @@
         "OpenAI",
         "Meta"
       ],
-      "lastUpdated": "2026-12-29T20:26:02.375Z"
+      "lastUpdated": "2026-12-29T20:35:57.168Z"
     },
     {
       "name": "Artificial Analysis Agentic Index",
@@ -1090,11 +1090,11 @@
       "creator": "Artificial Analysis",
       "releaseDate": "2025-10",
       "saturationDate": null,
-      "saturationCriterion": "max-score-95",
+      "saturationCriterion": "max-score-90",
       "thresholdLine": {
-        "type": "max-score-95",
-        "value": 95,
-        "label": "Saturation (95 Index)"
+        "type": "max-score-90",
+        "value": 90,
+        "label": "Saturation (90 Index)"
       },
       "minScore": 0,
       "maxScore": 100,
@@ -1113,7 +1113,7 @@
         "Anthropic",
         "SpaceXAI"
       ],
-      "lastUpdated": "2026-12-29T20:26:02.375Z"
+      "lastUpdated": "2026-12-29T20:35:57.168Z"
     },
     {
       "name": "Artificial Analysis Coding Index",
@@ -1123,11 +1123,11 @@
       "creator": "Artificial Analysis",
       "releaseDate": "2024-07",
       "saturationDate": null,
-      "saturationCriterion": "max-score-95",
+      "saturationCriterion": "max-score-90",
       "thresholdLine": {
-        "type": "max-score-95",
-        "value": 95,
-        "label": "Saturation (95 Index)"
+        "type": "max-score-90",
+        "value": 90,
+        "label": "Saturation (90 Index)"
       },
       "minScore": 0,
       "maxScore": 100,
@@ -1146,7 +1146,7 @@
         "Meta",
         "SpaceXAI"
       ],
-      "lastUpdated": "2026-12-29T20:26:02.375Z"
+      "lastUpdated": "2026-12-29T20:35:57.168Z"
     },
     {
       "name": "Artificial Analysis Engineering Index",
@@ -1156,11 +1156,11 @@
       "creator": "Artificial Analysis",
       "releaseDate": "2026",
       "saturationDate": null,
-      "saturationCriterion": "max-score-95",
+      "saturationCriterion": "max-score-90",
       "thresholdLine": {
-        "type": "max-score-95",
-        "value": 95,
-        "label": "Saturation (95 Index)"
+        "type": "max-score-90",
+        "value": 90,
+        "label": "Saturation (90 Index)"
       },
       "minScore": 0,
       "maxScore": 100,
@@ -1169,7 +1169,7 @@
       "csvPath": "data/benchmarks/artificial-analysis-engineering-index.csv",
       "unit": "Index",
       "dataAvailable": true,
-      "dataSource": "Artificial Analysis API v2",
+      "dataSource": "Local CSV",
       "pointCount": 20,
       "frontierPointCount": 12,
       "labsPresent": [
@@ -1179,7 +1179,7 @@
         "OpenAI",
         "Google DeepMind"
       ],
-      "lastUpdated": "2026-12-29T20:26:02.375Z"
+      "lastUpdated": "2026-12-29T20:35:57.168Z"
     },
     {
       "name": "Artificial Analysis Intelligence Index",
@@ -1189,11 +1189,11 @@
       "creator": "Artificial Analysis",
       "releaseDate": "2024-07",
       "saturationDate": null,
-      "saturationCriterion": "max-score-95",
+      "saturationCriterion": "max-score-90",
       "thresholdLine": {
-        "type": "max-score-95",
-        "value": 95,
-        "label": "Saturation (95 Index)"
+        "type": "max-score-90",
+        "value": 90,
+        "label": "Saturation (90 Index)"
       },
       "minScore": 0,
       "maxScore": 100,
@@ -1202,7 +1202,7 @@
       "csvPath": "data/benchmarks/artificial-analysis-intelligence-index.csv",
       "unit": "Index",
       "dataAvailable": true,
-      "dataSource": "Artificial Analysis API v2",
+      "dataSource": "Local CSV",
       "pointCount": 18,
       "frontierPointCount": 12,
       "labsPresent": [
@@ -1212,7 +1212,7 @@
         "OpenAI",
         "Google DeepMind"
       ],
-      "lastUpdated": "2026-12-29T20:26:02.375Z"
+      "lastUpdated": "2026-12-29T20:35:57.168Z"
     },
     {
       "name": "AutomationBench 1.5.3 (Zapier)",
@@ -1222,11 +1222,11 @@
       "creator": "Zapier",
       "releaseDate": "2026-12-07",
       "saturationDate": null,
-      "saturationCriterion": "max-score-95",
+      "saturationCriterion": "max-score-90",
       "thresholdLine": {
-        "type": "max-score-95",
-        "value": 95,
-        "label": "Saturation (95%)"
+        "type": "max-score-90",
+        "value": 90,
+        "label": "Saturation (90%)"
       },
       "minScore": 0,
       "maxScore": 100,
@@ -1244,7 +1244,7 @@
         "Meta",
         "OpenAI"
       ],
-      "lastUpdated": "2026-12-29T20:26:02.375Z"
+      "lastUpdated": "2026-12-29T20:35:57.168Z"
     },
     {
       "name": "ClockBench",
@@ -1254,11 +1254,11 @@
       "creator": "Alexey Safar & Oleg Chichigin (ClockBench.ai)",
       "releaseDate": "2025",
       "saturationDate": "2026-12-21",
-      "saturationCriterion": "max-score-95",
+      "saturationCriterion": "max-score-90",
       "thresholdLine": {
-        "type": "max-score-95",
-        "value": 95,
-        "label": "Saturation (95%)"
+        "type": "max-score-90",
+        "value": 90,
+        "label": "Saturation (90%)"
       },
       "minScore": 0,
       "maxScore": 100,
@@ -1277,7 +1277,7 @@
         "SpaceXAI",
         "Meta"
       ],
-      "lastUpdated": "2026-12-29T20:26:02.375Z"
+      "lastUpdated": "2026-12-29T20:35:57.168Z"
     },
     {
       "name": "CritPt (Critical Point Physics)",
@@ -1287,11 +1287,11 @@
       "creator": "Argonne National Laboratory, UIUC & 50+ Physicists",
       "releaseDate": "2025-09-30",
       "saturationDate": null,
-      "saturationCriterion": "max-score-95",
+      "saturationCriterion": "max-score-90",
       "thresholdLine": {
-        "type": "max-score-95",
-        "value": 95,
-        "label": "Saturation (95%)"
+        "type": "max-score-90",
+        "value": 90,
+        "label": "Saturation (90%)"
       },
       "minScore": 0,
       "maxScore": 100,
@@ -1310,7 +1310,7 @@
         "Google DeepMind",
         "SpaceXAI"
       ],
-      "lastUpdated": "2026-12-29T20:26:02.375Z"
+      "lastUpdated": "2026-12-29T20:35:57.168Z"
     },
     {
       "name": "DeepSWE",
@@ -1320,11 +1320,11 @@
       "creator": "Datacurve",
       "releaseDate": "2026-05",
       "saturationDate": null,
-      "saturationCriterion": "max-score-95",
+      "saturationCriterion": "max-score-90",
       "thresholdLine": {
-        "type": "max-score-95",
-        "value": 95,
-        "label": "Saturation (95%)"
+        "type": "max-score-90",
+        "value": 90,
+        "label": "Saturation (90%)"
       },
       "minScore": 0,
       "maxScore": 100,
@@ -1343,36 +1343,7 @@
         "SpaceXAI",
         "Meta"
       ],
-      "lastUpdated": "2026-12-29T20:26:02.375Z"
-    },
-    {
-      "name": "DesignArena (Builder)",
-      "slug": "designarena-builder",
-      "status": "Unsaturated",
-      "category": "Creative Writing, Design & Preference",
-      "creator": "Design Arena",
-      "releaseDate": "2025",
-      "saturationDate": null,
-      "saturationCriterion": "catalog-default",
-      "thresholdLine": null,
-      "minScore": null,
-      "maxScore": null,
-      "description": "Crowdsourced human-preference Elo arena evaluating AI models and builders on generating functional, visually polished web apps, UI components, games, slides, and spreadsheets.",
-      "website": "https://www.designarena.ai/",
-      "csvPath": "data/benchmarks/designarena-builder.csv",
-      "unit": "pts",
-      "dataAvailable": true,
-      "dataSource": "Local CSV",
-      "pointCount": 50,
-      "frontierPointCount": 32,
-      "labsPresent": [
-        "OpenAI",
-        "Meta",
-        "Anthropic",
-        "Google DeepMind",
-        "SpaceXAI"
-      ],
-      "lastUpdated": "2026-12-29T20:26:02.375Z"
+      "lastUpdated": "2026-12-29T20:35:57.168Z"
     },
     {
       "name": "EnigmaEval",
@@ -1382,11 +1353,11 @@
       "creator": "Scale AI & Center for AI Safety (CAIS)",
       "releaseDate": "2025-02-13",
       "saturationDate": null,
-      "saturationCriterion": "max-score-95",
+      "saturationCriterion": "max-score-90",
       "thresholdLine": {
-        "type": "max-score-95",
-        "value": 95,
-        "label": "Saturation (95%)"
+        "type": "max-score-90",
+        "value": 90,
+        "label": "Saturation (90%)"
       },
       "minScore": 0,
       "maxScore": 100,
@@ -1404,30 +1375,7 @@
         "OpenAI",
         "Google DeepMind"
       ],
-      "lastUpdated": "2026-12-29T20:26:02.375Z"
-    },
-    {
-      "name": "EQ-Bench Creative Writing v3",
-      "slug": "eq-bench-creative-writing-v3",
-      "status": "Unsaturated",
-      "category": "Creative Writing, Design & Preference",
-      "creator": "Samuel J. Paech (EQ-Bench)",
-      "releaseDate": "2025",
-      "saturationDate": null,
-      "saturationCriterion": "catalog-default",
-      "thresholdLine": null,
-      "minScore": null,
-      "maxScore": null,
-      "description": "LLM-judged creative writing benchmark combining rubric scoring and pairwise Elo comparisons across diverse fiction prompts while tracking stylistic clichés ('slop').",
-      "website": "https://eqbench.com/creative_writing.html",
-      "csvPath": "data/benchmarks/eq-bench-creative-writing-v3.csv",
-      "unit": "%",
-      "dataAvailable": false,
-      "dataSource": null,
-      "pointCount": 0,
-      "frontierPointCount": 0,
-      "labsPresent": [],
-      "lastUpdated": null
+      "lastUpdated": "2026-12-29T20:35:57.168Z"
     },
     {
       "name": "ERQA",
@@ -1437,11 +1385,11 @@
       "creator": "Google DeepMind (Gemini Robotics Team)",
       "releaseDate": "2025-03-12",
       "saturationDate": null,
-      "saturationCriterion": "max-score-95",
+      "saturationCriterion": "max-score-90",
       "thresholdLine": {
-        "type": "max-score-95",
-        "value": 95,
-        "label": "Saturation (95%)"
+        "type": "max-score-90",
+        "value": 90,
+        "label": "Saturation (90%)"
       },
       "minScore": 0,
       "maxScore": 100,
@@ -1460,7 +1408,7 @@
         "SpaceXAI",
         "Meta"
       ],
-      "lastUpdated": "2026-12-29T20:26:02.375Z"
+      "lastUpdated": "2026-12-29T20:35:57.168Z"
     },
     {
       "name": "FrontierMath Erdos",
@@ -1470,11 +1418,11 @@
       "creator": "Epoch AI & Thomas Bloom",
       "releaseDate": "2026-09-03",
       "saturationDate": null,
-      "saturationCriterion": "max-score-95",
+      "saturationCriterion": "max-score-90",
       "thresholdLine": {
-        "type": "max-score-95",
-        "value": 95,
-        "label": "Saturation (95%)"
+        "type": "max-score-90",
+        "value": 90,
+        "label": "Saturation (90%)"
       },
       "minScore": 0,
       "maxScore": 100,
@@ -1492,7 +1440,7 @@
         "Google DeepMind",
         "SpaceXAI"
       ],
-      "lastUpdated": "2026-12-29T20:26:02.375Z"
+      "lastUpdated": "2026-12-29T20:35:57.168Z"
     },
     {
       "name": "GDPval-AA v2.1",
@@ -1524,7 +1472,7 @@
         "SpaceXAI",
         "Anthropic"
       ],
-      "lastUpdated": "2026-12-29T20:26:02.375Z"
+      "lastUpdated": "2026-12-29T20:35:57.168Z"
     },
     {
       "name": "Humanity's Last Exam (HLE)",
@@ -1534,11 +1482,11 @@
       "creator": "Center for AI Safety (CAIS) & Scale AI",
       "releaseDate": "2025-01-23",
       "saturationDate": null,
-      "saturationCriterion": "max-score-95",
+      "saturationCriterion": "max-score-90",
       "thresholdLine": {
-        "type": "max-score-95",
-        "value": 95,
-        "label": "Saturation (95%)"
+        "type": "max-score-90",
+        "value": 90,
+        "label": "Saturation (90%)"
       },
       "minScore": 0,
       "maxScore": 100,
@@ -1556,7 +1504,7 @@
         "OpenAI",
         "Meta"
       ],
-      "lastUpdated": "2026-12-29T20:26:02.375Z"
+      "lastUpdated": "2026-12-29T20:35:57.168Z"
     },
     {
       "name": "Humanity's Last Exam Diamond",
@@ -1566,11 +1514,11 @@
       "creator": "Center for AI Safety (CAIS) & Scale Labs",
       "releaseDate": "2026-09-22",
       "saturationDate": null,
-      "saturationCriterion": "max-score-95",
+      "saturationCriterion": "max-score-90",
       "thresholdLine": {
-        "type": "max-score-95",
-        "value": 95,
-        "label": "Saturation (95%)"
+        "type": "max-score-90",
+        "value": 90,
+        "label": "Saturation (90%)"
       },
       "minScore": 0,
       "maxScore": 100,
@@ -1589,36 +1537,7 @@
         "Meta",
         "SpaceXAI"
       ],
-      "lastUpdated": "2026-12-29T20:26:02.375Z"
-    },
-    {
-      "name": "LMArena (Text & WebDev Arena)",
-      "slug": "lmarena-text-webdev-arena",
-      "status": "Unsaturated",
-      "category": "Creative Writing, Design & Preference",
-      "creator": "LMSYS Org / LMArena (UC Berkeley)",
-      "releaseDate": "2023-05-03",
-      "saturationDate": null,
-      "saturationCriterion": "catalog-default",
-      "thresholdLine": null,
-      "minScore": null,
-      "maxScore": null,
-      "description": "UC Berkeley-originated crowdsourced evaluation platform (now Arena) ranking AI models via blind head-to-head human preference votes across open-ended text chat and interactive web development.",
-      "website": "https://arena.ai/",
-      "csvPath": "data/benchmarks/lmarena-text-webdev-arena.csv",
-      "unit": "pts",
-      "dataAvailable": true,
-      "dataSource": "Epoch AI (webdev_arena_external.csv)",
-      "pointCount": 50,
-      "frontierPointCount": 31,
-      "labsPresent": [
-        "Google DeepMind",
-        "Anthropic",
-        "OpenAI",
-        "SpaceXAI",
-        "Meta"
-      ],
-      "lastUpdated": "2026-12-29T20:26:02.375Z"
+      "lastUpdated": "2026-12-29T20:35:57.168Z"
     },
     {
       "name": "LongBench v2",
@@ -1628,11 +1547,11 @@
       "creator": "Tsinghua University (THUDM)",
       "releaseDate": "2024-12-20",
       "saturationDate": null,
-      "saturationCriterion": "max-score-95",
+      "saturationCriterion": "max-score-90",
       "thresholdLine": {
-        "type": "max-score-95",
-        "value": 95,
-        "label": "Saturation (95%)"
+        "type": "max-score-90",
+        "value": 90,
+        "label": "Saturation (90%)"
       },
       "minScore": 0,
       "maxScore": 100,
@@ -1650,21 +1569,21 @@
         "Anthropic",
         "Google DeepMind"
       ],
-      "lastUpdated": "2026-12-29T20:26:02.375Z"
+      "lastUpdated": "2026-12-29T20:35:57.168Z"
     },
     {
       "name": "MCP Atlas",
       "slug": "mcp-atlas",
-      "status": "Unsaturated",
+      "status": "Saturated",
       "category": "Agents & Tool Use",
       "creator": "Scale Labs (Scale AI Research)",
       "releaseDate": "2026-02",
-      "saturationDate": null,
-      "saturationCriterion": "max-score-95",
+      "saturationDate": "2026-10-13",
+      "saturationCriterion": "max-score-90",
       "thresholdLine": {
-        "type": "max-score-95",
-        "value": 95,
-        "label": "Saturation (95%)"
+        "type": "max-score-90",
+        "value": 90,
+        "label": "Saturation (90%)"
       },
       "minScore": 0,
       "maxScore": 100,
@@ -1682,7 +1601,7 @@
         "Google DeepMind",
         "Meta"
       ],
-      "lastUpdated": "2026-12-29T20:26:02.375Z"
+      "lastUpdated": "2026-12-29T20:35:57.168Z"
     },
     {
       "name": "MindCube",
@@ -1692,11 +1611,11 @@
       "creator": "Northwestern University (MLL Lab)",
       "releaseDate": "2025-06-23",
       "saturationDate": null,
-      "saturationCriterion": "max-score-95",
+      "saturationCriterion": "max-score-90",
       "thresholdLine": {
-        "type": "max-score-95",
-        "value": 95,
-        "label": "Saturation (95%)"
+        "type": "max-score-90",
+        "value": 90,
+        "label": "Saturation (90%)"
       },
       "minScore": 0,
       "maxScore": 100,
@@ -1712,7 +1631,7 @@
         "Google DeepMind",
         "Anthropic"
       ],
-      "lastUpdated": "2026-12-29T20:26:02.375Z"
+      "lastUpdated": "2026-12-29T20:35:57.168Z"
     },
     {
       "name": "MLE-bench (Full 75 Kaggle Tasks)",
@@ -1722,11 +1641,11 @@
       "creator": "OpenAI",
       "releaseDate": "2024-10-09",
       "saturationDate": null,
-      "saturationCriterion": "max-score-95",
+      "saturationCriterion": "max-score-90",
       "thresholdLine": {
-        "type": "max-score-95",
-        "value": 95,
-        "label": "Saturation (95%)"
+        "type": "max-score-90",
+        "value": 90,
+        "label": "Saturation (90%)"
       },
       "minScore": 0,
       "maxScore": 100,
@@ -1744,7 +1663,7 @@
         "OpenAI",
         "Google DeepMind"
       ],
-      "lastUpdated": "2026-12-29T20:26:02.375Z"
+      "lastUpdated": "2026-12-29T20:35:57.168Z"
     },
     {
       "name": "NL2Repo",
@@ -1754,11 +1673,11 @@
       "creator": "NL2Repo-Bench Authors (Chenchen Zhang et al.)",
       "releaseDate": "2025-12-14",
       "saturationDate": null,
-      "saturationCriterion": "max-score-95",
+      "saturationCriterion": "max-score-90",
       "thresholdLine": {
-        "type": "max-score-95",
-        "value": 95,
-        "label": "Saturation (95%)"
+        "type": "max-score-90",
+        "value": 90,
+        "label": "Saturation (90%)"
       },
       "minScore": 0,
       "maxScore": 100,
@@ -1773,7 +1692,7 @@
       "labsPresent": [
         "Anthropic"
       ],
-      "lastUpdated": "2026-12-29T20:26:02.375Z"
+      "lastUpdated": "2026-12-29T20:35:57.168Z"
     },
     {
       "name": "OSWorld 2.1",
@@ -1798,13 +1717,13 @@
       "dataAvailable": true,
       "dataSource": "Epoch AI (osworld_2_external.csv) + BenchLM (https://benchlm.ai/benchmarks/osworld-2-1)",
       "pointCount": 14,
-      "frontierPointCount": 11,
+      "frontierPointCount": 12,
       "labsPresent": [
         "Anthropic",
         "OpenAI",
         "Meta"
       ],
-      "lastUpdated": "2026-12-29T20:26:02.375Z"
+      "lastUpdated": "2026-12-29T20:35:57.168Z"
     },
     {
       "name": "ProgramBench",
@@ -1814,11 +1733,11 @@
       "creator": "Meta FAIR, Stanford University & Harvard University",
       "releaseDate": "2026-05-05",
       "saturationDate": null,
-      "saturationCriterion": "max-score-95",
+      "saturationCriterion": "max-score-90",
       "thresholdLine": {
-        "type": "max-score-95",
-        "value": 95,
-        "label": "Saturation (95%)"
+        "type": "max-score-90",
+        "value": 90,
+        "label": "Saturation (90%)"
       },
       "minScore": 0,
       "maxScore": 100,
@@ -1836,7 +1755,7 @@
         "Google DeepMind",
         "Meta"
       ],
-      "lastUpdated": "2026-12-29T20:26:02.375Z"
+      "lastUpdated": "2026-12-29T20:35:57.168Z"
     },
     {
       "name": "Remote Labor Index (RLI)",
@@ -1846,11 +1765,11 @@
       "creator": "Scale AI & Center for AI Safety (CAIS)",
       "releaseDate": "2025-10-30",
       "saturationDate": null,
-      "saturationCriterion": "max-score-95",
+      "saturationCriterion": "max-score-90",
       "thresholdLine": {
-        "type": "max-score-95",
-        "value": 95,
-        "label": "Saturation (95%)"
+        "type": "max-score-90",
+        "value": 90,
+        "label": "Saturation (90%)"
       },
       "minScore": 0,
       "maxScore": 100,
@@ -1867,7 +1786,7 @@
         "OpenAI",
         "Anthropic"
       ],
-      "lastUpdated": "2026-12-29T20:26:02.375Z"
+      "lastUpdated": "2026-12-29T20:35:57.168Z"
     },
     {
       "name": "SciCode",
@@ -1877,11 +1796,11 @@
       "creator": "UIUC, University of Chicago, UC Berkeley & Collaborators",
       "releaseDate": "2024-07-18",
       "saturationDate": null,
-      "saturationCriterion": "max-score-95",
+      "saturationCriterion": "max-score-90",
       "thresholdLine": {
-        "type": "max-score-95",
-        "value": 95,
-        "label": "Saturation (95%)"
+        "type": "max-score-90",
+        "value": 90,
+        "label": "Saturation (90%)"
       },
       "minScore": 0,
       "maxScore": 100,
@@ -1900,7 +1819,7 @@
         "Google DeepMind",
         "SpaceXAI"
       ],
-      "lastUpdated": "2026-12-29T20:26:02.375Z"
+      "lastUpdated": "2026-12-29T20:35:57.168Z"
     },
     {
       "name": "SlopCodeBench",
@@ -1910,11 +1829,11 @@
       "creator": "SlopCodeBench Authors",
       "releaseDate": "2026-11",
       "saturationDate": null,
-      "saturationCriterion": "max-score-95",
+      "saturationCriterion": "max-score-90",
       "thresholdLine": {
-        "type": "max-score-95",
-        "value": 95,
-        "label": "Saturation (95%)"
+        "type": "max-score-90",
+        "value": 90,
+        "label": "Saturation (90%)"
       },
       "minScore": 0,
       "maxScore": 100,
@@ -1930,7 +1849,7 @@
         "OpenAI",
         "Anthropic"
       ],
-      "lastUpdated": "2026-12-29T20:26:02.375Z"
+      "lastUpdated": "2026-12-29T20:35:57.168Z"
     },
     {
       "name": "SpreadsheetBench 2",
@@ -1940,11 +1859,11 @@
       "creator": "SpreadsheetBench Authors (RUC & Collaborators)",
       "releaseDate": "2026-12-03",
       "saturationDate": null,
-      "saturationCriterion": "max-score-95",
+      "saturationCriterion": "max-score-90",
       "thresholdLine": {
-        "type": "max-score-95",
-        "value": 95,
-        "label": "Saturation (95%)"
+        "type": "max-score-90",
+        "value": 90,
+        "label": "Saturation (90%)"
       },
       "minScore": 0,
       "maxScore": 100,
@@ -1963,21 +1882,21 @@
         "Meta",
         "SpaceXAI"
       ],
-      "lastUpdated": "2026-12-29T20:26:02.375Z"
+      "lastUpdated": "2026-12-29T20:35:57.168Z"
     },
     {
       "name": "SWE-Bench Pro",
       "slug": "swe-bench-pro",
-      "status": "Unsaturated",
+      "status": "Saturated",
       "category": "Software Engineering & Coding",
       "creator": "Scale Labs",
       "releaseDate": "2025-09-19",
-      "saturationDate": null,
-      "saturationCriterion": "max-score-95",
+      "saturationDate": "2026-11-09",
+      "saturationCriterion": "max-score-90",
       "thresholdLine": {
-        "type": "max-score-95",
-        "value": 95,
-        "label": "Saturation (95%)"
+        "type": "max-score-90",
+        "value": 90,
+        "label": "Saturation (90%)"
       },
       "minScore": 0,
       "maxScore": 100,
@@ -1996,7 +1915,7 @@
         "Meta",
         "Google DeepMind"
       ],
-      "lastUpdated": "2026-12-29T20:26:02.375Z"
+      "lastUpdated": "2026-12-29T20:35:57.168Z"
     },
     {
       "name": "Terminal-Bench 4.1",
@@ -2006,11 +1925,11 @@
       "creator": "Stanford University, Laude Institute & Harbor",
       "releaseDate": "2026-12-10",
       "saturationDate": null,
-      "saturationCriterion": "max-score-95",
+      "saturationCriterion": "max-score-90",
       "thresholdLine": {
-        "type": "max-score-95",
-        "value": 95,
-        "label": "Saturation (95%)"
+        "type": "max-score-90",
+        "value": 90,
+        "label": "Saturation (90%)"
       },
       "minScore": 0,
       "maxScore": 100,
@@ -2028,7 +1947,7 @@
         "Anthropic",
         "OpenAI"
       ],
-      "lastUpdated": "2026-12-29T20:26:02.375Z"
+      "lastUpdated": "2026-12-29T20:35:57.168Z"
     },
     {
       "name": "Terminal-Bench Hard (AA)",
@@ -2038,11 +1957,11 @@
       "creator": "Artificial Analysis (derived from Terminal-Bench)",
       "releaseDate": "2025",
       "saturationDate": null,
-      "saturationCriterion": "max-score-95",
+      "saturationCriterion": "max-score-90",
       "thresholdLine": {
-        "type": "max-score-95",
-        "value": 95,
-        "label": "Saturation (95%)"
+        "type": "max-score-90",
+        "value": 90,
+        "label": "Saturation (90%)"
       },
       "minScore": 0,
       "maxScore": 100,
@@ -2060,7 +1979,7 @@
         "Google DeepMind",
         "Meta"
       ],
-      "lastUpdated": "2026-12-29T20:26:02.375Z"
+      "lastUpdated": "2026-12-29T20:35:57.168Z"
     },
     {
       "name": "Vending-Bench 2",
@@ -2093,7 +2012,7 @@
         "SpaceXAI",
         "Meta"
       ],
-      "lastUpdated": "2026-12-29T20:26:02.375Z"
+      "lastUpdated": "2026-12-29T20:35:57.168Z"
     },
     {
       "name": "ZeroBench",
@@ -2126,7 +2045,7 @@
         "Meta",
         "SpaceXAI"
       ],
-      "lastUpdated": "2026-12-29T20:26:02.375Z"
+      "lastUpdated": "2026-12-29T20:35:57.168Z"
     }
   ]
 }

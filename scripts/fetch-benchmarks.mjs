@@ -188,13 +188,6 @@ const EPOCH_BENCHMARK_MAP = {
     scaleMode: 'percent',
     sourceUrl: 'https://lastexam.ai/',
   },
-  'LMArena (Text & WebDev Arena)': {
-    file: 'webdev_arena_external.csv',
-    scoreColumns: ['Arena Score', 'Score'],
-    unit: 'pts',
-    scaleMode: 'raw',
-    sourceUrl: 'https://arena.ai/',
-  },
   MindCube: {
     file: 'mindcube_external.csv',
     scoreColumns: ['Overall score', 'Score'],
@@ -722,7 +715,7 @@ function formatThresholdValue(value, unit) {
  * Evaluate benchmark saturation status according to priority-ordered criteria:
  * 1. Published/known human baseline -> saturated if any tracked model >= humanBaseline
  * 2. Published/known/estimated saturation score -> saturated if any tracked model >= estimatedSaturation
- * 3. 95% of maximum possible score -> saturated if any tracked model >= 0.95 * maxScore
+ * 3. 90% of maximum possible score -> saturated if any tracked model >= 0.90 * maxScore
  */
 function evaluateSaturationStatus(row, points, thresholdCfg, unit) {
   const cfg = thresholdCfg || {};
@@ -808,22 +801,22 @@ function evaluateSaturationStatus(row, points, thresholdCfg, unit) {
     };
   }
 
-  // Priority 3: 95% of maximum possible score
+  // Priority 3: 90% of maximum possible score
   if (typeof maxScore === 'number' && Number.isFinite(maxScore)) {
-    const threshold95 = Number((maxScore * 0.95).toFixed(2));
-    const formatted = formatThresholdValue(threshold95, unit);
+    const threshold90 = Number((maxScore * 0.9).toFixed(2));
+    const formatted = formatThresholdValue(threshold90, unit);
     const thresholdLine = {
-      type: 'max-score-95',
-      value: threshold95,
+      type: 'max-score-90',
+      value: threshold90,
       label: `Saturation (${formatted})`,
     };
 
     if (points.length > 0) {
-      const hitDate = findFirstDateAtOrAbove(threshold95);
+      const hitDate = findFirstDateAtOrAbove(threshold90);
       return {
         status: hitDate ? 'Saturated' : 'Unsaturated',
         saturationDate: hitDate,
-        saturationCriterion: 'max-score-95',
+        saturationCriterion: 'max-score-90',
         thresholdLine,
         thresholdNote: null,
         minScore,
@@ -834,7 +827,7 @@ function evaluateSaturationStatus(row, points, thresholdCfg, unit) {
     return {
       status: catalogStatus,
       saturationDate: catalogSatDate,
-      saturationCriterion: 'max-score-95',
+      saturationCriterion: 'max-score-90',
       thresholdLine,
       thresholdNote: null,
       minScore,

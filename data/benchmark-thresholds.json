@@ -3,18 +3,6 @@
     "minScore": -100,
     "maxScore": 100
   },
-  "DesignArena (Builder)": {
-    "minScore": null,
-    "maxScore": null
-  },
-  "EQ-Bench Creative Writing v3": {
-    "minScore": null,
-    "maxScore": null
-  },
-  "LMArena (Text & WebDev Arena)": {
-    "minScore": null,
-    "maxScore": null
-  },
   "ARC-AGI-1": {
     "humanBaseline": 85,
     "humanBaselineSource": "ARC Prize human baseline"
@@ -22,6 +10,10 @@
   "ARC-AGI-2": {
     "humanBaseline": 100,
     "humanBaselineSource": "ARC-AGI-2 human panel baseline"
+  },
+  "ARC-AGI-3": {
+    "humanBaseline": 100,
+    "humanBaselineSource": "ARC-AGI-3 human baseline"
   },
   "BIG-Bench Hard (BBH)": {
     "humanBaseline": 67.7,

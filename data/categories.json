@@ -7,10 +7,6 @@
     "slug": "computer-vision-and-multimodal",
     "description": "Measures visual perception and cross-modal reasoning across photographs, scientific diagrams, charts, scanned documents, analog instruments, and complex interleaved text-image puzzles. Tracks progress from classic image classification to frontier multimodal deduction."
   },
-  "Creative Writing, Design & Preference": {
-    "slug": "creative-writing-design-and-preference",
-    "description": "Assesses open-ended generation quality where correctness is judged by human preference arenas or rubric-based evaluation—covering fiction writing, stylistic originality, UI/web application design, and general conversational quality."
-  },
   "Cybersecurity": {
     "slug": "cybersecurity",
     "description": "Tests offensive and defensive security capabilities, including vulnerability discovery, proof-of-concept exploit reproduction, and automated analysis of real-world software repositories."

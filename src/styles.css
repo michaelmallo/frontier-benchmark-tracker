@@ -814,13 +814,13 @@ code {
   font-weight: 600;
 }
 
-.chart-threshold-marker.max-score-95 .chart-threshold-line {
+.chart-threshold-marker.max-score-90 .chart-threshold-line {
   stroke: var(--threshold-default);
   stroke-width: 1.5;
   opacity: 0.85;
 }
 
-.chart-threshold-marker.max-score-95 .chart-threshold-label {
+.chart-threshold-marker.max-score-90 .chart-threshold-label {
   fill: var(--threshold-default);
   font-size: 10.5px;
   font-weight: 600;
