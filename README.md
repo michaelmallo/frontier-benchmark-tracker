@@ -55,9 +55,16 @@ frontier-benchmark-tracker/
 
 ```bash
 npm install
-npm run fetch-data   # Refresh local data/benchmarks/*.csv files
-npm run dev          # Start local dev server with live /api/refresh support
+npm run fetch-data      # Refresh local data/benchmarks/*.csv files
+npm run discover-data   # Search the web for missing benchmark/lab scores and update local CSVs
+npm run dev             # Start local dev server
 ```
+
+`npm run discover-data` supports optional flags:
+- `--only-empty` — only scan benchmarks that currently have zero data points
+- `--benchmark <slug>` — target a single benchmark
+- `--dry-run` — preview discovered points without modifying CSVs
+- `--use-ai` — additionally query Gemini with Google Search grounding (requires `GEMINI_API_KEY`)
 
 To build the static production bundle:
 
