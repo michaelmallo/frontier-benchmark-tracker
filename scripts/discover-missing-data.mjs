@@ -339,6 +339,49 @@ function findBenchLmSlug(benchmarkName, benchmarkSlug, availableSlugs) {
   return null;
 }
 
+const benchLmModelDateCache = new Map();
+
+async function fetchBenchLmModelDate(slug) {
+  if (!slug) return null;
+  if (benchLmModelDateCache.has(slug)) return benchLmModelDateCache.get(slug);
+  try {
+    const res = await fetch(`https://benchlm.ai/models/${encodeURIComponent(slug)}`, {
+      headers: { 'User-Agent': 'frontier-benchmark-tracker/0.1 (+https://github.com)' },
+      cache: 'no-store',
+    });
+    if (!res.ok) {
+      benchLmModelDateCache.set(slug, null);
+      return null;
+    }
+    const html = await res.text();
+    const m = html.match(/"datePublished"\s*:\s*"(\d{4}-\d{2}-\d{2})"/i);
+    const dt = m ? m[1] : null;
+    benchLmModelDateCache.set(slug, dt);
+    return dt;
+  } catch {
+    benchLmModelDateCache.set(slug, null);
+    return null;
+  }
+}
+
+async function resolveMissingBenchLmDates(rows, dateByKey) {
+  for (const row of rows) {
+    if (row.date) continue;
+    const lab = normalizeLab(row.creator) || normalizeLab(row.model);
+    if (!lab) continue;
+    if (resolveModelDate(row.model, row.slug, dateByKey)) continue;
+    if (!row.slug) continue;
+    const dt = await fetchBenchLmModelDate(row.slug);
+    if (dt) {
+      row.date = dt;
+      const k1 = normalizeModelKey(row.model);
+      const k2 = normalizeModelKey(row.slug);
+      if (k1) dateByKey.set(k1, dt);
+      if (k2) dateByKey.set(k2, dt);
+    }
+  }
+}
+
 async function scrapeBenchLm(slug) {
   const url = `https://benchlm.ai/benchmarks/${slug}`;
   const res = await fetch(url, {
@@ -1005,6 +1048,8 @@ async function main() {
     }
 
     if (candidates.length === 0) continue;
+
+    await resolveMissingBenchLmDates(candidates, dateByKey);
 
     const baseRows = replaceExisting ? [] : existingRows;
     const merged = mergeAndRecomputeFrontier(baseRows, candidates, unit, dateByKey, retrievedAt);

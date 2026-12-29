@@ -1,7 +1,7 @@
 date,lab,model_name,score,unit,is_frontier,source_url,retrieved_at
-2026-09-29,OpenAI,GPT-6.1 Sol,40.08,%,true,https://spreadsheetbench.github.io/leaderboard/?dataset=v2-verified,2026-12-29T20:35:52.236Z
-2026-12-02,Anthropic,Fable 5.2,70.04,%,true,https://spreadsheetbench.github.io/leaderboard/?dataset=v2-verified,2026-12-29T20:35:52.236Z
-2026-12-02,Google DeepMind,Gemini 4 Hydrogen,53.44,%,true,https://spreadsheetbench.github.io/leaderboard/?dataset=v2-verified,2026-12-29T20:35:52.236Z
-2026-12-02,Meta,Muse Wonder,40.49,%,true,https://spreadsheetbench.github.io/leaderboard/?dataset=v2-verified,2026-12-29T20:35:52.236Z
-2026-12-02,OpenAI,GPT-6.2 Astra,44.13,%,true,https://spreadsheetbench.github.io/leaderboard/?dataset=v2-verified,2026-12-29T20:35:52.236Z
-2026-12-02,SpaceXAI,Grok 4.7,32.79,%,true,https://spreadsheetbench.github.io/leaderboard/?dataset=v2-verified,2026-12-29T20:35:52.236Z
+2026-09-29,OpenAI,GPT-6.1 Sol,40.08,%,true,https://spreadsheetbench.github.io/leaderboard/?dataset=v2-verified,2026-12-29T20:45:36.444Z
+2026-12-02,Anthropic,Fable 5.2,70.04,%,true,https://spreadsheetbench.github.io/leaderboard/?dataset=v2-verified,2026-12-29T20:45:36.444Z
+2026-12-02,Google DeepMind,Gemini 4 Hydrogen,53.44,%,true,https://spreadsheetbench.github.io/leaderboard/?dataset=v2-verified,2026-12-29T20:45:36.444Z
+2026-12-02,Meta,Muse Wonder,40.49,%,true,https://spreadsheetbench.github.io/leaderboard/?dataset=v2-verified,2026-12-29T20:45:36.444Z
+2026-12-02,OpenAI,GPT-6.2 Astra,44.13,%,true,https://spreadsheetbench.github.io/leaderboard/?dataset=v2-verified,2026-12-29T20:45:36.444Z
+2026-12-02,SpaceXAI,Grok 4.7,32.79,%,true,https://spreadsheetbench.github.io/leaderboard/?dataset=v2-verified,2026-12-29T20:45:36.444Z
