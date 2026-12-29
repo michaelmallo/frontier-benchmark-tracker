@@ -457,7 +457,47 @@ function buildFrontierSeries(rawRows, config, retrievedAt) {
   return results.sort((a, b) => a.date.localeCompare(b.date) || a.lab.localeCompare(b.lab));
 }
 
-function writeBenchmarkCsv(filePath, points) {
+function serializeDataSignature(points) {
+  return points
+    .map((p) =>
+      [
+        p.date,
+        p.lab,
+        p.model_name,
+        String(p.score),
+        p.unit,
+        p.is_frontier ? 'true' : 'false',
+        p.source_url,
+      ].join('\t')
+    )
+    .join('\n');
+}
+
+function readExistingCsvSignature(filePath) {
+  if (!fs.existsSync(filePath)) return null;
+  const rows = parseCsv(fs.readFileSync(filePath, 'utf-8'));
+  return rows
+    .map((r) =>
+      [
+        r.date,
+        r.lab,
+        r.model_name,
+        r.score,
+        r.unit,
+        r.is_frontier,
+        r.source_url,
+      ].join('\t')
+    )
+    .join('\n');
+}
+
+function writeBenchmarkCsvIfChanged(filePath, points) {
+  const existingSig = readExistingCsvSignature(filePath);
+  const nextSig = serializeDataSignature(points);
+  if (existingSig !== null && existingSig === nextSig) {
+    return false;
+  }
+
   const lines = [CSV_HEADER];
   for (const p of points) {
     lines.push(
@@ -474,6 +514,7 @@ function writeBenchmarkCsv(filePath, points) {
     );
   }
   fs.writeFileSync(filePath, lines.join('\n') + '\n', 'utf-8');
+  return true;
 }
 
 async function main() {
@@ -503,6 +544,7 @@ async function main() {
   const manifestEntries = [];
   const frontierCacheSeries = {};
   let populatedCount = 0;
+  let updatedCsvCount = 0;
   let totalPoints = 0;
 
   for (const row of catalogRows) {
@@ -525,12 +567,15 @@ async function main() {
     }
 
     if (points.length > 0) {
-      writeBenchmarkCsv(csvPath, points);
+      if (writeBenchmarkCsvIfChanged(csvPath, points)) {
+        updatedCsvCount++;
+      }
       populatedCount++;
       totalPoints += points.length;
     } else if (!fs.existsSync(csvPath)) {
       // Ensure a schema-valid local CSV file exists for every benchmark
-      writeBenchmarkCsv(csvPath, []);
+      writeBenchmarkCsvIfChanged(csvPath, []);
+      updatedCsvCount++;
     } else {
       // Preserve any manually curated or previously fetched local CSV data
       const existingRows = parseCsv(fs.readFileSync(csvPath, 'utf-8'));
@@ -601,7 +646,7 @@ async function main() {
   };
   fs.writeFileSync(FRONTIER_CACHE_PATH, JSON.stringify(frontierCache) + '\n', 'utf-8');
   console.log(
-    `Done! Wrote ${manifestEntries.length} benchmark CSVs (${populatedCount} with automated data, ${totalPoints} total points) and frontier-cache.json.`
+    `Done! Checked ${manifestEntries.length} benchmark CSVs (${populatedCount} with automated data, ${updatedCsvCount} CSVs changed, ${totalPoints} total points) and wrote frontier-cache.json.`
   );
 }
 
