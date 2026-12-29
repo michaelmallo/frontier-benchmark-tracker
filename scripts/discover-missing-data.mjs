@@ -48,7 +48,6 @@ const BENCHLM_SLUG_HINTS = {
   HumanEval: ['humaneval', 'human-eval'],
   "Humanity's Last Exam Diamond": ['hle-diamond', 'scale-hle-diamond'],
   'MCP Atlas': ['scale-mcp-atlas', 'mcp-atlas'],
-  'MedQA (USMLE)': ['valsmedqa', 'medqa'],
   MindCube: ['mindcube'],
   'MLE-bench (Full 75 Kaggle Tasks)': ['mle-bench', 'mlebench'],
   'MMLU-Pro': ['mmlu-pro', 'mmlupro'],
