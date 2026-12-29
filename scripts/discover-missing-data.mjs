@@ -47,7 +47,6 @@ const BENCHLM_SLUG_HINTS = {
   'GraphWalks BFS 256K-1M': ['graphwalks-bfs-256k-1m', 'graphwalks-bfs-128k'],
   HumanEval: ['humaneval', 'human-eval'],
   "Humanity's Last Exam Diamond": ['hle-diamond', 'scale-hle-diamond'],
-  'LongBench v2': ['longbench-v2', 'longbenchv2'],
   'MCP Atlas': ['scale-mcp-atlas', 'mcp-atlas'],
   'MedQA (USMLE)': ['valsmedqa', 'medqa'],
   MindCube: ['mindcube'],
@@ -515,42 +514,6 @@ async function scrapeSpreadsheetBench2() {
     }));
 }
 
-async function scrapeLongBenchV2() {
-  const sourceUrl = 'https://longbench2.github.io/';
-  const res = await fetch(sourceUrl, {
-    headers: { 'User-Agent': 'frontier-benchmark-tracker/0.1 (+https://github.com)' },
-    cache: 'no-store',
-  });
-  if (!res.ok) throw new Error(`LongBench v2 HTTP ${res.status}`);
-  const html = await res.text();
-  const tableMatch = html.match(/<table[^>]*id="results"[\s\S]*?<tbody[^>]*>([\s\S]*?)<\/tbody>/i);
-  if (!tableMatch) return [];
-
-  const rows = [];
-  for (const tr of tableMatch[1].matchAll(/<tr[^>]*>([\s\S]*?)<\/tr>/gi)) {
-    const tds = [...tr[1].matchAll(/<td[^>]*>([\s\S]*?)<\/td>/gi)].map((m) => m[1]);
-    if (tds.length < 7) continue;
-    const modelLink = tds[1].match(/<a[^>]*>([\s\S]*?)<\/a>/i);
-    const orgP = tds[1].match(/<p[^>]*>([\s\S]*?)<\/p>/i);
-    const model = stripHtml(modelLink ? modelLink[1] : tds[1]).replace(/[^\x20-\x7E]+/g, '').trim();
-    const creator = stripHtml(orgP ? orgP[1] : model);
-    const date = normalizeDate(stripHtml(tds[4]));
-    const overallNoCot = Number(stripHtml(tds[5]).replace(/[^0-9.-]/g, ''));
-    const overallCot = Number(stripHtml(tds[6]).replace(/[^0-9.-]/g, ''));
-    const validScores = [overallNoCot, overallCot].filter((n) => Number.isFinite(n) && n > 0);
-    if (!model || validScores.length === 0) continue;
-    rows.push({
-      model,
-      slug: '',
-      creator,
-      score: Math.max(...validScores),
-      date,
-      sourceUrl,
-    });
-  }
-  return rows;
-}
-
 async function scrapeClockBench() {
   const sourceUrl = 'https://clockbench.ai/';
   const res = await fetch(sourceUrl, {
@@ -793,11 +756,6 @@ const CUSTOM_BENCHMARK_SOURCES = {
   'SpreadsheetBench 2': {
     label: 'spreadsheetbench.github.io (v2-verified)',
     fetchRows: scrapeSpreadsheetBench2,
-    replaceExisting: true,
-  },
-  'LongBench v2': {
-    label: 'longbench2.github.io',
-    fetchRows: scrapeLongBenchV2,
     replaceExisting: true,
   },
   ClockBench: { label: 'clockbench.ai', fetchRows: scrapeClockBench, replaceExisting: true },

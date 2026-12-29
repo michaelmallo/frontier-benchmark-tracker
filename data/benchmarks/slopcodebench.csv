@@ -1,11 +1,11 @@
 date,lab,model_name,score,unit,is_frontier,source_url,retrieved_at
-2025-12-18,OpenAI,GPT 5.2-Codex (High),9.69,%,true,https://www.scbench.ai/leaderboard,2026-12-29T21:28:46.205Z
-2026-02-05,OpenAI,GPT 5.3-Codex (High),11.22,%,true,https://www.scbench.ai/leaderboard,2026-12-29T21:28:46.205Z
-2026-03-05,OpenAI,GPT 5.4 (High),10.71,%,false,https://www.scbench.ai/leaderboard,2026-12-29T21:28:46.205Z
-2026-03-17,OpenAI,GPT 5.4-Mini (High),5.1,%,false,https://www.scbench.ai/leaderboard,2026-12-29T21:28:46.205Z
-2026-04-23,OpenAI,GPT 5.5 (High),14.8,%,true,https://www.scbench.ai/leaderboard,2026-12-29T21:28:46.205Z
-2026-07-09,OpenAI,GPT 5.6 SOL (XHigh),14.29,%,false,https://www.scbench.ai/leaderboard,2026-12-29T21:28:46.205Z
-2026-09-01,Anthropic,Fable 5.1 (XHigh),13.27,%,true,https://www.scbench.ai/leaderboard,2026-12-29T21:28:46.205Z
-2026-09-03,OpenAI,GPT 6 Astra (XHigh),16.33,%,true,https://www.scbench.ai/leaderboard,2026-12-29T21:28:46.205Z
-2026-09-22,OpenAI,GPT 6 SOL (Medium),15.31,%,false,https://www.scbench.ai/leaderboard,2026-12-29T21:28:46.205Z
-2026-09-29,OpenAI,GPT 6.1 SOL (Medium),14.8,%,false,https://www.scbench.ai/leaderboard,2026-12-29T21:28:46.205Z
+2025-12-18,OpenAI,GPT 5.2-Codex (High),9.69,%,true,https://www.scbench.ai/leaderboard,2026-12-29T21:29:36.640Z
+2026-02-05,OpenAI,GPT 5.3-Codex (High),11.22,%,true,https://www.scbench.ai/leaderboard,2026-12-29T21:29:36.640Z
+2026-03-05,OpenAI,GPT 5.4 (High),10.71,%,false,https://www.scbench.ai/leaderboard,2026-12-29T21:29:36.640Z
+2026-03-17,OpenAI,GPT 5.4-Mini (High),5.1,%,false,https://www.scbench.ai/leaderboard,2026-12-29T21:29:36.640Z
+2026-04-23,OpenAI,GPT 5.5 (High),14.8,%,true,https://www.scbench.ai/leaderboard,2026-12-29T21:29:36.640Z
+2026-07-09,OpenAI,GPT 5.6 SOL (XHigh),14.29,%,false,https://www.scbench.ai/leaderboard,2026-12-29T21:29:36.640Z
+2026-09-01,Anthropic,Fable 5.1 (XHigh),13.27,%,true,https://www.scbench.ai/leaderboard,2026-12-29T21:29:36.640Z
+2026-09-03,OpenAI,GPT 6 Astra (XHigh),16.33,%,true,https://www.scbench.ai/leaderboard,2026-12-29T21:29:36.640Z
+2026-09-22,OpenAI,GPT 6 SOL (Medium),15.31,%,false,https://www.scbench.ai/leaderboard,2026-12-29T21:29:36.640Z
+2026-09-29,OpenAI,GPT 6.1 SOL (Medium),14.8,%,false,https://www.scbench.ai/leaderboard,2026-12-29T21:29:36.640Z
