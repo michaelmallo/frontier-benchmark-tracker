@@ -822,14 +822,8 @@ const CUSTOM_BENCHMARK_SOURCES = {
     replaceExisting: false,
   },
   'GDPval-AA v2.1': {
-    label: 'benchleader:aa_gdpval + benchlm:gdpvalaa',
-    fetchRows: async () => {
-      const [benchLeaderRows, benchLm] = await Promise.all([
-        scrapeBenchLeaderGdpval().catch(() => []),
-        scrapeBenchLm('gdpvalaa').catch(() => ({ rows: [] })),
-      ]);
-      return [...benchLeaderRows, ...(benchLm?.rows || [])];
-    },
+    label: 'benchleader:aa_gdpval',
+    fetchRows: scrapeBenchLeaderGdpval,
     replaceExisting: false,
   },
 };
