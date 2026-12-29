@@ -1,13 +1,4 @@
 {
-  "LMArena (Text & WebDev Arena)": {
-    "isRelativeElo": true
-  },
-  "DesignArena (Builder)": {
-    "isRelativeElo": true
-  },
-  "EQ-Bench Creative Writing v3": {
-    "isRelativeElo": true
-  },
   "ARC-AGI-1": {
     "humanBaseline": 85,
     "humanBaselineSource": "ARC Prize human baseline"
@@ -20,10 +11,6 @@
     "humanBaseline": 67.7,
     "humanBaselineSource": "Suzgun et al. (2022) average human rater"
   },
-  "BoolQ": {
-    "humanBaseline": 89.0,
-    "humanBaselineSource": "Clark et al. (2019) human baseline"
-  },
   "DROP": {
     "humanBaseline": 96.4,
     "humanBaselineSource": "Dua et al. (2019) human F1"
@@ -31,10 +18,6 @@
   "DocVQA": {
     "humanBaseline": 94.4,
     "humanBaselineSource": "Mathew et al. (2021) human ANLS"
-  },
-  "GDPval-AA v2.1": {
-    "humanBaseline": 50.0,
-    "humanBaselineSource": "50% win-rate parity vs. human industry experts"
   },
   "GLUE": {
     "humanBaseline": 87.1,
@@ -44,29 +27,13 @@
     "humanBaseline": 69.7,
     "humanBaselineSource": "Rein et al. (2023) domain-PhD expert baseline"
   },
-  "HellaSwag": {
-    "humanBaseline": 95.6,
-    "humanBaselineSource": "Zellers et al. (2019) human accuracy"
-  },
   "ImageNet (ILSVRC)": {
     "humanBaseline": 94.9,
     "humanBaselineSource": "Russakovsky et al. (2015) human top-5 accuracy"
   },
-  "MMLU": {
-    "humanBaseline": 89.8,
-    "humanBaselineSource": "Hendrycks et al. (2020) expert human accuracy"
-  },
   "OSWorld 2.1": {
     "humanBaseline": 72.4,
     "humanBaselineSource": "Xie et al. (2024) human performance"
-  },
-  "OpenBookQA": {
-    "humanBaseline": 91.7,
-    "humanBaselineSource": "Mihaylov et al. (2018) human accuracy"
-  },
-  "PIQA": {
-    "humanBaseline": 94.9,
-    "humanBaselineSource": "Bisk et al. (2020) human accuracy"
   },
   "SQuAD 1.1": {
     "humanBaseline": 91.2,
@@ -84,10 +51,6 @@
     "humanBaseline": 83.7,
     "humanBaselineSource": "SimpleBench published human baseline"
   },
-  "SuperGLUE": {
-    "humanBaseline": 89.8,
-    "humanBaselineSource": "Wang et al. (2019) human baseline"
-  },
   "TriviaQA": {
     "humanBaseline": 79.7,
     "humanBaselineSource": "Joshi et al. (2017) human accuracy"
@@ -100,10 +63,6 @@
     "humanBaseline": 844.05,
     "humanBaselineSource": "Andon Labs human baseline final balance",
     "maxScore": null
-  },
-  "WinoGrande": {
-    "humanBaseline": 94.0,
-    "humanBaselineSource": "Sakaguchi et al. (2019) human accuracy"
   },
   "FrontierMath v2 Tiers 1-4": {
     "estimatedSaturation": 95.0,

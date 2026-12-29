@@ -9,6 +9,8 @@ interface BenchmarkChartProps {
   activeLabs: Set<LabName>;
   saturationDate: string | null;
   thresholdLine?: ThresholdLine | null;
+  minScore?: number | null;
+  maxScore?: number | null;
 }
 
 const CHART_WIDTH = 640;
@@ -29,7 +31,6 @@ function formatScore(score: number, unit: string): string {
       maximumFractionDigits: 0,
     }).format(score);
   }
-  if (unit === 'Elo') return `${Math.round(score)} Elo`;
   return `${score.toFixed(1)} ${unit}`.trim();
 }
 
@@ -119,6 +120,8 @@ export function BenchmarkChart({
   activeLabs,
   saturationDate,
   thresholdLine,
+  minScore: knownMinScore,
+  maxScore: knownMaxScore,
 }: BenchmarkChartProps) {
   const [hovered, setHovered] = useState<BenchmarkDataPoint | null>(null);
   const svgRef = useRef<SVGSVGElement | null>(null);
@@ -158,16 +161,29 @@ export function BenchmarkChart({
     if (thresholdLine && Number.isFinite(thresholdLine.value)) {
       scores.push(thresholdLine.value);
     }
-    let sMin = Math.min(...scores);
-    let sMax = Math.max(...scores);
+    const dataMin = Math.min(...scores);
+    const dataMax = Math.max(...scores);
 
-    if (unit === '%') {
-      sMin = 0;
-      sMax = 100;
+    const hasKnownRange =
+      typeof knownMinScore === 'number' &&
+      Number.isFinite(knownMinScore) &&
+      typeof knownMaxScore === 'number' &&
+      Number.isFinite(knownMaxScore) &&
+      knownMaxScore > knownMinScore;
+
+    let sMin: number;
+    let sMax: number;
+
+    if (hasKnownRange) {
+      sMin = Math.min(knownMinScore, dataMin);
+      sMax = Math.max(knownMaxScore, dataMax);
+    } else if (unit === '%' || unit === 'Index') {
+      sMin = Math.min(0, dataMin);
+      sMax = Math.max(100, dataMax);
     } else {
-      const range = sMax - sMin || Math.abs(sMax) * 0.2 || 10;
-      sMin = Math.max(0, Math.floor((sMin - range * 0.1) / 10) * 10);
-      sMax = Math.ceil((sMax + range * 0.12) / 10) * 10;
+      const range = dataMax - dataMin || Math.abs(dataMax) * 0.2 || 10;
+      sMin = Math.max(0, Math.floor((dataMin - range * 0.1) / 10) * 10);
+      sMax = Math.ceil((dataMax + range * 0.12) / 10) * 10;
       if (sMax <= sMin) sMax = sMin + 10;
     }
 
@@ -202,7 +218,7 @@ export function BenchmarkChart({
       yTicks: computedYTicks,
       xTicks: computedXTicks,
     };
-  }, [frontierPoints, unit, thresholdLine]);
+  }, [frontierPoints, unit, thresholdLine, knownMinScore, knownMaxScore]);
 
   if (frontierPoints.length === 0) {
     return (
