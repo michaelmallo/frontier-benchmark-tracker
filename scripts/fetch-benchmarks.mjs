@@ -273,43 +273,25 @@ const EPOCH_BENCHMARK_MAP = {
  * `preferOverEpoch: true` prioritizes Artificial Analysis for AA-native benchmarks.
  */
 const ARTIFICIAL_ANALYSIS_BENCHMARK_MAP = {
-  'AA-Omniscience v1.1': {
-    evalKeys: ['aa_omniscience', 'omniscience', 'omniscience_index', 'aa_omniscience_v1_1', 'omniscience_v1_1'],
+  'Artificial Analysis Intelligence Index': {
+    evalKeys: ['artificial_analysis_intelligence_index'],
     unit: 'Index',
     scaleMode: 'raw',
-    sourceUrl: 'https://artificialanalysis.ai/evaluations/omniscience',
+    sourceUrl: 'https://artificialanalysis.ai/evaluations/artificial-analysis-intelligence-index',
     preferOverEpoch: true,
   },
-  'AA-Omniscience v1.1 Non-Hallucination Rate': {
-    evalKeys: [
-      'aa_omniscience_non_hallucination_rate',
-      'omniscience_non_hallucination_rate',
-      'non_hallucination_rate',
-    ],
-    unit: '%',
-    scaleMode: 'percent',
-    sourceUrl: 'https://artificialanalysis.ai/evaluations/omniscience',
+  'Artificial Analysis Coding Index': {
+    evalKeys: ['artificial_analysis_coding_index'],
+    unit: 'Index',
+    scaleMode: 'raw',
+    sourceUrl: 'https://artificialanalysis.ai/evaluations/artificial-analysis-coding-index',
     preferOverEpoch: true,
   },
-  'AA-LCR v1.1 (Long Context Reasoning)': {
-    evalKeys: ['lcr', 'aa_lcr', 'long_context_reasoning', 'aa_lcr_v1_1'],
-    unit: '%',
-    scaleMode: 'percent',
-    sourceUrl: 'https://artificialanalysis.ai/evaluations/artificial-analysis-long-context-reasoning',
-    preferOverEpoch: true,
-  },
-  'AA-Briefcase v1.1': {
-    evalKeys: ['aa_briefcase', 'briefcase', 'aa_briefcase_v1_1'],
-    unit: '%',
-    scaleMode: 'percent',
-    sourceUrl: 'https://artificialanalysis.ai/evaluations/aa-briefcase',
-    preferOverEpoch: true,
-  },
-  'AA ITBench (IBM Research / AA)': {
-    evalKeys: ['itbench', 'aa_itbench', 'itbench_aa'],
-    unit: '%',
-    scaleMode: 'percent',
-    sourceUrl: 'https://artificialanalysis.ai/evaluations/itbench-aa',
+  'Artificial Analysis Agentic Index': {
+    evalKeys: ['artificial_analysis_agentic_index'],
+    unit: 'Index',
+    scaleMode: 'raw',
+    sourceUrl: 'https://artificialanalysis.ai/evaluations/artificial-analysis-agentic-index',
     preferOverEpoch: true,
   },
   'GDPval-AA v2.1': {
@@ -317,14 +299,7 @@ const ARTIFICIAL_ANALYSIS_BENCHMARK_MAP = {
     unit: '%',
     scaleMode: 'percent',
     sourceUrl: 'https://artificialanalysis.ai/evaluations/gdpval-aa',
-    preferOverEpoch: true,
-  },
-  'Terminal-Bench Hard (AA)': {
-    evalKeys: ['terminalbench_hard', 'terminal_bench_hard', 'terminalbench_hard_aa'],
-    unit: '%',
-    scaleMode: 'percent',
-    sourceUrl: 'https://artificialanalysis.ai/evaluations/terminalbench-hard',
-    preferOverEpoch: true,
+    preferOverEpoch: false,
   },
   'Tau-Squared-Bench': {
     evalKeys: ['tau2', 'tau_squared_bench', 'tau2_bench'],
