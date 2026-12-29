@@ -80,10 +80,14 @@ export function BenchmarkCard({
           <h3 className="benchmark-title">{benchmark.name}</h3>
           <span
             className={`status-badge ${
-              benchmark.status === 'Saturated' ? 'status-saturated' : 'status-unsaturated'
+              benchmark.status === 'Saturated'
+                ? 'status-saturated'
+                : benchmark.status === 'Relative'
+                  ? 'status-relative'
+                  : 'status-unsaturated'
             }`}
           >
-            {benchmark.status}
+            {benchmark.status === 'Relative' ? 'Relative (Elo)' : benchmark.status}
           </span>
         </div>
         <div className="benchmark-meta">
@@ -128,6 +132,7 @@ export function BenchmarkCard({
             unit={benchmark.unit}
             activeLabs={activeLabs}
             saturationDate={benchmark.saturationDate}
+            thresholdLine={benchmark.thresholdLine}
           />
         )}
       </div>
