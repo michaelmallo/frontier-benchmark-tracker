@@ -18,6 +18,8 @@ export interface BenchmarkManifestEntry {
   saturationDate: string | null;
   saturationCriterion?: string;
   thresholdLine?: ThresholdLine | null;
+  minScore?: number | null;
+  maxScore?: number | null;
   description: string;
   website: string;
   csvPath: string;

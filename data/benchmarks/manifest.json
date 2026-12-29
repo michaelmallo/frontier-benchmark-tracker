@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-29T18:29:50.898Z",
+  "generatedAt": "2026-12-29T18:35:03.016Z",
   "trackedLabs": [
     "OpenAI",
     "Anthropic",
@@ -33,6 +33,8 @@
         "value": 95,
         "label": "Saturation (95%)"
       },
+      "minScore": 0,
+      "maxScore": 100,
       "description": "Multimodal benchmark by AllenAI containing over 5,000 grade-school science diagrams and 15,000 multiple-choice questions testing visual diagram parsing and reasoning.",
       "website": "https://allenai.org/data/diagrams",
       "csvPath": "data/benchmarks/ai2d.csv",
@@ -58,6 +60,8 @@
         "value": 95,
         "label": "Saturation (95%)"
       },
+      "minScore": 0,
+      "maxScore": 100,
       "description": "30 challenging integer-answer high school competition mathematics problems from the 2024 American Invitational Mathematics Examination (AIME I and II).",
       "website": "https://huggingface.co/datasets/HuggingFaceH4/aime_2024",
       "csvPath": "data/benchmarks/aime-2024.csv",
@@ -83,6 +87,8 @@
         "value": 95,
         "label": "Saturation (95%)"
       },
+      "minScore": 0,
+      "maxScore": 100,
       "description": "30 challenging integer-answer high school competition mathematics problems from the 2025 American Invitational Mathematics Examination (AIME I and II).",
       "website": "https://huggingface.co/datasets/math-ai/aime25",
       "csvPath": "data/benchmarks/aime-2025.csv",
@@ -108,6 +114,8 @@
         "value": 85,
         "label": "Human baseline (85%)"
       },
+      "minScore": 0,
+      "maxScore": 100,
       "description": "François Chollet's original Abstraction and Reasoning Corpus evaluating fluid intelligence via visual grid-transformation puzzles that require generalizing from a few input-output examples. Human baseline: 85%.",
       "website": "https://arcprize.org/guide/1",
       "csvPath": "data/benchmarks/arc-agi-1.csv",
@@ -123,7 +131,7 @@
         "Meta",
         "SpaceXAI"
       ],
-      "lastUpdated": "2026-12-29T18:29:50.898Z"
+      "lastUpdated": "2026-12-29T18:35:03.016Z"
     },
     {
       "name": "ARC-AGI-2",
@@ -139,6 +147,8 @@
         "value": 100,
         "label": "Human baseline (100%)"
       },
+      "minScore": 0,
+      "maxScore": 100,
       "description": "Second-generation ARC-AGI visual grid-reasoning benchmark with calibrated difficulty designed to remain easy for humans while resisting brute-force memorization by AI. Human baseline: 100%.",
       "website": "https://arcprize.org/guide/1",
       "csvPath": "data/benchmarks/arc-agi-2.csv",
@@ -154,7 +164,7 @@
         "Meta",
         "SpaceXAI"
       ],
-      "lastUpdated": "2026-12-29T18:29:50.898Z"
+      "lastUpdated": "2026-12-29T18:35:03.016Z"
     },
     {
       "name": "ARC-Challenge",
@@ -170,6 +180,8 @@
         "value": 95,
         "label": "Saturation (95%)"
       },
+      "minScore": 0,
+      "maxScore": 100,
       "description": "The harder subset of AllenAI's AI2 Reasoning Challenge consisting of grade-school multiple-choice science questions that simple retrieval and co-occurrence methods fail to answer.",
       "website": "https://huggingface.co/datasets/allenai/ai2_arc",
       "csvPath": "data/benchmarks/arc-challenge.csv",
@@ -184,7 +196,7 @@
         "Meta",
         "Anthropic"
       ],
-      "lastUpdated": "2026-12-29T18:29:50.898Z"
+      "lastUpdated": "2026-12-29T18:35:03.016Z"
     },
     {
       "name": "BIG-Bench Hard (BBH)",
@@ -200,6 +212,8 @@
         "value": 67.7,
         "label": "Human baseline (67.7%)"
       },
+      "minScore": 0,
+      "maxScore": 100,
       "description": "Subset of 23 challenging algorithmic, logical, and linguistic tasks from Google's BIG-Bench where early LLMs fell below average human raters and chain-of-thought prompting proved critical. Human baseline: 67.7%.",
       "website": "https://github.com/suzgunmirac/BIG-Bench-Hard",
       "csvPath": "data/benchmarks/big-bench-hard-bbh.csv",
@@ -213,7 +227,7 @@
         "OpenAI",
         "Google DeepMind"
       ],
-      "lastUpdated": "2026-12-29T18:29:50.898Z"
+      "lastUpdated": "2026-12-29T18:35:03.016Z"
     },
     {
       "name": "BrowseComp",
@@ -229,6 +243,8 @@
         "value": 95,
         "label": "Saturation (95%)"
       },
+      "minScore": 0,
+      "maxScore": 100,
       "description": "OpenAI benchmark of 1,266 questions testing AI web-browsing agents' persistence and creativity in locating hard-to-find, entangled facts across the open internet.",
       "website": "https://openai.com/index/browsecomp/",
       "csvPath": "data/benchmarks/browsecomp.csv",
@@ -254,6 +270,8 @@
         "value": 95,
         "label": "Saturation (95%)"
       },
+      "minScore": 0,
+      "maxScore": 100,
       "description": "Multimodal question-answering benchmark over real-world charts (bar, line, pie) testing visual data extraction combined with logical and arithmetic reasoning.",
       "website": "https://github.com/vis-nlp/chartqa",
       "csvPath": "data/benchmarks/chartqa.csv",
@@ -279,6 +297,8 @@
         "value": 95,
         "label": "Saturation (95%)"
       },
+      "minScore": 0,
+      "maxScore": 100,
       "description": "Scientific chart understanding benchmark derived from arXiv papers, pairing complex multi-panel academic figures with descriptive and multi-step reasoning questions.",
       "website": "https://charxiv.github.io/",
       "csvPath": "data/benchmarks/charxiv.csv",
@@ -304,6 +324,8 @@
         "value": 95,
         "label": "Saturation (95%)"
       },
+      "minScore": 0,
+      "maxScore": 100,
       "description": "Classic computer vision benchmark of 60,000 32x32 color images across 10 mutually exclusive object classes used to evaluate image classification models.",
       "website": "https://cave.cs.toronto.edu/kriz/cifar.html",
       "csvPath": "data/benchmarks/cifar-10.csv",
@@ -329,6 +351,8 @@
         "value": 95,
         "label": "Saturation (95%)"
       },
+      "minScore": 0,
+      "maxScore": 100,
       "description": "UC Berkeley cybersecurity agent benchmark with 1,507 real-world historical vulnerabilities from 188 large software projects, testing proof-of-concept vulnerability reproduction.",
       "website": "https://www.cybergym.io/cybergym/",
       "csvPath": "data/benchmarks/cybergym.csv",
@@ -354,6 +378,8 @@
         "value": 94.4,
         "label": "Human baseline (94.4%)"
       },
+      "minScore": 0,
+      "maxScore": 100,
       "description": "Document Visual Question Answering benchmark evaluating multimodal models' ability to read, parse, and answer questions over scanned document images such as forms, invoices, and tables. Human baseline: 94.4%.",
       "website": "https://www.docvqa.org/",
       "csvPath": "data/benchmarks/docvqa.csv",
@@ -379,6 +405,8 @@
         "value": 96.4,
         "label": "Human baseline (96.4%)"
       },
+      "minScore": 0,
+      "maxScore": 100,
       "description": "AllenAI crowdsourced reading comprehension benchmark of ~96,000 questions requiring discrete reasoning operations (counting, sorting, arithmetic) over text paragraphs. Human baseline: 96.4%.",
       "website": "https://allenai.org/open-data",
       "csvPath": "data/benchmarks/drop.csv",
@@ -404,6 +432,8 @@
         "value": 95,
         "label": "Est. saturation (95%)"
       },
+      "minScore": 0,
+      "maxScore": 100,
       "description": "Epoch AI's unpublished, competition- to research-level mathematics benchmark (v2 revision of the Nov 2024 release) spanning undergraduate (Tier 1) through advanced research problems (Tier 4) with programmatically verifiable answers. Estimated saturation score: 95%.",
       "website": "https://epoch.ai/frontiermath",
       "csvPath": "data/benchmarks/frontiermath-v2-tiers-1-4.csv",
@@ -419,7 +449,7 @@
         "SpaceXAI",
         "Meta"
       ],
-      "lastUpdated": "2026-12-29T18:29:50.898Z"
+      "lastUpdated": "2026-12-29T18:35:03.016Z"
     },
     {
       "name": "GLUE",
@@ -435,6 +465,8 @@
         "value": 87.1,
         "label": "Human baseline (87.1%)"
       },
+      "minScore": 0,
+      "maxScore": 100,
       "description": "General Language Understanding Evaluation benchmark aggregating nine diverse NLU tasks (sentiment, entailment, paraphrase, similarity) to evaluate general-purpose text models. Human baseline: 87.1%.",
       "website": "https://gluebenchmark.com/",
       "csvPath": "data/benchmarks/glue.csv",
@@ -460,6 +492,8 @@
         "value": 69.7,
         "label": "Human baseline (69.7%)"
       },
+      "minScore": 0,
+      "maxScore": 100,
       "description": "Highest-quality 198-question subset of the Graduate-Level Google-Proof Q&A benchmark authored by domain PhDs in biology, physics, and chemistry. Human baseline: 69.7%.",
       "website": "https://github.com/idavidrein/gpqa/",
       "csvPath": "data/benchmarks/gpqa-diamond.csv",
@@ -475,7 +509,7 @@
         "Google DeepMind",
         "SpaceXAI"
       ],
-      "lastUpdated": "2026-12-29T18:29:50.898Z"
+      "lastUpdated": "2026-12-29T18:35:03.016Z"
     },
     {
       "name": "GraphWalks BFS 256K-1M",
@@ -491,6 +525,8 @@
         "value": 95,
         "label": "Saturation (95%)"
       },
+      "minScore": 0,
+      "maxScore": 100,
       "description": "OpenAI long-context reasoning benchmark testing multi-hop graph traversal (such as breadth-first search and parent-finding) over large directed graphs spanning 256K to 1M tokens.",
       "website": "https://huggingface.co/datasets/openai/graphwalks",
       "csvPath": "data/benchmarks/graphwalks-bfs-256k-1m.csv",
@@ -516,6 +552,8 @@
         "value": 95,
         "label": "Saturation (95%)"
       },
+      "minScore": 0,
+      "maxScore": 100,
       "description": "OpenAI code-generation benchmark of 164 hand-written Python programming problems evaluated for functional correctness against hidden unit tests.",
       "website": "https://github.com/openai/human-eval",
       "csvPath": "data/benchmarks/humaneval.csv",
@@ -541,6 +579,8 @@
         "value": 94.9,
         "label": "Human baseline (94.9%)"
       },
+      "minScore": 0,
+      "maxScore": 100,
       "description": "Landmark large-scale visual recognition benchmark (ILSVRC launched 2010) featuring over 1.2 million labeled images across 1,000 object categories that catalyzed modern deep learning in computer vision. Human baseline: 94.9%.",
       "website": "https://www.image-net.org/",
       "csvPath": "data/benchmarks/imagenet-ilsvrc.csv",
@@ -566,6 +606,8 @@
         "value": 95,
         "label": "Saturation (95%)"
       },
+      "minScore": 0,
+      "maxScore": 100,
       "description": "1,000-hour corpus of read English speech derived from LibriVox audiobooks, widely used as a standard automatic speech recognition (ASR) word-error-rate benchmark.",
       "website": "https://www.openslr.org/12",
       "csvPath": "data/benchmarks/librispeech.csv",
@@ -591,6 +633,8 @@
         "value": 95,
         "label": "Saturation (95%)"
       },
+      "minScore": 0,
+      "maxScore": 100,
       "description": "Competition mathematics benchmark originally containing 12,500 high school math problems across seven subjects, commonly evaluated via OpenAI's representative 500-problem MATH-500 subset (May 2023).",
       "website": "https://huggingface.co/datasets/HuggingFaceH4/MATH-500",
       "csvPath": "data/benchmarks/math-math-500.csv",
@@ -606,7 +650,7 @@
         "Google DeepMind",
         "SpaceXAI"
       ],
-      "lastUpdated": "2026-12-29T18:29:50.898Z"
+      "lastUpdated": "2026-12-29T18:35:03.016Z"
     },
     {
       "name": "MedQA (USMLE)",
@@ -622,6 +666,8 @@
         "value": 95,
         "label": "Saturation (95%)"
       },
+      "minScore": 0,
+      "maxScore": 100,
       "description": "Multilingual medical question-answering benchmark built from professional medical board exams, most commonly evaluated on its English US Medical Licensing Examination (USMLE) subset.",
       "website": "https://github.com/jind11/MedQA",
       "csvPath": "data/benchmarks/medqa-usmle.csv",
@@ -647,6 +693,8 @@
         "value": 95,
         "label": "Saturation (95%)"
       },
+      "minScore": 0,
+      "maxScore": 100,
       "description": "Multilingual Grade School Math benchmark translating 250 GSM8K word problems into 10 diverse languages to evaluate cross-lingual mathematical reasoning.",
       "website": "https://github.com/google-research-datasets/MGSM-Rev2",
       "csvPath": "data/benchmarks/mgsm.csv",
@@ -672,6 +720,8 @@
         "value": 95,
         "label": "Saturation (95%)"
       },
+      "minScore": 0,
+      "maxScore": 100,
       "description": "Harder, more robust successor to MMLU expanding choices from 4 to 10 options and emphasizing multi-step reasoning over pure factual recall across 14 domains.",
       "website": "https://github.com/TIGER-AI-Lab/MMLU-Pro",
       "csvPath": "data/benchmarks/mmlu-pro.csv",
@@ -697,6 +747,8 @@
         "value": 95,
         "label": "Saturation (95%)"
       },
+      "minScore": 0,
+      "maxScore": 100,
       "description": "Foundational computer vision dataset of 70,000 28x28 grayscale images of handwritten digits (0-9) used for benchmarking basic image classification algorithms.",
       "website": "https://huggingface.co/datasets/ylecun/mnist",
       "csvPath": "data/benchmarks/mnist.csv",
@@ -722,6 +774,8 @@
         "value": 95,
         "label": "Saturation (95%)"
       },
+      "minScore": 0,
+      "maxScore": 100,
       "description": "Live web-agent benchmark of 300 verified tasks across 136 real, dynamically changing websites, replacing static cached snapshots with real-time browser evaluation.",
       "website": "https://hal.cs.princeton.edu/online_mind2web",
       "csvPath": "data/benchmarks/online-mind2web.csv",
@@ -747,6 +801,8 @@
         "value": 95,
         "label": "Saturation (95%)"
       },
+      "minScore": 0,
+      "maxScore": 100,
       "description": "Vals AI benchmark evaluating language models on writing formally verified mathematical proofs checked by an automated proof assistant.",
       "website": "https://www.vals.ai/benchmarks/proof_bench",
       "csvPath": "data/benchmarks/proofbench.csv",
@@ -762,7 +818,7 @@
         "SpaceXAI",
         "Meta"
       ],
-      "lastUpdated": "2026-12-29T18:29:50.898Z"
+      "lastUpdated": "2026-12-29T18:35:03.016Z"
     },
     {
       "name": "ScienceQA",
@@ -778,6 +834,8 @@
         "value": 88.4,
         "label": "Human baseline (88.4%)"
       },
+      "minScore": 0,
+      "maxScore": 100,
       "description": "Multimodal benchmark of ~21,000 elementary and high school science questions spanning natural, social, and language sciences with annotated lectures and explanations. Human baseline: 88.4%.",
       "website": "https://scienceqa.github.io/",
       "csvPath": "data/benchmarks/scienceqa.csv",
@@ -792,7 +850,7 @@
         "Google DeepMind",
         "Anthropic"
       ],
-      "lastUpdated": "2026-12-29T18:29:50.898Z"
+      "lastUpdated": "2026-12-29T18:35:03.016Z"
     },
     {
       "name": "SimpleBench",
@@ -808,6 +866,8 @@
         "value": 83.7,
         "label": "Human baseline (83.7%)"
       },
+      "minScore": 0,
+      "maxScore": 100,
       "description": "Human-crafted multiple-choice benchmark testing everyday spatio-temporal reasoning, social intelligence, and linguistic trick questions that foil pattern-matching models. Human baseline: 83.7%.",
       "website": "https://simple-bench.com/",
       "csvPath": "data/benchmarks/simplebench.csv",
@@ -823,7 +883,7 @@
         "Google DeepMind",
         "SpaceXAI"
       ],
-      "lastUpdated": "2026-12-29T18:29:50.898Z"
+      "lastUpdated": "2026-12-29T18:35:03.016Z"
     },
     {
       "name": "SimpleQA",
@@ -839,6 +899,8 @@
         "value": 95,
         "label": "Saturation (95%)"
       },
+      "minScore": 0,
+      "maxScore": 100,
       "description": "OpenAI factuality benchmark of 4,326 short, unambiguous fact-seeking questions designed to measure parametric knowledge accuracy and confidence calibration.",
       "website": "https://openai.com/index/introducing-simpleqa/",
       "csvPath": "data/benchmarks/simpleqa.csv",
@@ -864,6 +926,8 @@
         "value": 95,
         "label": "Saturation (95%)"
       },
+      "minScore": 0,
+      "maxScore": 100,
       "description": "Google DeepMind's cleaned, balanced 1,000-question refinement of SimpleQA with improved answer-key accuracy and reduced question overlap for reliable factuality evaluation.",
       "website": "https://www.kaggle.com/datasets/deepmind/simpleqa-verified",
       "csvPath": "data/benchmarks/simpleqa-verified.csv",
@@ -879,7 +943,7 @@
         "SpaceXAI",
         "Meta"
       ],
-      "lastUpdated": "2026-12-29T18:29:50.898Z"
+      "lastUpdated": "2026-12-29T18:35:03.016Z"
     },
     {
       "name": "SQuAD 1.1",
@@ -895,6 +959,8 @@
         "value": 91.2,
         "label": "Human baseline (91.2%)"
       },
+      "minScore": 0,
+      "maxScore": 100,
       "description": "Stanford Question Answering Dataset containing 100,000+ extractive reading comprehension questions on Wikipedia articles where every answer is a span in the passage. Human baseline: 91.2%.",
       "website": "https://rajpurkar.github.io/SQuAD-explorer/",
       "csvPath": "data/benchmarks/squad-1-1.csv",
@@ -920,6 +986,8 @@
         "value": 89.5,
         "label": "Human baseline (89.5%)"
       },
+      "minScore": 0,
+      "maxScore": 100,
       "description": "Extended version of SQuAD adding over 50,000 adversarially crafted unanswerable questions so models must decide when to abstain rather than guess. Human baseline: 89.5%.",
       "website": "https://rajpurkar.github.io/SQuAD-explorer/",
       "csvPath": "data/benchmarks/squad-2-0.csv",
@@ -945,6 +1013,8 @@
         "value": 95,
         "label": "Saturation (95%)"
       },
+      "minScore": 0,
+      "maxScore": 100,
       "description": "Scale Labs' audited v2 revision of SWE-bench Pro removing invalid tasks, fixing instruction-test mismatches, and enforcing strict network isolation for long-horizon coding agent evaluation.",
       "website": "https://labs.scale.com/leaderboard/swe_bench_pro_public_v2",
       "csvPath": "data/benchmarks/swe-bench-pro-v2-full.csv",
@@ -970,6 +1040,8 @@
         "value": 95,
         "label": "Saturation (95%)"
       },
+      "minScore": 0,
+      "maxScore": 100,
       "description": "Human-validated 500-instance subset of SWE-bench created with OpenAI to evaluate AI coding agents on resolving real GitHub issues in Python repositories.",
       "website": "https://www.swebench.com/verified.html",
       "csvPath": "data/benchmarks/swe-bench-verified.csv",
@@ -983,7 +1055,7 @@
         "Anthropic",
         "Google DeepMind"
       ],
-      "lastUpdated": "2026-12-29T18:29:50.898Z"
+      "lastUpdated": "2026-12-29T18:35:03.016Z"
     },
     {
       "name": "Switchboard (NIST 2000)",
@@ -999,6 +1071,8 @@
         "value": 95,
         "label": "Saturation (95%)"
       },
+      "minScore": 0,
+      "maxScore": 100,
       "description": "Classic NIST 2000 Hub5 conversational telephone speech recognition benchmark (LDC2002S09) measuring automatic speech recognition word error rate on casual English phone calls.",
       "website": "https://catalog.ldc.upenn.edu/LDC2002S09",
       "csvPath": "data/benchmarks/switchboard-nist-2000.csv",
@@ -1024,6 +1098,8 @@
         "value": 95,
         "label": "Saturation (95%)"
       },
+      "minScore": 0,
+      "maxScore": 100,
       "description": "Sierra's tau2-bench evaluating conversational AI agents in dual-control customer-service environments (retail, airline, telecom) where both agent and simulated user act on shared tools.",
       "website": "https://sierra.ai/resources/research/tau-squared-bench",
       "csvPath": "data/benchmarks/tau-squared-bench.csv",
@@ -1049,6 +1125,8 @@
         "value": 79.7,
         "label": "Human baseline (79.7%)"
       },
+      "minScore": 0,
+      "maxScore": 100,
       "description": "University of Washington reading comprehension and open-domain QA benchmark containing ~95,000 trivia-authored question-answer pairs paired with evidence documents. Human baseline: 79.7%.",
       "website": "https://nlp.cs.washington.edu/triviaqa/",
       "csvPath": "data/benchmarks/triviaqa.csv",
@@ -1063,7 +1141,7 @@
         "Meta",
         "Anthropic"
       ],
-      "lastUpdated": "2026-12-29T18:29:50.898Z"
+      "lastUpdated": "2026-12-29T18:35:03.016Z"
     },
     {
       "name": "VQA / VQA v2",
@@ -1079,6 +1157,8 @@
         "value": 83.3,
         "label": "Human baseline (83.3%)"
       },
+      "minScore": 0,
+      "maxScore": 100,
       "description": "Visual Question Answering (VQA, May 2015; balanced VQA v2, Dec 2016) benchmark pairing open-ended natural-language questions with real-world images to test visual perception and grounding. Human baseline: 83.3%.",
       "website": "https://visualqa.org/",
       "csvPath": "data/benchmarks/vqa-vqa-v2.csv",
@@ -1104,6 +1184,8 @@
         "value": 95,
         "label": "Saturation (95%)"
       },
+      "minScore": 0,
+      "maxScore": 100,
       "description": "Stanford embodied-AI competition built on BEHAVIOR-1K testing robots on 100 full-length, long-horizon household manipulation and navigation tasks in realistic house-scale simulations.",
       "website": "https://behavior.stanford.edu/challenge/index.html",
       "csvPath": "data/benchmarks/2026-behavior-challenge-behavior-1k.csv",
@@ -1129,6 +1211,8 @@
         "value": 95,
         "label": "Saturation (95%)"
       },
+      "minScore": 0,
+      "maxScore": 100,
       "description": "Large-scale agentic benchmark (v1.0 Jun 2026; v1.1 Oct 2026) evaluating AI systems on 1,500+ long-horizon, economically valuable real-world professional workflows across 55 occupations with verifiable outcome criteria.",
       "website": "https://agents-last-exam.org/",
       "csvPath": "data/benchmarks/agents-last-exam-ale-v1-1.csv",
@@ -1154,6 +1238,8 @@
         "value": 95,
         "label": "Saturation (95%)"
       },
+      "minScore": 0,
+      "maxScore": 100,
       "description": "Interactive reasoning benchmark by ARC Prize Foundation requiring AI agents to explore, learn rules from experience, plan, and solve novel dynamic game environments without instructions.",
       "website": "https://arcprize.org/arc-agi/3",
       "csvPath": "data/benchmarks/arc-agi-3.csv",
@@ -1179,6 +1265,8 @@
         "value": 95,
         "label": "Saturation (95 Index)"
       },
+      "minScore": 0,
+      "maxScore": 100,
       "description": "Artificial Analysis Capability Index (0-100 scale) evaluating frontier AI models across engineering knowledge, physical sciences, quantitative reasoning, agentic coding, and technical workflows.",
       "website": "https://artificialanalysis.ai/evaluations/engineering-index",
       "csvPath": "data/benchmarks/artificial-analysis-engineering-index.csv",
@@ -1194,7 +1282,7 @@
         "OpenAI",
         "Google DeepMind"
       ],
-      "lastUpdated": "2026-12-29T18:29:50.898Z"
+      "lastUpdated": "2026-12-29T18:35:03.016Z"
     },
     {
       "name": "Artificial Analysis Intelligence Index",
@@ -1210,6 +1298,8 @@
         "value": 95,
         "label": "Saturation (95 Index)"
       },
+      "minScore": 0,
+      "maxScore": 100,
       "description": "Artificial Analysis flagship composite index summarizing overall frontier AI model capability across reasoning, knowledge, mathematics, coding, and agentic evaluations.",
       "website": "https://artificialanalysis.ai/evaluations/artificial-analysis-intelligence-index",
       "csvPath": "data/benchmarks/artificial-analysis-intelligence-index.csv",
@@ -1225,7 +1315,7 @@
         "OpenAI",
         "Google DeepMind"
       ],
-      "lastUpdated": "2026-12-29T18:29:50.898Z"
+      "lastUpdated": "2026-12-29T18:35:03.016Z"
     },
     {
       "name": "AutomationBench 1.5.3 (Zapier)",
@@ -1241,6 +1331,8 @@
         "value": 95,
         "label": "Saturation (95%)"
       },
+      "minScore": 0,
+      "maxScore": 100,
       "description": "Zapier agent benchmark (v1.0 Apr 2026; v1.5 Dec 2026) dropping models into a simulated company with 47 business apps (CRM, email, sheets, calendars) and grading end-state reliability across 5 trials per task (pass^5).",
       "website": "https://zapier.com/benchmarks",
       "csvPath": "data/benchmarks/automationbench-1-5-3-zapier.csv",
@@ -1266,6 +1358,8 @@
         "value": 95,
         "label": "Saturation (95%)"
       },
+      "minScore": 0,
+      "maxScore": 100,
       "description": "UC Berkeley Gorilla benchmark (v4) evaluating LLMs on multi-turn tool use, function selection, schema adherence, argument accuracy, memory, and agentic web search.",
       "website": "https://gorilla.cs.berkeley.edu/leaderboard.html",
       "csvPath": "data/benchmarks/bfcl-v4-berkeley-function-calling.csv",
@@ -1291,6 +1385,8 @@
         "value": 95,
         "label": "Saturation (95%)"
       },
+      "minScore": 0,
+      "maxScore": 100,
       "description": "Google DeepMind successor to BBH replacing each original task with a substantially harder novel reasoning challenge across 4,520 examples to probe frontier LLM reasoning limits.",
       "website": "https://github.com/google-deepmind/bbeh",
       "csvPath": "data/benchmarks/big-bench-extra-hard-bbeh.csv",
@@ -1316,6 +1412,8 @@
         "value": 95,
         "label": "Saturation (95%)"
       },
+      "minScore": 0,
+      "maxScore": 100,
       "description": "FutureHouse benchmark of 296 open-answer questions across real-world bioinformatics analysis capsules testing agents' ability to explore biological datasets, write code, and interpret results.",
       "website": "https://www.futurehouse.org/research/bixbench",
       "csvPath": "data/benchmarks/bixbench.csv",
@@ -1341,6 +1439,8 @@
         "value": 95,
         "label": "Saturation (95%)"
       },
+      "minScore": 0,
+      "maxScore": 100,
       "description": "Visual perception benchmark testing whether multimodal models can accurately read and reason about analog clock faces across diverse clock designs and questions.",
       "website": "https://clockbench.ai/",
       "csvPath": "data/benchmarks/clockbench.csv",
@@ -1366,6 +1466,8 @@
         "value": 95,
         "label": "Saturation (95%)"
       },
+      "minScore": 0,
+      "maxScore": 100,
       "description": "Research-level physics benchmark created by 50+ physicists (Argonne/UIUC) featuring 71 composite challenges and 190 checkpoints spanning modern physics subfields.",
       "website": "https://github.com/CritPt-Benchmark/CritPt",
       "csvPath": "data/benchmarks/critpt-critical-point-physics.csv",
@@ -1381,7 +1483,7 @@
         "Google DeepMind",
         "SpaceXAI"
       ],
-      "lastUpdated": "2026-12-29T18:29:50.898Z"
+      "lastUpdated": "2026-12-29T18:35:03.016Z"
     },
     {
       "name": "DeepSWE",
@@ -1397,6 +1499,8 @@
         "value": 95,
         "label": "Saturation (95%)"
       },
+      "minScore": 0,
+      "maxScore": 100,
       "description": "Datacurve benchmark of 113 original, uncontaminated long-horizon software engineering tasks across 5 languages (TypeScript, Go, Python, JS, Rust) graded by custom behavioral verifiers.",
       "website": "https://github.com/datacurve-ai/deep-swe",
       "csvPath": "data/benchmarks/deepswe.csv",
@@ -1412,7 +1516,7 @@
         "SpaceXAI",
         "Meta"
       ],
-      "lastUpdated": "2026-12-29T18:29:50.898Z"
+      "lastUpdated": "2026-12-29T18:35:03.016Z"
     },
     {
       "name": "EnigmaEval",
@@ -1428,6 +1532,8 @@
         "value": 95,
         "label": "Saturation (95%)"
       },
+      "minScore": 0,
+      "maxScore": 100,
       "description": "Benchmark of long, multimodal puzzle-hunt challenges (including MIT Mystery Hunt-style puzzles) requiring creative multi-step deduction over interleaved text and images.",
       "website": "https://arxiv.org/abs/2502.08859",
       "csvPath": "data/benchmarks/enigmaeval.csv",
@@ -1442,7 +1548,7 @@
         "OpenAI",
         "Google DeepMind"
       ],
-      "lastUpdated": "2026-12-29T18:29:50.898Z"
+      "lastUpdated": "2026-12-29T18:35:03.016Z"
     },
     {
       "name": "ERQA",
@@ -1458,6 +1564,8 @@
         "value": 95,
         "label": "Saturation (95%)"
       },
+      "minScore": 0,
+      "maxScore": 100,
       "description": "Embodied Reasoning Question Answering benchmark introduced alongside Gemini Robotics, evaluating multimodal models on spatial understanding, trajectory reasoning, affordances, and physical task planning for robotics.",
       "website": "https://github.com/embodiedreasoning/ERQA",
       "csvPath": "data/benchmarks/erqa.csv",
@@ -1483,6 +1591,8 @@
         "value": 95,
         "label": "Saturation (95%)"
       },
+      "minScore": 0,
+      "maxScore": 100,
       "description": "Epoch AI benchmark of 68 open mathematics problems posed or studied by Paul Erdős, formulated in Lean so AI agents must produce formally verified proofs or disproofs.",
       "website": "https://epoch.ai/benchmarks/frontiermath-erdos",
       "csvPath": "data/benchmarks/frontiermath-erdos.csv",
@@ -1497,7 +1607,7 @@
         "Google DeepMind",
         "SpaceXAI"
       ],
-      "lastUpdated": "2026-12-29T18:29:50.898Z"
+      "lastUpdated": "2026-12-29T18:35:03.016Z"
     },
     {
       "name": "Humanity's Last Exam (HLE)",
@@ -1513,6 +1623,8 @@
         "value": 95,
         "label": "Saturation (95%)"
       },
+      "minScore": 0,
+      "maxScore": 100,
       "description": "Center for AI Safety and Scale AI benchmark of 2,500 expert-submitted, Google-proof multimodal questions across mathematics, sciences, and humanities designed to test frontier academic knowledge.",
       "website": "https://lastexam.ai/",
       "csvPath": "data/benchmarks/humanitys-last-exam-hle.csv",
@@ -1527,7 +1639,7 @@
         "OpenAI",
         "Meta"
       ],
-      "lastUpdated": "2026-12-29T18:29:50.898Z"
+      "lastUpdated": "2026-12-29T18:35:03.016Z"
     },
     {
       "name": "Humanity's Last Exam Diamond",
@@ -1543,6 +1655,8 @@
         "value": 95,
         "label": "Saturation (95%)"
       },
+      "minScore": 0,
+      "maxScore": 100,
       "description": "Cleaned, high-precision 1,000-question subset of Humanity's Last Exam split evenly into 500 reasoning and 500 expert-knowledge questions with calibration-error tracking.",
       "website": "https://labs.scale.com/leaderboard/hle-diamond",
       "csvPath": "data/benchmarks/humanitys-last-exam-diamond.csv",
@@ -1568,6 +1682,8 @@
         "value": 95,
         "label": "Saturation (95%)"
       },
+      "minScore": 0,
+      "maxScore": 100,
       "description": "Intuitive physics video benchmark extending Meta's IntPhys 2 with temporal violation onset/end annotations to test whether world models and multimodal systems accurately localize when physical laws are violated.",
       "website": "https://github.com/PhysTrace/PhysTrace",
       "csvPath": "data/benchmarks/intphys2-timing.csv",
@@ -1593,6 +1709,8 @@
         "value": 95,
         "label": "Saturation (95%)"
       },
+      "minScore": 0,
+      "maxScore": 100,
       "description": "Long-context reasoning benchmark testing deep comprehension across realistic multi-task contexts spanning 8k to 2M words, including long documents, dialogues, and codebases.",
       "website": "https://longbench2.github.io/",
       "csvPath": "data/benchmarks/longbench-v2.csv",
@@ -1618,6 +1736,8 @@
         "value": 95,
         "label": "Saturation (95%)"
       },
+      "minScore": 0,
+      "maxScore": 100,
       "description": "Scale Labs tool-use benchmark of 1,000 realistic multi-step workflows across Model Context Protocol (MCP) servers evaluating tool discovery, schema adherence, and synthesis.",
       "website": "https://labs.scale.com/leaderboard/mcp_atlas",
       "csvPath": "data/benchmarks/mcp-atlas.csv",
@@ -1643,6 +1763,8 @@
         "value": 95,
         "label": "Saturation (95%)"
       },
+      "minScore": 0,
+      "maxScore": 100,
       "description": "OpenAI benchmark evaluating autonomous machine learning engineering agents across 75 real Kaggle competitions on data preparation, model training, experimentation, and medal-winning performance.",
       "website": "https://github.com/openai/mle-bench",
       "csvPath": "data/benchmarks/mle-bench-full-75-kaggle-tasks.csv",
@@ -1668,6 +1790,8 @@
         "value": 95,
         "label": "Saturation (95%)"
       },
+      "minScore": 0,
+      "maxScore": 100,
       "description": "Multimodal long-context document understanding benchmark testing vision-language models on multi-page PDF documents rich in charts, tables, layouts, cross-page reasoning, and unanswerable queries.",
       "website": "https://github.com/mayubo2333/MMLongBench-Doc",
       "csvPath": "data/benchmarks/mmlongbench-doc.csv",
@@ -1693,6 +1817,8 @@
         "value": 95,
         "label": "Saturation (95%)"
       },
+      "minScore": 0,
+      "maxScore": 100,
       "description": "NL2Repo-Bench evaluates autonomous coding agents on long-horizon, from-scratch generation of complete, installable software repositories directly from natural-language specifications.",
       "website": "https://arxiv.org/abs/2512.12730",
       "csvPath": "data/benchmarks/nl2repo.csv",
@@ -1718,6 +1844,8 @@
         "value": 95,
         "label": "Saturation (95%)"
       },
+      "minScore": 0,
+      "maxScore": 100,
       "description": "Comprehensive spatial reasoning benchmark for vision-language models spanning 50 fine-grained tasks across dynamic reasoning, complex spatial logic, spatial interaction, and perspective-taking.",
       "website": "https://github.com/qizekun/OmniSpatial",
       "csvPath": "data/benchmarks/omnispatial.csv",
@@ -1743,6 +1871,8 @@
         "value": 72.4,
         "label": "Human baseline (72.4%)"
       },
+      "minScore": 0,
+      "maxScore": 100,
       "description": "Updated 2.1 release of xlang-ai's executable computer-use benchmark (OSWorld 2.0 Jun 2026; v2.1 Sep 2026) evaluating multimodal GUI and OS agents on long-horizon, real-world desktop and web workflows inside live virtual machines. Human baseline: 72.4%.",
       "website": "https://github.com/xlang-ai/OSWorld-V2",
       "csvPath": "data/benchmarks/osworld-2-1.csv",
@@ -1755,7 +1885,7 @@
         "Anthropic",
         "OpenAI"
       ],
-      "lastUpdated": "2026-12-29T18:29:50.898Z"
+      "lastUpdated": "2026-12-29T18:35:03.016Z"
     },
     {
       "name": "ProgramBench",
@@ -1771,6 +1901,8 @@
         "value": 95,
         "label": "Saturation (95%)"
       },
+      "minScore": 0,
+      "maxScore": 100,
       "description": "Cleanroom software-engineering benchmark of 200 tasks where agents receive only an execute-only binary and documentation and must architect and rebuild the full codebase to pass 248,000+ behavioral fuzz tests.",
       "website": "https://programbench.com/",
       "csvPath": "data/benchmarks/programbench.csv",
@@ -1796,6 +1928,8 @@
         "value": 95,
         "label": "Saturation (95%)"
       },
+      "minScore": 0,
+      "maxScore": 100,
       "description": "Scale AI and CAIS benchmark of real freelance projects valued at over $140,000 measuring the automation rate at which AI agents produce client-acceptable end-to-end remote work deliverables.",
       "website": "https://www.remotelabor.ai/",
       "csvPath": "data/benchmarks/remote-labor-index-rli.csv",
@@ -1809,7 +1943,7 @@
         "OpenAI",
         "Anthropic"
       ],
-      "lastUpdated": "2026-12-29T18:29:50.898Z"
+      "lastUpdated": "2026-12-29T18:35:03.016Z"
     },
     {
       "name": "SciCode",
@@ -1825,6 +1959,8 @@
         "value": 95,
         "label": "Saturation (95%)"
       },
+      "minScore": 0,
+      "maxScore": 100,
       "description": "Scientist-curated research coding benchmark of 80 main problems (338 subproblems) across 16 natural-science subfields requiring numerical methods, simulations, and domain-specific calculations.",
       "website": "https://scicode-bench.github.io/",
       "csvPath": "data/benchmarks/scicode.csv",
@@ -1840,7 +1976,7 @@
         "Google DeepMind",
         "SpaceXAI"
       ],
-      "lastUpdated": "2026-12-29T18:29:50.898Z"
+      "lastUpdated": "2026-12-29T18:35:03.016Z"
     },
     {
       "name": "SlopCodeBench",
@@ -1856,6 +1992,8 @@
         "value": 95,
         "label": "Saturation (95%)"
       },
+      "minScore": 0,
+      "maxScore": 100,
       "description": "Coding benchmark measuring code erosion, verbosity, and maintainability as AI agents iteratively extend their own software solutions across sequential feature checkpoints.",
       "website": "https://www.scbench.ai/",
       "csvPath": "data/benchmarks/slopcodebench.csv",
@@ -1881,6 +2019,8 @@
         "value": 95,
         "label": "Saturation (95%)"
       },
+      "minScore": 0,
+      "maxScore": 100,
       "description": "Verified 247-task business spreadsheet benchmark evaluating AI agents in Excel and Google Sheets on multi-step financial modeling, template completion, formula debugging, and visualization.",
       "website": "https://spreadsheetbench.github.io/",
       "csvPath": "data/benchmarks/spreadsheetbench-2.csv",
@@ -1906,6 +2046,8 @@
         "value": 95,
         "label": "Saturation (95%)"
       },
+      "minScore": 0,
+      "maxScore": 100,
       "description": "Scale Labs contamination-resistant benchmark of 1,865 complex, multi-file software engineering tasks across public copyleft, commercial proprietary, and held-out repositories.",
       "website": "https://labs.scale.com/leaderboard/swe_bench_pro",
       "csvPath": "data/benchmarks/swe-bench-pro.csv",
@@ -1931,6 +2073,8 @@
         "value": 95,
         "label": "Saturation (95%)"
       },
+      "minScore": 0,
+      "maxScore": 100,
       "description": "Instruction-following benchmark evaluating how accurately and consistently LLMs adhere to complex system-message rules and constraints across single- and multi-turn conversations.",
       "website": "https://arxiv.org/abs/2408.10943",
       "csvPath": "data/benchmarks/sysbench.csv",
@@ -1956,6 +2100,8 @@
         "value": 95,
         "label": "Saturation (95%)"
       },
+      "minScore": 0,
+      "maxScore": 100,
       "description": "Sierra's tau3 banking benchmark (tau-knowledge) testing conversational customer-service agents on multi-turn policy adherence and retrieval across a ~700-document banking knowledge base.",
       "website": "https://taubench.com/",
       "csvPath": "data/benchmarks/tau-cubed-banking-tau-knowledge.csv",
@@ -1981,6 +2127,8 @@
         "value": 95,
         "label": "Saturation (95%)"
       },
+      "minScore": 0,
+      "maxScore": 100,
       "description": "Frontier command-line agent benchmark testing autonomous models inside containerized terminal environments on realistic software engineering, DevOps, security, and data-processing tasks.",
       "website": "https://www.tbench.ai/",
       "csvPath": "data/benchmarks/terminal-bench-4-1.csv",
@@ -1995,7 +2143,7 @@
         "Anthropic",
         "OpenAI"
       ],
-      "lastUpdated": "2026-12-29T18:29:50.898Z"
+      "lastUpdated": "2026-12-29T18:35:03.016Z"
     },
     {
       "name": "Toolathlon / Toolathlon-Verified",
@@ -2011,6 +2159,8 @@
         "value": 95,
         "label": "Saturation (95%)"
       },
+      "minScore": 0,
+      "maxScore": 100,
       "description": "HKUST NLP benchmark (The Tool Decathlon) evaluating long-horizon language agents across 600+ diverse tools embedded in realistic software environments, finalized in its audited Toolathlon-Verified release (2026).",
       "website": "https://github.com/hkust-nlp/Toolathlon",
       "csvPath": "data/benchmarks/toolathlon-toolathlon-verified.csv",
@@ -2036,6 +2186,8 @@
         "value": 844.05,
         "label": "Human baseline ($844.05)"
       },
+      "minScore": null,
+      "maxScore": null,
       "description": "Andon Labs long-horizon business-simulation benchmark where autonomous AI agents manage a simulated vending machine business over a full year and are scored on final bank balance. Human baseline: $844.05.",
       "website": "https://andonlabs.com/evals/vending-bench-2",
       "csvPath": "data/benchmarks/vending-bench-2.csv",
@@ -2051,7 +2203,7 @@
         "SpaceXAI",
         "Meta"
       ],
-      "lastUpdated": "2026-12-29T18:29:50.898Z"
+      "lastUpdated": "2026-12-29T18:35:03.016Z"
     },
     {
       "name": "VSI-Bench",
@@ -2067,6 +2219,8 @@
         "value": 95,
         "label": "Saturation (95%)"
       },
+      "minScore": 0,
+      "maxScore": 100,
       "description": "Visual-Spatial Intelligence benchmark of 5,000+ QA pairs over ~288 indoor 3D-scanned videos testing multimodal LLMs on object distances, room size, object counts, appearance order, and route planning.",
       "website": "https://github.com/vision-x-nyu/thinking-in-space",
       "csvPath": "data/benchmarks/vsi-bench.csv",
@@ -2092,6 +2246,8 @@
         "value": 95,
         "label": "Saturation (95%)"
       },
+      "minScore": 0,
+      "maxScore": 100,
       "description": "Video-based world-model benchmark isolating individual physical laws and constants—object permanence, gravity, friction, viscosity, support relations, and perspective/scale—across simulated and real-world clips.",
       "website": "https://world-bench.github.io/",
       "csvPath": "data/benchmarks/worldbench.csv",
@@ -2117,6 +2273,8 @@
         "value": 95,
         "label": "Saturation (95%)"
       },
+      "minScore": 0,
+      "maxScore": 100,
       "description": "Challenging multimodal visual reasoning benchmark of 100 main questions and 334 subquestions specifically designed to resist shortcuts and remain beyond the capabilities of contemporary VLMs.",
       "website": "https://zerobench.github.io/",
       "csvPath": "data/benchmarks/zerobench.csv",

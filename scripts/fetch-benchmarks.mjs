@@ -677,6 +677,12 @@ function evaluateSaturationStatus(row, points, thresholdCfg, unit) {
   const catalogStatus = row['Status'];
   const catalogSatDate = row['Saturation Date'] || null;
 
+  // Known score bounds (default 0..100 for bounded % and Index benchmarks; null for unbounded e.g. USD)
+  const defaultMinScore = unit === '%' || unit === 'Index' ? 0 : null;
+  const defaultMaxScore = unit === '%' || unit === 'Index' ? 100 : null;
+  const minScore = cfg.minScore !== undefined ? cfg.minScore : defaultMinScore;
+  const maxScore = cfg.maxScore !== undefined ? cfg.maxScore : defaultMaxScore;
+
   // Helper to find the earliest date a tracked model matched or exceeded a score threshold
   const findFirstDateAtOrAbove = (target) => {
     const sorted = [...points].sort((a, b) => a.date.localeCompare(b.date));
@@ -684,7 +690,7 @@ function evaluateSaturationStatus(row, points, thresholdCfg, unit) {
     return hit ? hit.date : null;
   };
 
-  // Priority 2: Human baseline score
+  // Priority 1: Human baseline score
   if (typeof cfg.humanBaseline === 'number' && Number.isFinite(cfg.humanBaseline)) {
     const formatted = formatThresholdValue(cfg.humanBaseline, unit);
     const thresholdLine = {
@@ -702,6 +708,8 @@ function evaluateSaturationStatus(row, points, thresholdCfg, unit) {
         saturationCriterion: 'human-baseline',
         thresholdLine,
         thresholdNote,
+        minScore,
+        maxScore,
       };
     }
     return {
@@ -710,10 +718,12 @@ function evaluateSaturationStatus(row, points, thresholdCfg, unit) {
       saturationCriterion: 'human-baseline',
       thresholdLine,
       thresholdNote,
+      minScore,
+      maxScore,
     };
   }
 
-  // Priority 3: Published/known/estimated saturation score
+  // Priority 2: Published/known/estimated saturation score
   if (typeof cfg.estimatedSaturation === 'number' && Number.isFinite(cfg.estimatedSaturation)) {
     const formatted = formatThresholdValue(cfg.estimatedSaturation, unit);
     const thresholdLine = {
@@ -731,6 +741,8 @@ function evaluateSaturationStatus(row, points, thresholdCfg, unit) {
         saturationCriterion: 'estimated-saturation',
         thresholdLine,
         thresholdNote,
+        minScore,
+        maxScore,
       };
     }
     return {
@@ -739,13 +751,12 @@ function evaluateSaturationStatus(row, points, thresholdCfg, unit) {
       saturationCriterion: 'estimated-saturation',
       thresholdLine,
       thresholdNote,
+      minScore,
+      maxScore,
     };
   }
 
-  // Priority 4: 95% of maximum possible score
-  const defaultMaxScore = unit === '%' || unit === 'Index' ? 100 : null;
-  const maxScore = cfg.maxScore !== undefined ? cfg.maxScore : defaultMaxScore;
-
+  // Priority 3: 95% of maximum possible score
   if (typeof maxScore === 'number' && Number.isFinite(maxScore)) {
     const threshold95 = Number((maxScore * 0.95).toFixed(2));
     const formatted = formatThresholdValue(threshold95, unit);
@@ -763,6 +774,8 @@ function evaluateSaturationStatus(row, points, thresholdCfg, unit) {
         saturationCriterion: 'max-score-95',
         thresholdLine,
         thresholdNote: null,
+        minScore,
+        maxScore,
       };
     }
 
@@ -772,6 +785,8 @@ function evaluateSaturationStatus(row, points, thresholdCfg, unit) {
       saturationCriterion: 'max-score-95',
       thresholdLine,
       thresholdNote: null,
+      minScore,
+      maxScore,
     };
   }
 
@@ -781,6 +796,8 @@ function evaluateSaturationStatus(row, points, thresholdCfg, unit) {
     saturationCriterion: 'catalog-default',
     thresholdLine: null,
     thresholdNote: null,
+    minScore,
+    maxScore,
   };
 }
 
@@ -945,6 +962,8 @@ async function main() {
       saturationDate: evalResult.saturationDate,
       saturationCriterion: evalResult.saturationCriterion,
       thresholdLine: evalResult.thresholdLine,
+      minScore: evalResult.minScore,
+      maxScore: evalResult.maxScore,
       description: fullDescription,
       website: row['Website'],
       csvPath: `data/benchmarks/${csvFilename}`,

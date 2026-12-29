@@ -129,6 +129,8 @@ export function BenchmarkCard({
             activeLabs={activeLabs}
             saturationDate={benchmark.saturationDate}
             thresholdLine={benchmark.thresholdLine}
+            minScore={benchmark.minScore}
+            maxScore={benchmark.maxScore}
           />
         )}
       </div>
