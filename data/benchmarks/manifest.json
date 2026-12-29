@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-28T16:11:29.225Z",
+  "generatedAt": "2026-12-29T17:41:24.036Z",
   "trackedLabs": [
     "OpenAI",
     "Anthropic",
@@ -8,35 +8,17 @@
     "SpaceXAI"
   ],
   "attribution": {
-    "epochAi": "Benchmark evaluation scores sourced from Epoch AI (https://epoch.ai/benchmarks/use-this-data) under CC-BY 4.0."
+    "epochAi": "Benchmark evaluation scores sourced from Epoch AI (https://epoch.ai/benchmarks/use-this-data) under CC-BY 4.0.",
+    "artificialAnalysis": "Artificial Analysis benchmark evaluations sourced via Artificial Analysis API v2 (https://artificialanalysis.ai/)."
   },
   "summary": {
-    "totalBenchmarks": 96,
-    "saturatedCount": 49,
-    "unsaturatedCount": 47,
+    "totalBenchmarks": 93,
+    "saturatedCount": 48,
+    "unsaturatedCount": 45,
     "benchmarksWithData": 34,
     "totalDataPoints": 1081
   },
   "benchmarks": [
-    {
-      "name": "AA-Omniscience v1.1 Non-Hallucination Rate",
-      "slug": "aa-omniscience-v1-1-non-hallucination-rate",
-      "status": "Saturated",
-      "category": "Factuality & Hallucination",
-      "creator": "Artificial Analysis",
-      "releaseDate": "2026-10",
-      "saturationDate": "~2026-11",
-      "description": "The hallucination-avoidance sub-metric of Artificial Analysis's AA-Omniscience v1.1 benchmark, measuring how reliably models abstain rather than fabricate answers when uncertain across economically relevant domains.",
-      "website": "https://artificialanalysis.ai/evaluations/omniscience",
-      "csvPath": "data/benchmarks/aa-omniscience-v1-1-non-hallucination-rate.csv",
-      "unit": "%",
-      "dataAvailable": false,
-      "dataSource": null,
-      "pointCount": 0,
-      "frontierPointCount": 0,
-      "labsPresent": [],
-      "lastUpdated": null
-    },
     {
       "name": "AI2D",
       "slug": "ai2d",
@@ -117,7 +99,7 @@
         "Meta",
         "SpaceXAI"
       ],
-      "lastUpdated": "2026-12-28T16:11:29.225Z"
+      "lastUpdated": "2026-12-29T17:41:24.036Z"
     },
     {
       "name": "ARC-AGI-2",
@@ -142,7 +124,7 @@
         "Meta",
         "SpaceXAI"
       ],
-      "lastUpdated": "2026-12-28T16:11:29.225Z"
+      "lastUpdated": "2026-12-29T17:41:24.036Z"
     },
     {
       "name": "ARC-Challenge",
@@ -166,7 +148,7 @@
         "Meta",
         "Anthropic"
       ],
-      "lastUpdated": "2026-12-28T16:11:29.225Z"
+      "lastUpdated": "2026-12-29T17:41:24.036Z"
     },
     {
       "name": "BIG-Bench Hard (BBH)",
@@ -189,7 +171,7 @@
         "OpenAI",
         "Google DeepMind"
       ],
-      "lastUpdated": "2026-12-28T16:11:29.225Z"
+      "lastUpdated": "2026-12-29T17:41:24.036Z"
     },
     {
       "name": "BoolQ",
@@ -212,7 +194,7 @@
         "Google DeepMind",
         "Meta"
       ],
-      "lastUpdated": "2026-12-28T16:11:29.225Z"
+      "lastUpdated": "2026-12-29T17:41:24.036Z"
     },
     {
       "name": "BrowseComp",
@@ -370,7 +352,7 @@
         "SpaceXAI",
         "Meta"
       ],
-      "lastUpdated": "2026-12-28T16:11:29.225Z"
+      "lastUpdated": "2026-12-29T17:41:24.036Z"
     },
     {
       "name": "GLUE",
@@ -414,7 +396,7 @@
         "Google DeepMind",
         "SpaceXAI"
       ],
-      "lastUpdated": "2026-12-28T16:11:29.225Z"
+      "lastUpdated": "2026-12-29T17:41:24.036Z"
     },
     {
       "name": "GraphWalks BFS 256K-1M",
@@ -457,7 +439,7 @@
         "Meta",
         "Anthropic"
       ],
-      "lastUpdated": "2026-12-28T16:11:29.225Z"
+      "lastUpdated": "2026-12-29T17:41:24.036Z"
     },
     {
       "name": "HellaSwag",
@@ -480,7 +462,7 @@
         "Google DeepMind",
         "Meta"
       ],
-      "lastUpdated": "2026-12-28T16:11:29.225Z"
+      "lastUpdated": "2026-12-29T17:41:24.036Z"
     },
     {
       "name": "HumanEval",
@@ -562,7 +544,7 @@
         "Google DeepMind",
         "SpaceXAI"
       ],
-      "lastUpdated": "2026-12-28T16:11:29.225Z"
+      "lastUpdated": "2026-12-29T17:41:24.036Z"
     },
     {
       "name": "MedQA (USMLE)",
@@ -624,7 +606,7 @@
         "Meta",
         "Anthropic"
       ],
-      "lastUpdated": "2026-12-28T16:11:29.225Z"
+      "lastUpdated": "2026-12-29T17:41:24.036Z"
     },
     {
       "name": "MMLU-Pro",
@@ -704,7 +686,7 @@
         "Google DeepMind",
         "Meta"
       ],
-      "lastUpdated": "2026-12-28T16:11:29.225Z"
+      "lastUpdated": "2026-12-29T17:41:24.036Z"
     },
     {
       "name": "PIQA",
@@ -727,7 +709,7 @@
         "Google DeepMind",
         "Meta"
       ],
-      "lastUpdated": "2026-12-28T16:11:29.225Z"
+      "lastUpdated": "2026-12-29T17:41:24.036Z"
     },
     {
       "name": "ProofBench",
@@ -752,7 +734,7 @@
         "SpaceXAI",
         "Meta"
       ],
-      "lastUpdated": "2026-12-28T16:11:29.225Z"
+      "lastUpdated": "2026-12-29T17:41:24.036Z"
     },
     {
       "name": "ScienceQA",
@@ -776,7 +758,7 @@
         "Google DeepMind",
         "Anthropic"
       ],
-      "lastUpdated": "2026-12-28T16:11:29.225Z"
+      "lastUpdated": "2026-12-29T17:41:24.036Z"
     },
     {
       "name": "SimpleBench",
@@ -801,7 +783,7 @@
         "Google DeepMind",
         "SpaceXAI"
       ],
-      "lastUpdated": "2026-12-28T16:11:29.225Z"
+      "lastUpdated": "2026-12-29T17:41:24.036Z"
     },
     {
       "name": "SimpleQA",
@@ -845,7 +827,7 @@
         "SpaceXAI",
         "Meta"
       ],
-      "lastUpdated": "2026-12-28T16:11:29.225Z"
+      "lastUpdated": "2026-12-29T17:41:24.036Z"
     },
     {
       "name": "SQuAD 1.1",
@@ -904,7 +886,7 @@
       "labsPresent": [
         "OpenAI"
       ],
-      "lastUpdated": "2026-12-28T16:11:29.225Z"
+      "lastUpdated": "2026-12-29T17:41:24.036Z"
     },
     {
       "name": "SWE-bench Pro V2 Full",
@@ -946,7 +928,7 @@
         "Anthropic",
         "Google DeepMind"
       ],
-      "lastUpdated": "2026-12-28T16:11:29.225Z"
+      "lastUpdated": "2026-12-29T17:41:24.036Z"
     },
     {
       "name": "Switchboard (NIST 2000)",
@@ -1008,7 +990,7 @@
         "Meta",
         "Anthropic"
       ],
-      "lastUpdated": "2026-12-28T16:11:29.225Z"
+      "lastUpdated": "2026-12-29T17:41:24.036Z"
     },
     {
       "name": "VQA / VQA v2",
@@ -1051,7 +1033,7 @@
         "Meta",
         "Anthropic"
       ],
-      "lastUpdated": "2026-12-28T16:11:29.225Z"
+      "lastUpdated": "2026-12-29T17:41:24.036Z"
     },
     {
       "name": "2026 BEHAVIOR Challenge (BEHAVIOR-1K)",
@@ -1064,82 +1046,6 @@
       "description": "Stanford embodied-AI competition built on BEHAVIOR-1K testing robots on 100 full-length, long-horizon household manipulation and navigation tasks in realistic house-scale simulations.",
       "website": "https://behavior.stanford.edu/challenge/index.html",
       "csvPath": "data/benchmarks/2026-behavior-challenge-behavior-1k.csv",
-      "unit": "%",
-      "dataAvailable": false,
-      "dataSource": null,
-      "pointCount": 0,
-      "frontierPointCount": 0,
-      "labsPresent": [],
-      "lastUpdated": null
-    },
-    {
-      "name": "AA ITBench (IBM Research / AA)",
-      "slug": "aa-itbench-ibm-research-aa",
-      "status": "Unsaturated",
-      "category": "Agents & Tool Use",
-      "creator": "IBM Research & Artificial Analysis",
-      "releaseDate": "2026-05-27",
-      "saturationDate": null,
-      "description": "Artificial Analysis and IBM Research benchmark evaluating AI agents on realistic enterprise Site Reliability Engineering (SRE) and IT operations incident-resolution workflows.",
-      "website": "https://artificialanalysis.ai/evaluations/itbench-aa",
-      "csvPath": "data/benchmarks/aa-itbench-ibm-research-aa.csv",
-      "unit": "%",
-      "dataAvailable": false,
-      "dataSource": null,
-      "pointCount": 0,
-      "frontierPointCount": 0,
-      "labsPresent": [],
-      "lastUpdated": null
-    },
-    {
-      "name": "AA-Briefcase v1.1",
-      "slug": "aa-briefcase-v1-1",
-      "status": "Unsaturated",
-      "category": "Knowledge Work & Business Automation",
-      "creator": "Artificial Analysis",
-      "releaseDate": "2026-06-18",
-      "saturationDate": null,
-      "description": "Artificial Analysis private agentic knowledge-work benchmark evaluating models on multi-week business projects across messy emails, Slack threads, and data exports to produce memos, decks, and spreadsheets.",
-      "website": "https://artificialanalysis.ai/evaluations/aa-briefcase",
-      "csvPath": "data/benchmarks/aa-briefcase-v1-1.csv",
-      "unit": "%",
-      "dataAvailable": false,
-      "dataSource": null,
-      "pointCount": 0,
-      "frontierPointCount": 0,
-      "labsPresent": [],
-      "lastUpdated": null
-    },
-    {
-      "name": "AA-LCR v1.1 (Long Context Reasoning)",
-      "slug": "aa-lcr-v1-1-long-context-reasoning",
-      "status": "Unsaturated",
-      "category": "Long-Context Reasoning",
-      "creator": "Artificial Analysis",
-      "releaseDate": "2025-08",
-      "saturationDate": null,
-      "description": "Artificial Analysis benchmark of 100 multi-document, multi-step reasoning questions over 10k-100k token document sets spanning legal, financial, academic, and policy materials.",
-      "website": "https://artificialanalysis.ai/evaluations/artificial-analysis-long-context-reasoning",
-      "csvPath": "data/benchmarks/aa-lcr-v1-1-long-context-reasoning.csv",
-      "unit": "%",
-      "dataAvailable": false,
-      "dataSource": null,
-      "pointCount": 0,
-      "frontierPointCount": 0,
-      "labsPresent": [],
-      "lastUpdated": null
-    },
-    {
-      "name": "AA-Omniscience v1.1",
-      "slug": "aa-omniscience-v1-1",
-      "status": "Unsaturated",
-      "category": "Factuality & Hallucination",
-      "creator": "Artificial Analysis",
-      "releaseDate": "2026-10",
-      "saturationDate": null,
-      "description": "Artificial Analysis factual knowledge and hallucination benchmark (v1.0 Nov 2025; v1.1 Oct 2026) scoring models from -100 to +100 by rewarding accurate answers, penalizing hallucinations, and allowing abstention across professional domains.",
-      "website": "https://artificialanalysis.ai/evaluations/omniscience",
-      "csvPath": "data/benchmarks/aa-omniscience-v1-1.csv",
       "unit": "%",
       "dataAvailable": false,
       "dataSource": null,
@@ -1179,6 +1085,63 @@
       "website": "https://arcprize.org/arc-agi/3",
       "csvPath": "data/benchmarks/arc-agi-3.csv",
       "unit": "%",
+      "dataAvailable": false,
+      "dataSource": null,
+      "pointCount": 0,
+      "frontierPointCount": 0,
+      "labsPresent": [],
+      "lastUpdated": null
+    },
+    {
+      "name": "Artificial Analysis Agentic Index",
+      "slug": "artificial-analysis-agentic-index",
+      "status": "Unsaturated",
+      "category": "Agents & Tool Use",
+      "creator": "Artificial Analysis",
+      "releaseDate": "2025-10",
+      "saturationDate": null,
+      "description": "Artificial Analysis composite index measuring frontier AI models' autonomous agentic capabilities across multi-step tool use, planning, and long-horizon task execution.",
+      "website": "https://artificialanalysis.ai/evaluations/artificial-analysis-agentic-index",
+      "csvPath": "data/benchmarks/artificial-analysis-agentic-index.csv",
+      "unit": "Index",
+      "dataAvailable": false,
+      "dataSource": null,
+      "pointCount": 0,
+      "frontierPointCount": 0,
+      "labsPresent": [],
+      "lastUpdated": null
+    },
+    {
+      "name": "Artificial Analysis Coding Index",
+      "slug": "artificial-analysis-coding-index",
+      "status": "Unsaturated",
+      "category": "Software Engineering & Coding",
+      "creator": "Artificial Analysis",
+      "releaseDate": "2024-07",
+      "saturationDate": null,
+      "description": "Artificial Analysis composite index aggregating coding and software engineering benchmark performance across frontier language models.",
+      "website": "https://artificialanalysis.ai/evaluations/artificial-analysis-coding-index",
+      "csvPath": "data/benchmarks/artificial-analysis-coding-index.csv",
+      "unit": "Index",
+      "dataAvailable": false,
+      "dataSource": null,
+      "pointCount": 0,
+      "frontierPointCount": 0,
+      "labsPresent": [],
+      "lastUpdated": null
+    },
+    {
+      "name": "Artificial Analysis Intelligence Index",
+      "slug": "artificial-analysis-intelligence-index",
+      "status": "Unsaturated",
+      "category": "General Knowledge & NLU",
+      "creator": "Artificial Analysis",
+      "releaseDate": "2024-07",
+      "saturationDate": null,
+      "description": "Artificial Analysis flagship composite index summarizing overall frontier AI model capability across reasoning, knowledge, mathematics, coding, and agentic evaluations.",
+      "website": "https://artificialanalysis.ai/evaluations/artificial-analysis-intelligence-index",
+      "csvPath": "data/benchmarks/artificial-analysis-intelligence-index.csv",
+      "unit": "Index",
       "dataAvailable": false,
       "dataSource": null,
       "pointCount": 0,
@@ -1304,7 +1267,7 @@
         "Google DeepMind",
         "SpaceXAI"
       ],
-      "lastUpdated": "2026-12-28T16:11:29.225Z"
+      "lastUpdated": "2026-12-29T17:41:24.036Z"
     },
     {
       "name": "DeepSWE",
@@ -1329,7 +1292,7 @@
         "SpaceXAI",
         "Meta"
       ],
-      "lastUpdated": "2026-12-28T16:11:29.225Z"
+      "lastUpdated": "2026-12-29T17:41:24.036Z"
     },
     {
       "name": "DesignArena (Builder)",
@@ -1372,7 +1335,7 @@
         "OpenAI",
         "Google DeepMind"
       ],
-      "lastUpdated": "2026-12-28T16:11:29.225Z"
+      "lastUpdated": "2026-12-29T17:41:24.036Z"
     },
     {
       "name": "EQ-Bench Creative Writing v3",
@@ -1434,7 +1397,7 @@
         "Google DeepMind",
         "SpaceXAI"
       ],
-      "lastUpdated": "2026-12-28T16:11:29.225Z"
+      "lastUpdated": "2026-12-29T17:41:24.036Z"
     },
     {
       "name": "GDPval-AA v2.1",
@@ -1458,7 +1421,7 @@
         "SpaceXAI",
         "Anthropic"
       ],
-      "lastUpdated": "2026-12-28T16:11:29.225Z"
+      "lastUpdated": "2026-12-29T17:41:24.036Z"
     },
     {
       "name": "Humanity's Last Exam (HLE)",
@@ -1482,7 +1445,7 @@
         "OpenAI",
         "Meta"
       ],
-      "lastUpdated": "2026-12-28T16:11:29.225Z"
+      "lastUpdated": "2026-12-29T17:41:24.036Z"
     },
     {
       "name": "Humanity's Last Exam Diamond",
@@ -1545,7 +1508,7 @@
         "SpaceXAI",
         "Meta"
       ],
-      "lastUpdated": "2026-12-28T16:11:29.225Z"
+      "lastUpdated": "2026-12-29T17:41:24.036Z"
     },
     {
       "name": "LongBench v2",
@@ -1605,7 +1568,7 @@
         "Google DeepMind",
         "Anthropic"
       ],
-      "lastUpdated": "2026-12-28T16:11:29.225Z"
+      "lastUpdated": "2026-12-29T17:41:24.036Z"
     },
     {
       "name": "MLE-bench (Full 75 Kaggle Tasks)",
@@ -1703,7 +1666,7 @@
         "Anthropic",
         "OpenAI"
       ],
-      "lastUpdated": "2026-12-28T16:11:29.225Z"
+      "lastUpdated": "2026-12-29T17:41:24.036Z"
     },
     {
       "name": "ProgramBench",
@@ -1745,7 +1708,7 @@
         "OpenAI",
         "Anthropic"
       ],
-      "lastUpdated": "2026-12-28T16:11:29.225Z"
+      "lastUpdated": "2026-12-29T17:41:24.036Z"
     },
     {
       "name": "SciCode",
@@ -1770,7 +1733,7 @@
         "Google DeepMind",
         "SpaceXAI"
       ],
-      "lastUpdated": "2026-12-28T16:11:29.225Z"
+      "lastUpdated": "2026-12-29T17:41:24.036Z"
     },
     {
       "name": "SlopCodeBench",
@@ -1889,26 +1852,7 @@
         "Anthropic",
         "OpenAI"
       ],
-      "lastUpdated": "2026-12-28T16:11:29.225Z"
-    },
-    {
-      "name": "Terminal-Bench Hard (AA)",
-      "slug": "terminal-bench-hard-aa",
-      "status": "Unsaturated",
-      "category": "Agents & Tool Use",
-      "creator": "Artificial Analysis (derived from Terminal-Bench)",
-      "releaseDate": "2025",
-      "saturationDate": null,
-      "description": "Artificial Analysis's curated harder subset of Terminal-Bench evaluating frontier agentic coding, system administration, and CLI troubleshooting capabilities.",
-      "website": "https://artificialanalysis.ai/evaluations/terminalbench-hard",
-      "csvPath": "data/benchmarks/terminal-bench-hard-aa.csv",
-      "unit": "%",
-      "dataAvailable": false,
-      "dataSource": null,
-      "pointCount": 0,
-      "frontierPointCount": 0,
-      "labsPresent": [],
-      "lastUpdated": null
+      "lastUpdated": "2026-12-29T17:41:24.036Z"
     },
     {
       "name": "Toolathlon / Toolathlon-Verified",
@@ -1952,7 +1896,7 @@
         "SpaceXAI",
         "Meta"
       ],
-      "lastUpdated": "2026-12-28T16:11:29.225Z"
+      "lastUpdated": "2026-12-29T17:41:24.036Z"
     },
     {
       "name": "VSI-Bench",
