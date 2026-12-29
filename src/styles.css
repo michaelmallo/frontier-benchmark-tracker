@@ -449,17 +449,6 @@ code {
   clip-path: polygon(50% 0%, 100% 38%, 82% 100%, 18% 100%, 0% 38%);
 }
 
-.data-toggle {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-  font-size: 0.86rem;
-  font-weight: 500;
-  color: var(--text-primary);
-  cursor: pointer;
-  margin-inline-start: auto;
-}
-
 /* Main Workspace Grid */
 .workspace-layout {
   flex: 1;
@@ -505,10 +494,6 @@ code {
 
   .collapsible-filters.is-open {
     display: block;
-  }
-
-  .data-toggle {
-    margin-inline-start: 0;
   }
 
   .benchmark-card {

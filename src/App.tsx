@@ -46,7 +46,6 @@ export function App() {
 
   const [searchQuery, setSearchQuery] = useState('');
   const [statusFilter, setStatusFilter] = useState<StatusFilter>('All');
-  const [onlyWithData, setOnlyWithData] = useState(false);
   const [selectedCategory, setSelectedCategory] = useState<string>('All');
   const [activeLabs, setActiveLabs] = useState<Set<LabName>>(
     () => new Set(LABS.map((l) => l.id))
@@ -56,7 +55,6 @@ export function App() {
 
   const activeFilterCount =
     (statusFilter !== 'All' ? 1 : 0) +
-    (onlyWithData ? 1 : 0) +
     (activeLabs.size < LABS.length ? 1 : 0);
 
   useEffect(() => {
@@ -144,7 +142,6 @@ export function App() {
 
     const filtered = manifest.benchmarks.filter((b) => {
       if (statusFilter !== 'All' && b.status !== statusFilter) return false;
-      if (onlyWithData && !b.dataAvailable) return false;
       if (selectedCategory !== 'All' && b.category !== selectedCategory) return false;
       if (q) {
         const hay = `${b.name} ${b.description} ${b.creator} ${b.category}`.toLowerCase();
@@ -174,7 +171,7 @@ export function App() {
           return a.name.localeCompare(b.name);
         }),
       }));
-  }, [manifest, categories, searchQuery, statusFilter, onlyWithData, selectedCategory]);
+  }, [manifest, categories, searchQuery, statusFilter, selectedCategory]);
 
   const visibleCount = useMemo(
     () => filteredGrouped.reduce((acc, g) => acc + g.items.length, 0),
@@ -341,15 +338,6 @@ export function App() {
                 </button>
               ))}
             </div>
-
-            <label className="data-toggle">
-              <input
-                type="checkbox"
-                checked={onlyWithData}
-                onChange={(e) => setOnlyWithData(e.target.checked)}
-              />
-              <span>Plots with data only</span>
-            </label>
           </div>
 
           <div className="lab-legend-row" role="group" aria-label="Filter tracked frontier labs">
@@ -413,7 +401,7 @@ export function App() {
           ) : filteredGrouped.length === 0 ? (
             <div className="empty-state">
               <h2>No benchmarks match your filters</h2>
-              <p>Try clearing the search query or turning off "Plots with data only".</p>
+              <p>Try clearing the search query or adjusting the status and domain filters.</p>
             </div>
           ) : (
             <>
