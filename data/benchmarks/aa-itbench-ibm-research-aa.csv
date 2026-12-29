@@ -1,12 +1,13 @@
 date,lab,model_name,score,unit,is_frontier,source_url,retrieved_at
+2026-02-17,Anthropic,Claude Sonnet 4.6 (max),39.8,%,true,https://artificialanalysis.ai/evaluations/itbench-aa,2026-12-29T22:04:36.098Z
 2026-04-02,Google DeepMind,Gemma 4 31B,37.3,%,true,https://benchlm.ai/benchmarks/aaitbench,2026-12-29T20:56:38.172Z
 2026-04-16,Anthropic,Claude Opus 4.7,46.7,%,true,https://benchlm.ai/benchmarks/aaitbench,2026-12-29T19:15:05.882Z
-2026-04-23,OpenAI,GPT-5.5,45.8,%,true,https://benchlm.ai/benchmarks/aaitbench,2026-12-29T19:15:05.882Z
-2026-05-19,Google DeepMind,Gemini 3.5 Flash,40.3,%,true,https://benchlm.ai/benchmarks/aaitbench,2026-12-29T19:15:05.882Z
+2026-04-23,OpenAI,GPT-5.5 (xhigh),45.81,%,true,https://artificialanalysis.ai/evaluations/itbench-aa,2026-12-29T22:04:36.098Z
+2026-05-19,Google DeepMind,Gemini 3.5 Flash (high),40.35,%,true,https://artificialanalysis.ai/evaluations/itbench-aa,2026-12-29T22:04:36.098Z
 2026-07-09,OpenAI,GPT-5.6 Sol,56.2,%,true,https://benchlm.ai/benchmarks/aaitbench,2026-12-29T19:15:05.882Z
-2026-09-01,Anthropic,Claude Fable 5.1,49.5,%,true,https://benchlm.ai/benchmarks/aaitbench,2026-12-29T19:15:05.882Z
-2026-09-02,Google DeepMind,Gemini 3.8 Flash,52.5,%,true,https://benchlm.ai/benchmarks/aaitbench,2026-12-29T19:15:05.882Z
+2026-09-01,Anthropic,Claude Fable 5.1 (max),49.53,%,true,https://artificialanalysis.ai/evaluations/itbench-aa,2026-12-29T22:04:36.098Z
+2026-09-02,Google DeepMind,Gemini 3.8 Flash (high),52.54,%,true,https://artificialanalysis.ai/evaluations/itbench-aa,2026-12-29T22:04:36.098Z
 2026-09-03,OpenAI,GPT-6 Astra,48.6,%,false,https://benchlm.ai/benchmarks/aaitbench,2026-12-29T19:15:05.882Z
 2026-09-21,SpaceXAI,Grok 4.7,42.1,%,true,https://benchlm.ai/benchmarks/aaitbench,2026-12-29T19:15:05.882Z
-2026-09-22,Anthropic,Claude Opus 5.5,38.2,%,false,https://benchlm.ai/benchmarks/aaitbench,2026-12-29T19:15:05.882Z
-2026-09-22,OpenAI,GPT-6 Sol,49.4,%,false,https://benchlm.ai/benchmarks/aaitbench,2026-12-29T19:15:05.882Z
+2026-09-22,Anthropic,Claude Opus 5.5 (max),38.23,%,false,https://artificialanalysis.ai/evaluations/itbench-aa,2026-12-29T22:04:36.098Z
+2026-09-22,OpenAI,GPT-6 Sol (max),49.44,%,false,https://artificialanalysis.ai/evaluations/itbench-aa,2026-12-29T22:04:36.098Z

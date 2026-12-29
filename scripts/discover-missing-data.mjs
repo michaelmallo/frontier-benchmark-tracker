@@ -712,6 +712,87 @@ async function scrapeValsAiMmluPro() {
 }
 
 /**
+ * Artificial Analysis ITBench leaderboard: https://artificialanalysis.ai/evaluations/itbench-aa
+ * Extracts the embedded `initialModels` JSON array from the Next.js RSC payload.
+ */
+async function scrapeAAItBench() {
+  const pageUrl = 'https://artificialanalysis.ai/evaluations/itbench-aa';
+  const res = await fetch(pageUrl, {
+    headers: { 'User-Agent': 'frontier-benchmark-tracker/0.1 (+https://github.com)' },
+    cache: 'no-store',
+  });
+  if (!res.ok) throw new Error(`AA ITBench HTTP ${res.status}`);
+  const html = await res.text();
+  const norm = html.replace(/\\"/g, '"');
+  const marker = '"initialModels":[';
+  const idx = norm.indexOf(marker);
+  if (idx < 0) return [];
+
+  const start = idx + '"initialModels":'.length;
+  let depth = 0;
+  let inStr = false;
+  let esc = false;
+  let end = -1;
+  for (let i = start; i < norm.length; i++) {
+    const ch = norm[i];
+    if (esc) {
+      esc = false;
+      continue;
+    }
+    if (ch === '\\') {
+      esc = true;
+      continue;
+    }
+    if (ch === '"') {
+      inStr = !inStr;
+      continue;
+    }
+    if (inStr) continue;
+    if (ch === '[' || ch === '{') depth++;
+    else if (ch === ']' || ch === '}') {
+      depth--;
+      if (depth === 0) {
+        end = i + 1;
+        break;
+      }
+    }
+  }
+  if (end < 0) return [];
+
+  let models;
+  try {
+    models = JSON.parse(norm.slice(start, end));
+  } catch {
+    return [];
+  }
+  if (!Array.isArray(models)) return [];
+
+  const rows = [];
+  for (const m of models) {
+    const rawScore = Number(m?.score);
+    if (!Number.isFinite(rawScore)) continue;
+    const score = rawScore <= 1.01 ? Number((rawScore * 100).toFixed(2)) : Number(rawScore.toFixed(2));
+    if (score < 0 || score > 100) continue;
+
+    const creatorName = String(m?.creator?.name || m?.creator?.slug || '').trim();
+    const modelName = String(m?.shortName || m?.name || '').trim();
+    if (!modelName) continue;
+    const creator = normalizeLab(creatorName) || normalizeLab(modelName);
+    if (!creator) continue;
+
+    rows.push({
+      model: modelName,
+      slug: String(m?.slug || '').trim(),
+      creator,
+      score,
+      date: normalizeDate(m?.releaseDate),
+      sourceUrl: pageUrl,
+    });
+  }
+  return rows;
+}
+
+/**
  * BenchLeader GDPval-AA v2.1 leaderboard: https://www.benchleader.com/benchmarks/aa_gdpval
  * Extracts all model configurations from the Next.js RSC payload (`self.__next_f`).
  */
@@ -813,6 +894,11 @@ const CUSTOM_BENCHMARK_SOURCES = {
   'GDPval-AA v2.1': {
     label: 'benchleader:aa_gdpval',
     fetchRows: scrapeBenchLeaderGdpval,
+    replaceExisting: false,
+  },
+  'AA ITBench (IBM Research / AA)': {
+    label: 'artificialanalysis.ai/evaluations/itbench-aa',
+    fetchRows: scrapeAAItBench,
     replaceExisting: false,
   },
 };
