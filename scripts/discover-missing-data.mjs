@@ -45,7 +45,6 @@ const BENCHLM_SLUG_HINTS = {
   ERQA: ['erqa'],
   'GDPval-AA v2.1': ['gdpvalaa'],
   'GraphWalks BFS 256K-1M': ['graphwalks-bfs-256k-1m', 'graphwalks-bfs-128k'],
-  HumanEval: ['humaneval', 'human-eval'],
   "Humanity's Last Exam Diamond": ['hle-diamond', 'scale-hle-diamond'],
   'MCP Atlas': ['scale-mcp-atlas', 'mcp-atlas'],
   MindCube: ['mindcube'],
