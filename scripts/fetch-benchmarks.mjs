@@ -181,13 +181,6 @@ const EPOCH_BENCHMARK_MAP = {
     scaleMode: 'percent',
     sourceUrl: 'https://www.tbench.ai/',
   },
-  'Vending-Bench 2': {
-    file: 'vending_bench_2_external.csv',
-    scoreColumns: ['Score'],
-    unit: 'USD',
-    scaleMode: 'raw',
-    sourceUrl: 'https://andonlabs.com/evals/vending-bench-2',
-  },
 };
 
 /**

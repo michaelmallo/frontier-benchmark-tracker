@@ -39,11 +39,6 @@
     "humanBaseline": 84,
     "humanBaselineSource": "Terminal-Bench 4.1 human baseline"
   },
-  "Vending-Bench 2": {
-    "humanBaseline": 844.05,
-    "humanBaselineSource": "Andon Labs human baseline final balance",
-    "maxScore": null
-  },
   "FrontierMath v2 Tiers 1-4": {
     "estimatedSaturation": 95,
     "estimatedSaturationSource": "Epoch AI estimated ceiling"
