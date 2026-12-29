@@ -500,14 +500,28 @@ async function scrapeSpreadsheetBench2() {
   if (!Array.isArray(data)) return [];
   return data
     .filter((e) => typeof e?.score === 'number' && Number.isFinite(e.score))
-    .map((e) => ({
-      model: String(e.model || '').trim(),
-      slug: '',
-      creator: String(e.organization || e.model || '').trim(),
-      score: e.score,
-      date: normalizeDate(e.date),
-      sourceUrl,
-    }));
+    .map((e) => {
+      const rawModel = String(e.model || '').trim();
+      const org = String(e.organization || '').trim();
+      const model =
+        /anthropic/i.test(org) && /^(?:fable|opus|sonnet|haiku)\b/i.test(rawModel)
+          ? `Claude ${rawModel}`
+          : rawModel;
+      // Prefer exact YYYY-MM-DD model release_date; otherwise leave null so resolveModelDate
+      // resolves the exact release date from known model metadata instead of using the eval date.
+      const releaseRaw = String(e.release_date || '').trim();
+      const exactReleaseDate = /^\d{4}-\d{2}-\d{2}$/.test(releaseRaw)
+        ? normalizeDate(releaseRaw)
+        : null;
+      return {
+        model,
+        slug: '',
+        creator: org || model,
+        score: e.score,
+        date: exactReleaseDate,
+        sourceUrl,
+      };
+    });
 }
 
 async function scrapeClockBench() {
