@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-29T17:41:24.036Z",
+  "generatedAt": "2026-12-29T17:55:17.934Z",
   "trackedLabs": [
     "OpenAI",
     "Anthropic",
@@ -15,8 +15,8 @@
     "totalBenchmarks": 93,
     "saturatedCount": 48,
     "unsaturatedCount": 45,
-    "benchmarksWithData": 34,
-    "totalDataPoints": 1081
+    "benchmarksWithData": 35,
+    "totalDataPoints": 1099
   },
   "benchmarks": [
     {
@@ -99,7 +99,7 @@
         "Meta",
         "SpaceXAI"
       ],
-      "lastUpdated": "2026-12-29T17:41:24.036Z"
+      "lastUpdated": "2026-12-29T17:55:17.934Z"
     },
     {
       "name": "ARC-AGI-2",
@@ -124,7 +124,7 @@
         "Meta",
         "SpaceXAI"
       ],
-      "lastUpdated": "2026-12-29T17:41:24.036Z"
+      "lastUpdated": "2026-12-29T17:55:17.934Z"
     },
     {
       "name": "ARC-Challenge",
@@ -148,7 +148,7 @@
         "Meta",
         "Anthropic"
       ],
-      "lastUpdated": "2026-12-29T17:41:24.036Z"
+      "lastUpdated": "2026-12-29T17:55:17.934Z"
     },
     {
       "name": "BIG-Bench Hard (BBH)",
@@ -171,7 +171,7 @@
         "OpenAI",
         "Google DeepMind"
       ],
-      "lastUpdated": "2026-12-29T17:41:24.036Z"
+      "lastUpdated": "2026-12-29T17:55:17.934Z"
     },
     {
       "name": "BoolQ",
@@ -194,7 +194,7 @@
         "Google DeepMind",
         "Meta"
       ],
-      "lastUpdated": "2026-12-29T17:41:24.036Z"
+      "lastUpdated": "2026-12-29T17:55:17.934Z"
     },
     {
       "name": "BrowseComp",
@@ -352,7 +352,7 @@
         "SpaceXAI",
         "Meta"
       ],
-      "lastUpdated": "2026-12-29T17:41:24.036Z"
+      "lastUpdated": "2026-12-29T17:55:17.934Z"
     },
     {
       "name": "GLUE",
@@ -396,7 +396,7 @@
         "Google DeepMind",
         "SpaceXAI"
       ],
-      "lastUpdated": "2026-12-29T17:41:24.036Z"
+      "lastUpdated": "2026-12-29T17:55:17.934Z"
     },
     {
       "name": "GraphWalks BFS 256K-1M",
@@ -439,7 +439,7 @@
         "Meta",
         "Anthropic"
       ],
-      "lastUpdated": "2026-12-29T17:41:24.036Z"
+      "lastUpdated": "2026-12-29T17:55:17.934Z"
     },
     {
       "name": "HellaSwag",
@@ -462,7 +462,7 @@
         "Google DeepMind",
         "Meta"
       ],
-      "lastUpdated": "2026-12-29T17:41:24.036Z"
+      "lastUpdated": "2026-12-29T17:55:17.934Z"
     },
     {
       "name": "HumanEval",
@@ -544,7 +544,7 @@
         "Google DeepMind",
         "SpaceXAI"
       ],
-      "lastUpdated": "2026-12-29T17:41:24.036Z"
+      "lastUpdated": "2026-12-29T17:55:17.934Z"
     },
     {
       "name": "MedQA (USMLE)",
@@ -606,7 +606,7 @@
         "Meta",
         "Anthropic"
       ],
-      "lastUpdated": "2026-12-29T17:41:24.036Z"
+      "lastUpdated": "2026-12-29T17:55:17.934Z"
     },
     {
       "name": "MMLU-Pro",
@@ -686,7 +686,7 @@
         "Google DeepMind",
         "Meta"
       ],
-      "lastUpdated": "2026-12-29T17:41:24.036Z"
+      "lastUpdated": "2026-12-29T17:55:17.934Z"
     },
     {
       "name": "PIQA",
@@ -709,7 +709,7 @@
         "Google DeepMind",
         "Meta"
       ],
-      "lastUpdated": "2026-12-29T17:41:24.036Z"
+      "lastUpdated": "2026-12-29T17:55:17.934Z"
     },
     {
       "name": "ProofBench",
@@ -734,7 +734,7 @@
         "SpaceXAI",
         "Meta"
       ],
-      "lastUpdated": "2026-12-29T17:41:24.036Z"
+      "lastUpdated": "2026-12-29T17:55:17.934Z"
     },
     {
       "name": "ScienceQA",
@@ -758,7 +758,7 @@
         "Google DeepMind",
         "Anthropic"
       ],
-      "lastUpdated": "2026-12-29T17:41:24.036Z"
+      "lastUpdated": "2026-12-29T17:55:17.934Z"
     },
     {
       "name": "SimpleBench",
@@ -783,7 +783,7 @@
         "Google DeepMind",
         "SpaceXAI"
       ],
-      "lastUpdated": "2026-12-29T17:41:24.036Z"
+      "lastUpdated": "2026-12-29T17:55:17.934Z"
     },
     {
       "name": "SimpleQA",
@@ -827,7 +827,7 @@
         "SpaceXAI",
         "Meta"
       ],
-      "lastUpdated": "2026-12-29T17:41:24.036Z"
+      "lastUpdated": "2026-12-29T17:55:17.934Z"
     },
     {
       "name": "SQuAD 1.1",
@@ -886,7 +886,7 @@
       "labsPresent": [
         "OpenAI"
       ],
-      "lastUpdated": "2026-12-29T17:41:24.036Z"
+      "lastUpdated": "2026-12-29T17:55:17.934Z"
     },
     {
       "name": "SWE-bench Pro V2 Full",
@@ -928,7 +928,7 @@
         "Anthropic",
         "Google DeepMind"
       ],
-      "lastUpdated": "2026-12-29T17:41:24.036Z"
+      "lastUpdated": "2026-12-29T17:55:17.934Z"
     },
     {
       "name": "Switchboard (NIST 2000)",
@@ -990,7 +990,7 @@
         "Meta",
         "Anthropic"
       ],
-      "lastUpdated": "2026-12-29T17:41:24.036Z"
+      "lastUpdated": "2026-12-29T17:55:17.934Z"
     },
     {
       "name": "VQA / VQA v2",
@@ -1033,7 +1033,7 @@
         "Meta",
         "Anthropic"
       ],
-      "lastUpdated": "2026-12-29T17:41:24.036Z"
+      "lastUpdated": "2026-12-29T17:55:17.934Z"
     },
     {
       "name": "2026 BEHAVIOR Challenge (BEHAVIOR-1K)",
@@ -1142,12 +1142,18 @@
       "website": "https://artificialanalysis.ai/evaluations/artificial-analysis-intelligence-index",
       "csvPath": "data/benchmarks/artificial-analysis-intelligence-index.csv",
       "unit": "Index",
-      "dataAvailable": false,
-      "dataSource": null,
-      "pointCount": 0,
-      "frontierPointCount": 0,
-      "labsPresent": [],
-      "lastUpdated": null
+      "dataAvailable": true,
+      "dataSource": "Artificial Analysis API v2",
+      "pointCount": 18,
+      "frontierPointCount": 12,
+      "labsPresent": [
+        "Meta",
+        "SpaceXAI",
+        "Anthropic",
+        "OpenAI",
+        "Google DeepMind"
+      ],
+      "lastUpdated": "2026-12-29T17:55:17.934Z"
     },
     {
       "name": "AutomationBench 1.5.3 (Zapier)",
@@ -1267,7 +1273,7 @@
         "Google DeepMind",
         "SpaceXAI"
       ],
-      "lastUpdated": "2026-12-29T17:41:24.036Z"
+      "lastUpdated": "2026-12-29T17:55:17.934Z"
     },
     {
       "name": "DeepSWE",
@@ -1292,7 +1298,7 @@
         "SpaceXAI",
         "Meta"
       ],
-      "lastUpdated": "2026-12-29T17:41:24.036Z"
+      "lastUpdated": "2026-12-29T17:55:17.934Z"
     },
     {
       "name": "DesignArena (Builder)",
@@ -1335,7 +1341,7 @@
         "OpenAI",
         "Google DeepMind"
       ],
-      "lastUpdated": "2026-12-29T17:41:24.036Z"
+      "lastUpdated": "2026-12-29T17:55:17.934Z"
     },
     {
       "name": "EQ-Bench Creative Writing v3",
@@ -1397,7 +1403,7 @@
         "Google DeepMind",
         "SpaceXAI"
       ],
-      "lastUpdated": "2026-12-29T17:41:24.036Z"
+      "lastUpdated": "2026-12-29T17:55:17.934Z"
     },
     {
       "name": "GDPval-AA v2.1",
@@ -1421,7 +1427,7 @@
         "SpaceXAI",
         "Anthropic"
       ],
-      "lastUpdated": "2026-12-29T17:41:24.036Z"
+      "lastUpdated": "2026-12-29T17:55:17.934Z"
     },
     {
       "name": "Humanity's Last Exam (HLE)",
@@ -1445,7 +1451,7 @@
         "OpenAI",
         "Meta"
       ],
-      "lastUpdated": "2026-12-29T17:41:24.036Z"
+      "lastUpdated": "2026-12-29T17:55:17.934Z"
     },
     {
       "name": "Humanity's Last Exam Diamond",
@@ -1508,7 +1514,7 @@
         "SpaceXAI",
         "Meta"
       ],
-      "lastUpdated": "2026-12-29T17:41:24.036Z"
+      "lastUpdated": "2026-12-29T17:55:17.934Z"
     },
     {
       "name": "LongBench v2",
@@ -1568,7 +1574,7 @@
         "Google DeepMind",
         "Anthropic"
       ],
-      "lastUpdated": "2026-12-29T17:41:24.036Z"
+      "lastUpdated": "2026-12-29T17:55:17.934Z"
     },
     {
       "name": "MLE-bench (Full 75 Kaggle Tasks)",
@@ -1666,7 +1672,7 @@
         "Anthropic",
         "OpenAI"
       ],
-      "lastUpdated": "2026-12-29T17:41:24.036Z"
+      "lastUpdated": "2026-12-29T17:55:17.934Z"
     },
     {
       "name": "ProgramBench",
@@ -1708,7 +1714,7 @@
         "OpenAI",
         "Anthropic"
       ],
-      "lastUpdated": "2026-12-29T17:41:24.036Z"
+      "lastUpdated": "2026-12-29T17:55:17.934Z"
     },
     {
       "name": "SciCode",
@@ -1733,7 +1739,7 @@
         "Google DeepMind",
         "SpaceXAI"
       ],
-      "lastUpdated": "2026-12-29T17:41:24.036Z"
+      "lastUpdated": "2026-12-29T17:55:17.934Z"
     },
     {
       "name": "SlopCodeBench",
@@ -1852,7 +1858,7 @@
         "Anthropic",
         "OpenAI"
       ],
-      "lastUpdated": "2026-12-29T17:41:24.036Z"
+      "lastUpdated": "2026-12-29T17:55:17.934Z"
     },
     {
       "name": "Toolathlon / Toolathlon-Verified",
@@ -1896,7 +1902,7 @@
         "SpaceXAI",
         "Meta"
       ],
-      "lastUpdated": "2026-12-29T17:41:24.036Z"
+      "lastUpdated": "2026-12-29T17:55:17.934Z"
     },
     {
       "name": "VSI-Bench",
