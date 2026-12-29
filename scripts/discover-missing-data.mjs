@@ -491,32 +491,56 @@ async function scrapeOmniscienceNonHallucination() {
 
 async function scrapeSpreadsheetBench2() {
   const sourceUrl = 'https://spreadsheetbench.github.io/leaderboard/?dataset=v2-verified';
-  const res = await fetch('https://spreadsheetbench.github.io/data/leaderboard-v2-verified.json', {
-    headers: { 'User-Agent': 'frontier-benchmark-tracker/0.1 (+https://github.com)' },
-    cache: 'no-store',
-  });
-  if (!res.ok) throw new Error(`SpreadsheetBench 2 HTTP ${res.status}`);
-  const data = await res.json();
-  if (!Array.isArray(data)) return [];
-  return data
+  const headers = { 'User-Agent': 'frontier-benchmark-tracker/0.1 (+https://github.com)' };
+  const [primaryRes, additionalRes] = await Promise.all([
+    fetch('https://spreadsheetbench.github.io/data/leaderboard-v2-verified.json', {
+      headers,
+      cache: 'no-store',
+    }),
+    fetch('https://spreadsheetbench.github.io/data/leaderboard-v2-verified-additional.json', {
+      headers,
+      cache: 'no-store',
+    }),
+  ]);
+  if (!primaryRes.ok) throw new Error(`SpreadsheetBench 2 HTTP ${primaryRes.status}`);
+  const primaryData = await primaryRes.json();
+  const additionalData = additionalRes.ok ? await additionalRes.json() : [];
+  if (!Array.isArray(primaryData)) return [];
+
+  // Build metadata lookup from primary entries so additional-harness rows inherit org & release_date
+  const metaByModel = new Map();
+  for (const e of primaryData) {
+    const key = String(e?.model || '').trim().toLowerCase();
+    if (!key) continue;
+    metaByModel.set(key, {
+      organization: String(e.organization || '').trim(),
+      release_date: String(e.release_date || '').trim(),
+    });
+  }
+
+  const allEntries = [
+    ...primaryData,
+    ...(Array.isArray(additionalData) ? additionalData : []),
+  ];
+
+  return allEntries
     .filter((e) => typeof e?.score === 'number' && Number.isFinite(e.score))
     .map((e) => {
       const rawModel = String(e.model || '').trim();
-      const org = String(e.organization || '').trim();
+      const inherited = metaByModel.get(rawModel.toLowerCase());
+      const org = String(e.organization || inherited?.organization || '').trim();
+      const isAnthropicModel =
+        /anthropic/i.test(org) || /^(?:fable|opus|sonnet|haiku)\b/i.test(rawModel);
       const model =
-        /anthropic/i.test(org) && /^(?:fable|opus|sonnet|haiku)\b/i.test(rawModel)
-          ? `Claude ${rawModel}`
-          : rawModel;
-      // Prefer exact YYYY-MM-DD model release_date; otherwise leave null so resolveModelDate
-      // resolves the exact release date from known model metadata instead of using the eval date.
-      const releaseRaw = String(e.release_date || '').trim();
+        isAnthropicModel && !/^claude\b/i.test(rawModel) ? `Claude ${rawModel}` : rawModel;
+      const releaseRaw = String(e.release_date || inherited?.release_date || '').trim();
       const exactReleaseDate = /^\d{4}-\d{2}-\d{2}$/.test(releaseRaw)
         ? normalizeDate(releaseRaw)
         : null;
       return {
         model,
         slug: '',
-        creator: org || model,
+        creator: org || (isAnthropicModel ? 'Anthropic' : model),
         score: e.score,
         date: exactReleaseDate,
         sourceUrl,
