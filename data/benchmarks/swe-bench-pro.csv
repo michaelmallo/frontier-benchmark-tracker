@@ -1,6 +1,7 @@
 date,lab,model_name,score,unit,is_frontier,source_url,retrieved_at
 2024-07-23,Meta,Llama 3.1 405B (default),11.18,%,true,https://www.benchleader.com/benchmarks/scale_swe_bench_pro,2026-12-29T22:46:31.776Z
-2025-03-12,Google DeepMind,gemma-3-27b-it,11.38,%,true,https://labs.scale.com/leaderboard/swe_bench_pro,2026-12-29T22:46:31.776Z
+2025-03-11,Google DeepMind,Gemma 3 27B (default),11.38,%,true,https://www.benchleader.com/benchmarks/scale_swe_bench_pro,2026-12-29T23:38:26.918Z
+2025-03-12,Google DeepMind,gemma-3-27b-it,11.38,%,false,https://labs.scale.com/leaderboard/swe_bench_pro,2026-12-29T22:46:31.776Z
 2025-04-05,Meta,Llama 4 Maverick (default),5.24,%,false,https://www.benchleader.com/benchmarks/scale_swe_bench_pro,2026-12-29T22:46:31.776Z
 2025-05-22,Anthropic,claude-4-Sonnet,42.7,%,true,https://labs.scale.com/leaderboard/swe_bench_pro,2026-12-29T22:46:31.776Z
 2025-08-05,OpenAI,gpt-oss-120b,16.2,%,true,https://labs.scale.com/leaderboard/swe_bench_pro,2026-12-29T22:46:31.776Z
