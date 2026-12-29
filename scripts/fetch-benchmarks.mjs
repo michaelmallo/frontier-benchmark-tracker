@@ -139,13 +139,6 @@ const EPOCH_BENCHMARK_MAP = {
     scaleMode: 'percent',
     sourceUrl: 'https://artificialanalysis.ai/evaluations/gdpval-aa',
   },
-  "Humanity's Last Exam (HLE)": {
-    file: 'hle_external.csv',
-    scoreColumns: ['Accuracy', 'Score'],
-    unit: '%',
-    scaleMode: 'percent',
-    sourceUrl: 'https://lastexam.ai/',
-  },
   'OSWorld 2.1': {
     file: 'osworld_2_external.csv',
     scoreColumns: ['Binary accuracy', 'Score'],
@@ -219,13 +212,6 @@ const ARTIFICIAL_ANALYSIS_BENCHMARK_MAP = {
   },
   'MATH / MATH-500': {
     evalKeys: ['math_500'],
-    unit: '%',
-    scaleMode: 'percent',
-    sourceUrl: 'https://artificialanalysis.ai/',
-    preferOverEpoch: false,
-  },
-  "Humanity's Last Exam (HLE)": {
-    evalKeys: ['hle'],
     unit: '%',
     scaleMode: 'percent',
     sourceUrl: 'https://artificialanalysis.ai/',

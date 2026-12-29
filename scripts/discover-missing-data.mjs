@@ -712,13 +712,279 @@ async function scrapeValsAiMmluPro() {
 }
 
 /**
- * BenchLeader GDPval-AA v2.1 leaderboard: https://www.benchleader.com/benchmarks/aa_gdpval
- * Extracts all model configurations from the Next.js RSC payload (`self.__next_f`).
+ * Artificial Analysis ITBench leaderboard: https://artificialanalysis.ai/evaluations/itbench-aa
+ * Extracts the embedded `initialModels` JSON array from the Next.js RSC payload.
  */
-async function scrapeBenchLeaderGdpval() {
-  const pageUrl = 'https://www.benchleader.com/benchmarks/aa_gdpval';
+async function scrapeAAItBench() {
+  const pageUrl = 'https://artificialanalysis.ai/evaluations/itbench-aa';
   const res = await fetch(pageUrl, {
     headers: { 'User-Agent': 'frontier-benchmark-tracker/0.1 (+https://github.com)' },
+    cache: 'no-store',
+  });
+  if (!res.ok) throw new Error(`AA ITBench HTTP ${res.status}`);
+  const html = await res.text();
+  const norm = html.replace(/\\"/g, '"');
+  const marker = '"initialModels":[';
+  const idx = norm.indexOf(marker);
+  if (idx < 0) return [];
+
+  const start = idx + '"initialModels":'.length;
+  let depth = 0;
+  let inStr = false;
+  let esc = false;
+  let end = -1;
+  for (let i = start; i < norm.length; i++) {
+    const ch = norm[i];
+    if (esc) {
+      esc = false;
+      continue;
+    }
+    if (ch === '\\') {
+      esc = true;
+      continue;
+    }
+    if (ch === '"') {
+      inStr = !inStr;
+      continue;
+    }
+    if (inStr) continue;
+    if (ch === '[' || ch === '{') depth++;
+    else if (ch === ']' || ch === '}') {
+      depth--;
+      if (depth === 0) {
+        end = i + 1;
+        break;
+      }
+    }
+  }
+  if (end < 0) return [];
+
+  let models;
+  try {
+    models = JSON.parse(norm.slice(start, end));
+  } catch {
+    return [];
+  }
+  if (!Array.isArray(models)) return [];
+
+  const rows = [];
+  for (const m of models) {
+    const rawScore = Number(m?.score);
+    if (!Number.isFinite(rawScore)) continue;
+    const score = rawScore <= 1.01 ? Number((rawScore * 100).toFixed(2)) : Number(rawScore.toFixed(2));
+    if (score < 0 || score > 100) continue;
+
+    const creatorName = String(m?.creator?.name || m?.creator?.slug || '').trim();
+    const modelName = String(m?.shortName || m?.name || '').trim();
+    if (!modelName) continue;
+    const creator = normalizeLab(creatorName) || normalizeLab(modelName);
+    if (!creator) continue;
+
+    rows.push({
+      model: modelName,
+      slug: String(m?.slug || '').trim(),
+      creator,
+      score,
+      date: normalizeDate(m?.releaseDate),
+      sourceUrl: pageUrl,
+    });
+  }
+  return rows;
+}
+
+/**
+ * Artificial Analysis AA-Briefcase v1.1 (Rubric Score):
+ * https://artificialanalysis.ai/evaluations/aa-briefcase?results=rubric-score
+ * Extracts `rubricPassRate` from the embedded `initialModels` JSON array.
+ */
+async function scrapeAABriefcaseRubric() {
+  const pageUrl = 'https://artificialanalysis.ai/evaluations/aa-briefcase?results=rubric-score';
+  const res = await fetch(pageUrl, {
+    headers: { 'User-Agent': 'frontier-benchmark-tracker/0.1 (+https://github.com)' },
+    cache: 'no-store',
+  });
+  if (!res.ok) throw new Error(`AA-Briefcase HTTP ${res.status}`);
+  const html = await res.text();
+  const norm = html.replace(/\\"/g, '"');
+  const marker = '"initialModels":[';
+  const idx = norm.indexOf(marker);
+  if (idx < 0) return [];
+
+  const start = idx + '"initialModels":'.length;
+  let depth = 0;
+  let inStr = false;
+  let esc = false;
+  let end = -1;
+  for (let i = start; i < norm.length; i++) {
+    const ch = norm[i];
+    if (esc) {
+      esc = false;
+      continue;
+    }
+    if (ch === '\\') {
+      esc = true;
+      continue;
+    }
+    if (ch === '"') {
+      inStr = !inStr;
+      continue;
+    }
+    if (inStr) continue;
+    if (ch === '[' || ch === '{') depth++;
+    else if (ch === ']' || ch === '}') {
+      depth--;
+      if (depth === 0) {
+        end = i + 1;
+        break;
+      }
+    }
+  }
+  if (end < 0) return [];
+
+  let models;
+  try {
+    models = JSON.parse(norm.slice(start, end));
+  } catch {
+    return [];
+  }
+  if (!Array.isArray(models)) return [];
+
+  const rows = [];
+  for (const m of models) {
+    const rawScore = Number(m?.rubricPassRate);
+    if (!Number.isFinite(rawScore)) continue;
+    const score =
+      rawScore <= 1.01 ? Number((rawScore * 100).toFixed(2)) : Number(rawScore.toFixed(2));
+    if (score < 0 || score > 100) continue;
+
+    const creatorName = String(m?.creator?.name || m?.creator?.slug || '').trim();
+    const modelName = String(m?.shortName || m?.name || '').trim();
+    if (!modelName) continue;
+    const creator = normalizeLab(creatorName) || normalizeLab(modelName);
+    if (!creator) continue;
+
+    rows.push({
+      model: modelName,
+      slug: String(m?.slug || '').trim(),
+      creator,
+      score,
+      date: normalizeDate(m?.releaseDate),
+      sourceUrl: pageUrl,
+    });
+  }
+  return rows;
+}
+
+/**
+ * Agents' Last Exam (ALE v1.1) official leaderboard API:
+ * https://agents-last-exam.org/api/demo/leaderboard (split === 'full')
+ */
+async function scrapeAgentsLastExam() {
+  const pageUrl = 'https://agents-last-exam.org/leaderboard';
+  const apiUrl = 'https://agents-last-exam.org/api/demo/leaderboard';
+  const res = await fetch(apiUrl, {
+    headers: { 'User-Agent': 'frontier-benchmark-tracker/0.1 (+https://github.com)' },
+    cache: 'no-store',
+  });
+  if (!res.ok) throw new Error(`ALE v1.1 HTTP ${res.status}`);
+  const payload = await res.json();
+  const rawRows = Array.isArray(payload?.rows) ? payload.rows : [];
+
+  const rows = [];
+  for (const r of rawRows) {
+    if (r?.split !== 'full') continue;
+    const rawScore = Number(r?.avgScore);
+    if (!Number.isFinite(rawScore)) continue;
+    const score =
+      rawScore <= 1.01 ? Number((rawScore * 100).toFixed(2)) : Number(rawScore.toFixed(2));
+    if (score < 0 || score > 100) continue;
+
+    const rawModel = String(r?.model || '').trim();
+    if (!rawModel) continue;
+    const cleanModel = rawModel.replace(/^(?:anthropic|openai|google|meta|xai)-/i, '');
+    const creator = normalizeLab(rawModel) || normalizeLab(cleanModel);
+    if (!creator) continue;
+
+    rows.push({
+      model: cleanModel,
+      slug: cleanModel,
+      creator,
+      score,
+      date: null,
+      sourceUrl: pageUrl,
+    });
+  }
+  return rows;
+}
+
+/**
+ * Zapier AutomationBench 1.5.3 leaderboard: https://zapier.com/benchmarks
+ * Dynamically locates the Framer client bundle containing the 135-row v1.5.3 pass^5 dataset.
+ */
+async function scrapeAutomationBench() {
+  const pageUrl = 'https://zapier.com/benchmarks';
+  const headers = { 'User-Agent': 'frontier-benchmark-tracker/0.1 (+https://github.com)' };
+  const res = await fetch(pageUrl, { headers, cache: 'no-store' });
+  if (!res.ok) throw new Error(`AutomationBench HTTP ${res.status}`);
+  const html = await res.text();
+
+  const bundleUrls = [
+    ...new Set(
+      [...html.matchAll(/https:\/\/framerusercontent\.com\/sites\/[^"'\s]+\.mjs/g)].map(
+        (m) => m[0]
+      )
+    ),
+  ];
+
+  // Look for the bundle containing the 8-element v1.5.3 tuples:
+  // [rank, `Model Name`, `pass1%`, `pass^5%`, `pass@5%`, `$cost`, `mastery%`, toolCalls]
+  const tupleRegex =
+    /\[\d+,`([^`]+)`,`([0-9.]+)%`,`([0-9.]+)%`,`([0-9.]+)%`,`[^`]*`,`[^`]*`,[0-9.]+\]/g;
+
+  for (const bundleUrl of bundleUrls) {
+    const bRes = await fetch(bundleUrl, { headers });
+    if (!bRes.ok) continue;
+    const js = await bRes.text();
+    const matches = [...js.matchAll(tupleRegex)];
+    if (matches.length < 20) continue;
+
+    const rows = [];
+    for (const m of matches) {
+      const rawModel = m[1].replace(/[†‡*]+$/g, '').trim();
+      const pass5 = Number(m[3]);
+      if (!rawModel || !Number.isFinite(pass5) || pass5 < 0 || pass5 > 100) continue;
+
+      const creator = normalizeLab(rawModel);
+      if (!creator) continue;
+
+      const cleanSlug = rawModel
+        .replace(/\s*\([^)]*\)/g, '')
+        .replace(/\s+(?:max|xhigh|high|medium|low|minimal|none|thinking|reasoning)$/i, '')
+        .trim();
+
+      rows.push({
+        model: rawModel,
+        slug: cleanSlug,
+        creator,
+        score: pass5,
+        date: null,
+        sourceUrl: pageUrl,
+      });
+    }
+    if (rows.length > 0) return rows;
+  }
+  return [];
+}
+
+/**
+ * BenchLeader generic leaderboard scraper: https://www.benchleader.com/benchmarks/<slug>
+ * Extracts all model configurations from the Next.js RSC payload (`self.__next_f`).
+ */
+async function scrapeBenchLeader(slug) {
+  const pageUrl = `https://www.benchleader.com/benchmarks/${slug}`;
+  const res = await fetch(pageUrl, {
+    headers: { 'User-Agent': 'frontier-benchmark-tracker/0.1 (+https://github.com)' },
+    cache: 'no-store',
   });
   if (!res.ok) return [];
   const html = await res.text();
@@ -796,8 +1062,14 @@ const CUSTOM_BENCHMARK_SOURCES = {
     replaceExisting: true,
   },
   'Terminal-Bench Hard (AA)': {
-    label: 'artificialanalysis.ai/evaluations/terminalbench-hard',
-    fetchRows: scrapeTerminalBenchHardAA,
+    label: 'benchleader:aa_terminalbench_hard + artificialanalysis.ai',
+    fetchRows: async () => {
+      const [bl, aa] = await Promise.all([
+        scrapeBenchLeader('aa_terminalbench_hard').catch(() => []),
+        scrapeTerminalBenchHardAA().catch(() => []),
+      ]);
+      return [...bl, ...aa];
+    },
     replaceExisting: true,
   },
   'OSWorld 2.1': {
@@ -812,7 +1084,33 @@ const CUSTOM_BENCHMARK_SOURCES = {
   },
   'GDPval-AA v2.1': {
     label: 'benchleader:aa_gdpval',
-    fetchRows: scrapeBenchLeaderGdpval,
+    fetchRows: () => scrapeBenchLeader('aa_gdpval'),
+    replaceExisting: false,
+  },
+  'AA ITBench (IBM Research / AA)': {
+    label: 'benchleader:aa_itbench_sre + artificialanalysis.ai',
+    fetchRows: async () => {
+      const [bl, aa] = await Promise.all([
+        scrapeBenchLeader('aa_itbench_sre').catch(() => []),
+        scrapeAAItBench().catch(() => []),
+      ]);
+      return [...bl, ...aa];
+    },
+    replaceExisting: false,
+  },
+  'AutomationBench 1.5.3 (Zapier)': {
+    label: 'zapier.com/benchmarks (v1.5.3 pass^5)',
+    fetchRows: scrapeAutomationBench,
+    replaceExisting: true,
+  },
+  'AA-Briefcase v1.1': {
+    label: 'artificialanalysis.ai/evaluations/aa-briefcase (rubric-score)',
+    fetchRows: scrapeAABriefcaseRubric,
+    replaceExisting: false,
+  },
+  "Agents' Last Exam (ALE v1.1)": {
+    label: 'agents-last-exam.org/leaderboard (full split)',
+    fetchRows: scrapeAgentsLastExam,
     replaceExisting: false,
   },
 };
