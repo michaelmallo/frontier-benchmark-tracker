@@ -117,13 +117,25 @@ export function App() {
 
   const allCategories = useMemo(() => {
     if (!manifest) return [];
+    const q = searchQuery.trim().toLowerCase();
+    const labFiltered = activeLabs.size < LABS.length;
     const counts = new Map<string, { total: number; withData: number }>();
+
     for (const b of manifest.benchmarks) {
-      const curr = counts.get(b.category) || { total: 0, withData: 0 };
+      if (!counts.has(b.category)) {
+        counts.set(b.category, { total: 0, withData: 0 });
+      }
+      if (statusFilter !== 'All' && b.status !== statusFilter) continue;
+      if (labFiltered && !b.labsPresent.some((l) => activeLabs.has(l))) continue;
+      if (q) {
+        const hay = `${b.name} ${b.description} ${b.creator} ${b.category}`.toLowerCase();
+        if (!hay.includes(q)) continue;
+      }
+      const curr = counts.get(b.category)!;
       curr.total++;
       if (b.dataAvailable) curr.withData++;
-      counts.set(b.category, curr);
     }
+
     return [...counts.entries()]
       .sort((a, b) => a[0].localeCompare(b[0]))
       .map(([name, stats]) => ({
@@ -134,15 +146,22 @@ export function App() {
           'Benchmarks evaluating AI model capabilities in this domain.',
         ...stats,
       }));
-  }, [manifest, categories]);
+  }, [manifest, categories, searchQuery, statusFilter, activeLabs]);
+
+  const allDomainsMatchCount = useMemo(
+    () => allCategories.reduce((acc, cat) => acc + cat.total, 0),
+    [allCategories]
+  );
 
   const filteredGrouped = useMemo(() => {
     if (!manifest) return [];
     const q = searchQuery.trim().toLowerCase();
+    const labFiltered = activeLabs.size < LABS.length;
 
     const filtered = manifest.benchmarks.filter((b) => {
       if (statusFilter !== 'All' && b.status !== statusFilter) return false;
       if (selectedCategory !== 'All' && b.category !== selectedCategory) return false;
+      if (labFiltered && !b.labsPresent.some((l) => activeLabs.has(l))) return false;
       if (q) {
         const hay = `${b.name} ${b.description} ${b.creator} ${b.category}`.toLowerCase();
         if (!hay.includes(q)) return false;
@@ -171,12 +190,36 @@ export function App() {
           return a.name.localeCompare(b.name);
         }),
       }));
-  }, [manifest, categories, searchQuery, statusFilter, selectedCategory]);
+  }, [manifest, categories, searchQuery, statusFilter, selectedCategory, activeLabs]);
 
-  const visibleCount = useMemo(
-    () => filteredGrouped.reduce((acc, g) => acc + g.items.length, 0),
-    [filteredGrouped]
-  );
+  const visibleStats = useMemo(() => {
+    const labFiltered = activeLabs.size < LABS.length;
+    let total = 0;
+    let saturated = 0;
+    let unsaturated = 0;
+    let withData = 0;
+    let totalPoints = 0;
+
+    for (const group of filteredGrouped) {
+      for (const b of group.items) {
+        total++;
+        if (b.status === 'Saturated') saturated++;
+        else unsaturated++;
+        if (b.dataAvailable) {
+          withData++;
+          if (labFiltered && cachedSeries[b.slug]) {
+            totalPoints += cachedSeries[b.slug].filter((p) => activeLabs.has(p.lab)).length;
+          } else {
+            totalPoints += b.pointCount;
+          }
+        }
+      }
+    }
+
+    return { total, saturated, unsaturated, withData, totalPoints };
+  }, [filteredGrouped, activeLabs, cachedSeries]);
+
+  const visibleCount = visibleStats.total;
 
   const globalDateBounds = useMemo(() => {
     const minTs = Date.parse('2024-01-01');
@@ -242,20 +285,20 @@ export function App() {
           <div className="stats-strip" aria-label="Benchmark catalog summary">
             <div className="stat-pill">
               <Layers size={15} aria-hidden="true" />
-              <strong>{manifest.summary.totalBenchmarks}</strong> Benchmarks
+              <strong>{visibleStats.total}</strong> Benchmarks
             </div>
             <div className="stat-pill">
               <CheckCircle2 size={15} aria-hidden="true" />
-              <strong>{manifest.summary.saturatedCount}</strong> Saturated
+              <strong>{visibleStats.saturated}</strong> Saturated
             </div>
             <div className="stat-pill">
               <Flame size={15} aria-hidden="true" />
-              <strong>{manifest.summary.unsaturatedCount}</strong> Unsaturated
+              <strong>{visibleStats.unsaturated}</strong> Unsaturated
             </div>
             <div className="stat-pill">
               <Database size={15} aria-hidden="true" />
-              <strong>{manifest.summary.benchmarksWithData}</strong> Live Plots (
-              {manifest.summary.totalDataPoints.toLocaleString()} pts)
+              <strong>{visibleStats.withData}</strong> Live Plots (
+              {visibleStats.totalPoints.toLocaleString()} pts)
             </div>
           </div>
         )}
@@ -285,7 +328,7 @@ export function App() {
               onChange={(e) => setSelectedCategory(e.target.value)}
             >
               <option value="All">
-                All Domains ({manifest?.summary.totalBenchmarks ?? 0})
+                All Domains ({allDomainsMatchCount})
               </option>
               {allCategories.map((cat) => (
                 <option key={cat.name} value={cat.name}>
@@ -373,7 +416,7 @@ export function App() {
                 onClick={() => setSelectedCategory('All')}
               >
                 <span>All Domains</span>
-                <span className="nav-count">{manifest?.summary.totalBenchmarks ?? 0}</span>
+                <span className="nav-count">{allDomainsMatchCount}</span>
               </button>
               {allCategories.map((cat) => (
                 <button
