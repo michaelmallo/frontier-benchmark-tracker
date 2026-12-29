@@ -16,6 +16,8 @@ interface BenchmarkChartProps {
   expanded?: boolean;
 }
 
+const MIN_PLOT_TS = Date.parse('2024-01-01');
+
 const COMPACT_DIMS = {
   width: 640,
   height: 270,
@@ -152,15 +154,15 @@ export function BenchmarkChart({
   const plotH = chartHeight - padTop - padBottom;
 
   const frontierPoints = useMemo(
-    () => points.filter((p) => p.isFrontier && activeLabs.has(p.lab)),
+    () => points.filter((p) => p.isFrontier && activeLabs.has(p.lab) && p.timestamp >= MIN_PLOT_TS),
     [points, activeLabs]
   );
 
   const { minTs, maxTs, minScore, maxScore, seriesByLab, yTicks, xTicks } = useMemo(() => {
     if (frontierPoints.length === 0) {
       return {
-        minTs: 0,
-        maxTs: 1,
+        minTs: MIN_PLOT_TS,
+        maxTs: MIN_PLOT_TS + 1,
         minScore: 0,
         maxScore: 100,
         seriesByLab: new Map<LabName, BenchmarkDataPoint[]>(),
@@ -174,26 +176,21 @@ export function BenchmarkChart({
       Number.isFinite(globalMinTs) &&
       typeof globalMaxTs === 'number' &&
       Number.isFinite(globalMaxTs) &&
-      globalMaxTs > globalMinTs;
+      globalMaxTs > Math.max(MIN_PLOT_TS, globalMinTs);
 
     let tMin: number;
     let tMax: number;
 
     if (hasGlobalBounds) {
-      tMin = globalMinTs;
+      tMin = Math.max(MIN_PLOT_TS, globalMinTs);
       tMax = globalMaxTs;
     } else {
       const timestamps = frontierPoints.map((p) => p.timestamp);
-      tMin = Math.min(...timestamps);
+      tMin = MIN_PLOT_TS;
       tMax = Math.max(...timestamps);
-      if (tMin === tMax) {
+      if (tMax <= tMin) {
         const monthMs = 30 * 24 * 60 * 60 * 1000;
-        tMin -= monthMs * 2;
-        tMax += monthMs * 2;
-      } else {
-        const pad = (tMax - tMin) * 0.05;
-        tMin -= pad;
-        tMax += pad;
+        tMax = tMin + monthMs * 2;
       }
     }
 
