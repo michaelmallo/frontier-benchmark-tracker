@@ -8,11 +8,11 @@
     "humanBaselineSource": "ARC Prize human baseline"
   },
   "ARC-AGI-2": {
-    "humanBaseline": 100,
-    "humanBaselineSource": "ARC-AGI-2 human panel baseline"
+    "humanBaseline": 85,
+    "humanBaselineSource": "ARC-AGI-2 human baseline"
   },
   "ARC-AGI-3": {
-    "humanBaseline": 100,
+    "humanBaseline": 85,
     "humanBaselineSource": "ARC-AGI-3 human baseline"
   },
   "CharXiv": {
