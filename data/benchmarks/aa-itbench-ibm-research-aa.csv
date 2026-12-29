@@ -1,0 +1,11 @@
+date,lab,model_name,score,unit,is_frontier,source_url,retrieved_at
+2026-04-16,Anthropic,Claude Opus 4.7,46.7,%,true,https://benchlm.ai/benchmarks/aaitbench,2026-12-29T19:15:05.882Z
+2026-04-23,OpenAI,GPT-5.5,45.8,%,true,https://benchlm.ai/benchmarks/aaitbench,2026-12-29T19:15:05.882Z
+2026-05-19,Google DeepMind,Gemini 3.5 Flash,40.3,%,true,https://benchlm.ai/benchmarks/aaitbench,2026-12-29T19:15:05.882Z
+2026-07-09,OpenAI,GPT-5.6 Sol,56.2,%,true,https://benchlm.ai/benchmarks/aaitbench,2026-12-29T19:15:05.882Z
+2026-09-01,Anthropic,Claude Fable 5.1,49.5,%,true,https://benchlm.ai/benchmarks/aaitbench,2026-12-29T19:15:05.882Z
+2026-09-02,Google DeepMind,Gemini 3.8 Flash,52.5,%,true,https://benchlm.ai/benchmarks/aaitbench,2026-12-29T19:15:05.882Z
+2026-09-03,OpenAI,GPT-6 Astra,48.6,%,false,https://benchlm.ai/benchmarks/aaitbench,2026-12-29T19:15:05.882Z
+2026-09-21,SpaceXAI,Grok 4.7,42.1,%,true,https://benchlm.ai/benchmarks/aaitbench,2026-12-29T19:15:05.882Z
+2026-09-22,Anthropic,Claude Opus 5.5,38.2,%,false,https://benchlm.ai/benchmarks/aaitbench,2026-12-29T19:15:05.882Z
+2026-09-22,OpenAI,GPT-6 Sol,49.4,%,false,https://benchlm.ai/benchmarks/aaitbench,2026-12-29T19:15:05.882Z

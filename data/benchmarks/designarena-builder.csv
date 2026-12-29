@@ -1,0 +1,51 @@
+date,lab,model_name,score,unit,is_frontier,source_url,retrieved_at
+2024-11-20,OpenAI,GPT-4o,874,pts,true,https://benchlm.ai/benchmarks/designarenawebsite,2026-12-29T19:15:05.882Z
+2025-04-05,Meta,Llama 4 Maverick,913,pts,true,https://benchlm.ai/benchmarks/designarenawebsite,2026-12-29T19:15:05.882Z
+2025-04-14,OpenAI,GPT-4.1,1084,pts,true,https://benchlm.ai/benchmarks/designarenawebsite,2026-12-29T19:15:05.882Z
+2025-08-05,OpenAI,GPT-OSS 120B,1009,pts,false,https://benchlm.ai/benchmarks/designarenawebsite,2026-12-29T19:15:05.882Z
+2025-08-07,OpenAI,GPT-5,1225,pts,true,https://benchlm.ai/benchmarks/designarenawebsite,2026-12-29T19:15:05.882Z
+2025-09-29,Anthropic,Claude Sonnet 4.5,1229,pts,true,https://benchlm.ai/benchmarks/designarenawebsite,2026-12-29T19:15:05.882Z
+2025-10-15,Anthropic,Claude Haiku 4.5,1163,pts,false,https://benchlm.ai/benchmarks/designarenawebsite,2026-12-29T19:15:05.882Z
+2025-11-12,OpenAI,GPT-5.1-Codex,1206,pts,false,https://benchlm.ai/benchmarks/designarenawebsite,2026-12-29T19:15:05.882Z
+2025-11-13,OpenAI,GPT-5.1,1228,pts,true,https://benchlm.ai/benchmarks/designarenawebsite,2026-12-29T19:15:05.882Z
+2025-11-24,Anthropic,Claude Opus 4.5,1288,pts,true,https://benchlm.ai/benchmarks/designarenawebsite,2026-12-29T19:15:05.882Z
+2025-12-11,OpenAI,GPT-5.2,1235,pts,true,https://benchlm.ai/benchmarks/designarenawebsite,2026-12-29T19:15:05.882Z
+2025-12-17,Google DeepMind,Gemini 3 Flash,1235,pts,true,https://benchlm.ai/benchmarks/designarenawebsite,2026-12-29T19:15:05.882Z
+2026-02-05,Anthropic,Claude Opus 4.6,1332,pts,true,https://benchlm.ai/benchmarks/designarenawebsite,2026-12-29T19:15:05.882Z
+2026-02-05,OpenAI,GPT-5.3 Codex,1204,pts,false,https://benchlm.ai/benchmarks/designarenawebsite,2026-12-29T19:15:05.882Z
+2026-02-17,Anthropic,Claude Sonnet 4.6,1326,pts,false,https://benchlm.ai/benchmarks/designarenawebsite,2026-12-29T19:15:05.882Z
+2026-02-17,SpaceXAI,Grok 4.20,1269,pts,true,https://benchlm.ai/benchmarks/designarenawebsite,2026-12-29T19:15:05.882Z
+2026-02-19,Google DeepMind,Gemini 3.1 Pro,1292,pts,true,https://benchlm.ai/benchmarks/designarenawebsite,2026-12-29T19:15:05.882Z
+2026-03-05,OpenAI,GPT-5.4,1260,pts,true,https://benchlm.ai/benchmarks/designarenawebsite,2026-12-29T19:15:05.882Z
+2026-04-17,SpaceXAI,Grok 4.3,1232,pts,false,https://benchlm.ai/benchmarks/designarenawebsite,2026-12-29T19:15:05.882Z
+2026-04-23,OpenAI,GPT-5.5,1298,pts,true,https://benchlm.ai/benchmarks/designarenawebsite,2026-12-29T19:15:05.882Z
+2026-05-19,Google DeepMind,Gemini 3.5 Flash,1308,pts,true,https://benchlm.ai/benchmarks/designarenawebsite,2026-12-29T19:15:05.882Z
+2026-05-28,Anthropic,Claude Opus 4.8,1299,pts,false,https://benchlm.ai/benchmarks/designarenawebsite,2026-12-29T19:15:05.882Z
+2026-06-09,Anthropic,Claude Fable 5,1338,pts,true,https://benchlm.ai/benchmarks/designarenawebsite,2026-12-29T19:15:05.882Z
+2026-06-30,Anthropic,Claude Sonnet 5,1316,pts,false,https://benchlm.ai/benchmarks/designarenawebsite,2026-12-29T19:15:05.882Z
+2026-07-08,SpaceXAI,Grok 4.5,1320,pts,true,https://benchlm.ai/benchmarks/designarenawebsite,2026-12-29T19:15:05.882Z
+2026-07-09,Meta,Muse Spark 1.1,1313,pts,true,https://benchlm.ai/benchmarks/designarenawebsite,2026-12-29T19:15:05.882Z
+2026-07-21,Google DeepMind,Gemini 3.6 Flash,1339,pts,true,https://benchlm.ai/benchmarks/designarenawebsite,2026-12-29T19:15:05.882Z
+2026-07-24,Anthropic,Claude Opus 5,1355,pts,true,https://benchlm.ai/benchmarks/designarenawebsite,2026-12-29T19:15:05.882Z
+2026-08-05,Meta,Muse Spark 1.2,1359,pts,true,https://benchlm.ai/benchmarks/designarenawebsite,2026-12-29T19:15:05.882Z
+2026-08-12,SpaceXAI,Grok 4.6,1327,pts,true,https://benchlm.ai/benchmarks/designarenawebsite,2026-12-29T19:15:05.882Z
+2026-08-13,Google DeepMind,Gemini 3.7 Flash,1344,pts,true,https://benchlm.ai/benchmarks/designarenawebsite,2026-12-29T19:15:05.882Z
+2026-09-01,Anthropic,Claude Fable 5.1,1357,pts,true,https://benchlm.ai/benchmarks/designarenawebsite,2026-12-29T19:15:05.882Z
+2026-09-02,Google DeepMind,Gemini 3.8 Flash,1339,pts,false,https://benchlm.ai/benchmarks/designarenawebsite,2026-12-29T19:15:05.882Z
+2026-09-02,Meta,Muse Spark 1.3,1407,pts,true,https://benchlm.ai/benchmarks/designarenawebsite,2026-12-29T19:15:05.882Z
+2026-09-21,SpaceXAI,Grok 4.7,1294,pts,false,https://benchlm.ai/benchmarks/designarenawebsite,2026-12-29T19:15:05.882Z
+2026-09-22,Anthropic,Claude Opus 5.5,1387,pts,true,https://benchlm.ai/benchmarks/designarenawebsite,2026-12-29T19:15:05.882Z
+2026-09-28,Anthropic,Claude Sonnet 5.5,1362,pts,false,https://benchlm.ai/benchmarks/designarenawebsite,2026-12-29T19:15:05.882Z
+2026-09-29,OpenAI,GPT-6.1 Sol,1360,pts,true,https://benchlm.ai/benchmarks/designarenawebsite,2026-12-29T19:15:05.882Z
+2026-10-07,Anthropic,Claude Haiku 5.5,1303,pts,false,https://benchlm.ai/benchmarks/designarenawebsite,2026-12-29T19:15:05.882Z
+2026-10-12,Meta,Muse Wonder,1424,pts,true,https://benchlm.ai/benchmarks/designarenawebsite,2026-12-29T19:15:05.882Z
+2026-10-13,Google DeepMind,Gemini 4 Argon,1368,pts,true,https://benchlm.ai/benchmarks/designarenawebsite,2026-12-29T19:15:05.882Z
+2026-10-15,Meta,Muse Spark Open,1356,pts,false,https://benchlm.ai/benchmarks/designarenawebsite,2026-12-29T19:15:05.882Z
+2026-11-09,Anthropic,Claude Fable 5.2,1411,pts,true,https://benchlm.ai/benchmarks/designarenawebsite,2026-12-29T19:15:05.882Z
+2026-11-09,Meta,Muse Ember,1393,pts,false,https://benchlm.ai/benchmarks/designarenawebsite,2026-12-29T19:15:05.882Z
+2026-11-10,Google DeepMind,Gemini 4 Carbon,1383,pts,true,https://benchlm.ai/benchmarks/designarenawebsite,2026-12-29T19:15:05.882Z
+2026-11-12,Google DeepMind,Gemini 4 Hydrogen,1353,pts,false,https://benchlm.ai/benchmarks/designarenawebsite,2026-12-29T19:15:05.882Z
+2026-11-18,Google DeepMind,Gemini 4 Neon,1382,pts,false,https://benchlm.ai/benchmarks/designarenawebsite,2026-12-29T19:15:05.882Z
+2026-12-11,OpenAI,GPT-6.3 Astra,1439,pts,true,https://benchlm.ai/benchmarks/designarenawebsite,2026-12-29T19:15:05.882Z
+2026-12-18,Google DeepMind,Gemini Helium,1367,pts,false,https://benchlm.ai/benchmarks/designarenawebsite,2026-12-29T19:15:05.882Z
+2026-12-21,Anthropic,Claude Opus 5.6,1382,pts,false,https://benchlm.ai/benchmarks/designarenawebsite,2026-12-29T19:15:05.882Z

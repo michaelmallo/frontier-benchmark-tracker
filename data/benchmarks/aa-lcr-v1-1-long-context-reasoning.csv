@@ -1,0 +1,14 @@
+date,lab,model_name,score,unit,is_frontier,source_url,retrieved_at
+2026-09-21,SpaceXAI,Grok 4.7,20,%,true,https://benchlm.ai/benchmarks/aamlcr,2026-12-29T19:15:05.882Z
+2026-09-22,OpenAI,GPT-6 Luna,26.1,%,true,https://benchlm.ai/benchmarks/aamlcr,2026-12-29T19:15:05.882Z
+2026-10-07,Anthropic,Claude Haiku 5.5,35,%,true,https://benchlm.ai/benchmarks/aamlcr,2026-12-29T19:15:05.882Z
+2026-10-12,Meta,Muse Wonder,22.2,%,true,https://benchlm.ai/benchmarks/aamlcr,2026-12-29T19:15:05.882Z
+2026-10-26,OpenAI,GPT-6.1 Terra,30.6,%,true,https://benchlm.ai/benchmarks/aamlcr,2026-12-29T19:15:05.882Z
+2026-11-09,Anthropic,Claude Fable 5.2,43.9,%,true,https://benchlm.ai/benchmarks/aamlcr,2026-12-29T19:15:05.882Z
+2026-11-10,Google DeepMind,Gemini 4 Carbon,19.4,%,true,https://benchlm.ai/benchmarks/aamlcr,2026-12-29T19:15:05.882Z
+2026-11-17,OpenAI,GPT-6.2 Sol,37.2,%,true,https://benchlm.ai/benchmarks/aamlcr,2026-12-29T19:15:05.882Z
+2026-11-18,Google DeepMind,Gemini 4 Neon,31.7,%,true,https://benchlm.ai/benchmarks/aamlcr,2026-12-29T19:15:05.882Z
+2026-12-08,Meta,Muse Ember 1.1,22.8,%,true,https://benchlm.ai/benchmarks/aamlcr,2026-12-29T19:15:05.882Z
+2026-12-11,OpenAI,GPT-6.3 Astra,41.1,%,true,https://benchlm.ai/benchmarks/aamlcr,2026-12-29T19:15:05.882Z
+2026-12-18,Google DeepMind,Gemini Helium,35.6,%,true,https://benchlm.ai/benchmarks/aamlcr,2026-12-29T19:15:05.882Z
+2026-12-21,Anthropic,Claude Opus 5.6,58.9,%,true,https://benchlm.ai/benchmarks/aamlcr,2026-12-29T19:15:05.882Z

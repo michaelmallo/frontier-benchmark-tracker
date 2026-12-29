@@ -1,0 +1,27 @@
+date,lab,model_name,score,unit,is_frontier,source_url,retrieved_at
+2025-03-11,Google DeepMind,Gemma 3 27B,0.14,Index,true,https://benchlm.ai/benchmarks/aaagenticindex,2026-12-29T19:15:05.882Z
+2025-04-05,Meta,Llama 4 Maverick,0.62,Index,true,https://benchlm.ai/benchmarks/aaagenticindex,2026-12-29T19:15:05.882Z
+2025-06-17,Google DeepMind,Gemini 2.5 Pro,3.55,Index,true,https://benchlm.ai/benchmarks/aaagenticindex,2026-12-29T19:15:05.882Z
+2025-08-05,OpenAI,GPT-OSS 120B,6.21,Index,true,https://benchlm.ai/benchmarks/aaagenticindex,2026-12-29T19:15:05.882Z
+2025-08-07,OpenAI,GPT-5 mini,8.92,Index,true,https://benchlm.ai/benchmarks/aaagenticindex,2026-12-29T19:15:05.882Z
+2026-02-19,Google DeepMind,Gemini 3.1 Pro,10.31,Index,true,https://benchlm.ai/benchmarks/aaagenticindex,2026-12-29T19:15:05.882Z
+2026-03-17,OpenAI,GPT-5.4 mini,19.65,Index,true,https://benchlm.ai/benchmarks/aaagenticindex,2026-12-29T19:15:05.882Z
+2026-04-16,Anthropic,Claude Opus 4.7,39.49,Index,true,https://benchlm.ai/benchmarks/aaagenticindex,2026-12-29T19:15:05.882Z
+2026-04-17,SpaceXAI,Grok 4.3,17.24,Index,true,https://benchlm.ai/benchmarks/aaagenticindex,2026-12-29T19:15:05.882Z
+2026-04-23,OpenAI,GPT-5.5,37.32,Index,true,https://benchlm.ai/benchmarks/aaagenticindex,2026-12-29T19:15:05.882Z
+2026-05-19,Google DeepMind,Gemini 3.5 Flash,27.25,Index,true,https://benchlm.ai/benchmarks/aaagenticindex,2026-12-29T19:15:05.882Z
+2026-05-28,Anthropic,Claude Opus 4.8,42.59,Index,true,https://benchlm.ai/benchmarks/aaagenticindex,2026-12-29T19:15:05.882Z
+2026-06-09,Anthropic,Claude Fable 5,50.96,Index,true,https://benchlm.ai/benchmarks/aaagenticindex,2026-12-29T19:15:05.882Z
+2026-06-30,Anthropic,Claude Sonnet 5,44.28,Index,false,https://benchlm.ai/benchmarks/aaagenticindex,2026-12-29T19:15:05.882Z
+2026-07-08,SpaceXAI,Grok 4.5,42.09,Index,true,https://benchlm.ai/benchmarks/aaagenticindex,2026-12-29T19:15:05.882Z
+2026-07-09,Meta,Muse Spark 1.1,27.54,Index,true,https://benchlm.ai/benchmarks/aaagenticindex,2026-12-29T19:15:05.882Z
+2026-07-09,OpenAI,GPT-5.6 Sol,50.5,Index,true,https://benchlm.ai/benchmarks/aaagenticindex,2026-12-29T19:15:05.882Z
+2026-07-21,Google DeepMind,Gemini 3.6 Flash,30.15,Index,true,https://benchlm.ai/benchmarks/aaagenticindex,2026-12-29T19:15:05.882Z
+2026-07-24,Anthropic,Claude Opus 5,56.22,Index,true,https://benchlm.ai/benchmarks/aaagenticindex,2026-12-29T19:15:05.882Z
+2026-08-05,Meta,Muse Spark 1.2,43.96,Index,true,https://benchlm.ai/benchmarks/aaagenticindex,2026-12-29T19:15:05.882Z
+2026-08-12,SpaceXAI,Grok 4.6,53.36,Index,true,https://benchlm.ai/benchmarks/aaagenticindex,2026-12-29T19:15:05.882Z
+2026-08-13,Google DeepMind,Gemini 3.7 Flash,36.41,Index,true,https://benchlm.ai/benchmarks/aaagenticindex,2026-12-29T19:15:05.882Z
+2026-09-01,Anthropic,Claude Fable 5.1,57.97,Index,true,https://benchlm.ai/benchmarks/aaagenticindex,2026-12-29T19:15:05.882Z
+2026-09-02,Google DeepMind,Gemini 3.8 Flash,41.1,Index,true,https://benchlm.ai/benchmarks/aaagenticindex,2026-12-29T19:15:05.882Z
+2026-09-02,Meta,Muse Spark 1.3,55.71,Index,true,https://benchlm.ai/benchmarks/aaagenticindex,2026-12-29T19:15:05.882Z
+2026-09-03,OpenAI,GPT-6 Astra,51.46,Index,true,https://benchlm.ai/benchmarks/aaagenticindex,2026-12-29T19:15:05.882Z
