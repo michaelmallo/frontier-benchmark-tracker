@@ -23,7 +23,7 @@ Each benchmark is plotted as a single time-series chart showing each lab's **fro
   - Hover or keyboard-focus any frontier point to inspect exact model name, score, and release date.
   - Domain category sidebar navigation with category descriptions, search, saturation status filter, lab toggles, and local CSV download links.
   - Built-in **Refresh Data** button when running locally via `npm run dev`.
-- **Scheduled Updates**: Includes `.github/workflows/update-benchmarks.yml` to automatically refresh local CSVs weekly or on manual dispatch.
+- **Scheduled & On-Merge Updates**: `.github/workflows/deploy-pages.yml` automatically fetches the latest benchmark data, commits any changed CSVs back to `main`, builds the app, and deploys to GitHub Pages on every merge to `main`, every 4 hours (`cron: '17 */4 * * *'`), and on manual dispatch.
 
 ## Project Structure
 
@@ -48,7 +48,7 @@ frontier-benchmark-tracker/
 │   ├── styles.css
 │   └── types.ts
 └── .github/workflows/
-    └── update-benchmarks.yml
+    └── deploy-pages.yml
 ```
 
 ## Quick Start
