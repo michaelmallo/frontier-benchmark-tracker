@@ -852,13 +852,14 @@ async function scrapeAutomationBench() {
 }
 
 /**
- * BenchLeader GDPval-AA v2.1 leaderboard: https://www.benchleader.com/benchmarks/aa_gdpval
+ * BenchLeader generic leaderboard scraper: https://www.benchleader.com/benchmarks/<slug>
  * Extracts all model configurations from the Next.js RSC payload (`self.__next_f`).
  */
-async function scrapeBenchLeaderGdpval() {
-  const pageUrl = 'https://www.benchleader.com/benchmarks/aa_gdpval';
+async function scrapeBenchLeader(slug) {
+  const pageUrl = `https://www.benchleader.com/benchmarks/${slug}`;
   const res = await fetch(pageUrl, {
     headers: { 'User-Agent': 'frontier-benchmark-tracker/0.1 (+https://github.com)' },
+    cache: 'no-store',
   });
   if (!res.ok) return [];
   const html = await res.text();
@@ -936,8 +937,14 @@ const CUSTOM_BENCHMARK_SOURCES = {
     replaceExisting: true,
   },
   'Terminal-Bench Hard (AA)': {
-    label: 'artificialanalysis.ai/evaluations/terminalbench-hard',
-    fetchRows: scrapeTerminalBenchHardAA,
+    label: 'benchleader:aa_terminalbench_hard + artificialanalysis.ai',
+    fetchRows: async () => {
+      const [bl, aa] = await Promise.all([
+        scrapeBenchLeader('aa_terminalbench_hard').catch(() => []),
+        scrapeTerminalBenchHardAA().catch(() => []),
+      ]);
+      return [...bl, ...aa];
+    },
     replaceExisting: true,
   },
   'OSWorld 2.1': {
@@ -952,12 +959,18 @@ const CUSTOM_BENCHMARK_SOURCES = {
   },
   'GDPval-AA v2.1': {
     label: 'benchleader:aa_gdpval',
-    fetchRows: scrapeBenchLeaderGdpval,
+    fetchRows: () => scrapeBenchLeader('aa_gdpval'),
     replaceExisting: false,
   },
   'AA ITBench (IBM Research / AA)': {
-    label: 'artificialanalysis.ai/evaluations/itbench-aa',
-    fetchRows: scrapeAAItBench,
+    label: 'benchleader:aa_itbench_sre + artificialanalysis.ai',
+    fetchRows: async () => {
+      const [bl, aa] = await Promise.all([
+        scrapeBenchLeader('aa_itbench_sre').catch(() => []),
+        scrapeAAItBench().catch(() => []),
+      ]);
+      return [...bl, ...aa];
+    },
     replaceExisting: false,
   },
   'AutomationBench 1.5.3 (Zapier)': {
