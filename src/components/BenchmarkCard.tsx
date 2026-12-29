@@ -9,14 +9,12 @@ interface BenchmarkCardProps {
   benchmark: BenchmarkManifestEntry;
   cachedPoints?: BenchmarkDataPoint[];
   activeLabs: Set<LabName>;
-  refreshNonce: number;
 }
 
 export function BenchmarkCard({
   benchmark,
   cachedPoints,
   activeLabs,
-  refreshNonce,
 }: BenchmarkCardProps) {
   const cardRef = useRef<HTMLElement | null>(null);
   const [inView, setInView] = useState(false);
@@ -54,7 +52,7 @@ export function BenchmarkCard({
     setLoading(true);
     setError(null);
 
-    fetch(`./${benchmark.csvPath}?v=${refreshNonce}`)
+    fetch(`./${benchmark.csvPath}`)
       .then((res) => {
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         return res.text();
@@ -73,7 +71,7 @@ export function BenchmarkCard({
     return () => {
       cancelled = true;
     };
-  }, [hasCached, inView, benchmark.dataAvailable, benchmark.csvPath, refreshNonce]);
+  }, [hasCached, inView, benchmark.dataAvailable, benchmark.csvPath]);
 
   return (
     <article ref={cardRef} className="benchmark-card" id={`bench-${benchmark.slug}`}>

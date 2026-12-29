@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import {
-  RefreshCw,
+  Clock,
   Search,
   Layers,
   CheckCircle2,
@@ -23,6 +23,21 @@ import type {
 
 type StatusFilter = 'All' | BenchmarkStatus;
 
+function formatUtcTimestamp(iso: string): string {
+  const date = new Date(iso);
+  if (Number.isNaN(date.getTime())) return iso;
+  const formatted = date.toLocaleString('en-US', {
+    year: 'numeric',
+    month: 'short',
+    day: 'numeric',
+    hour: '2-digit',
+    minute: '2-digit',
+    hour12: false,
+    timeZone: 'UTC',
+  });
+  return `${formatted} UTC`;
+}
+
 export function App() {
   const [manifest, setManifest] = useState<BenchmarkManifest | null>(null);
   const [categories, setCategories] = useState<CategoriesMap>({});
@@ -37,9 +52,6 @@ export function App() {
     () => new Set(LABS.map((l) => l.id))
   );
 
-  const [refreshNonce, setRefreshNonce] = useState(0);
-  const [isRefreshing, setIsRefreshing] = useState(false);
-  const [refreshMessage, setRefreshMessage] = useState<string | null>(null);
   const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
 
   const activeFilterCount =
@@ -50,15 +62,15 @@ export function App() {
   useEffect(() => {
     let cancelled = false;
     Promise.all([
-      fetch(`./data/benchmarks/manifest.json?v=${refreshNonce}`).then((r) => {
+      fetch('./data/benchmarks/manifest.json').then((r) => {
         if (!r.ok) throw new Error(`Failed to load manifest (HTTP ${r.status})`);
         return r.json() as Promise<BenchmarkManifest>;
       }),
-      fetch(`./data/categories.json?v=${refreshNonce}`).then((r) => {
+      fetch('./data/categories.json').then((r) => {
         if (!r.ok) throw new Error(`Failed to load categories (HTTP ${r.status})`);
         return r.json() as Promise<CategoriesMap>;
       }),
-      fetch(`./data/benchmarks/frontier-cache.json?v=${refreshNonce}`)
+      fetch('./data/benchmarks/frontier-cache.json')
         .then((r) => (r.ok ? (r.json() as Promise<FrontierCache>) : null))
         .catch(() => null),
     ])
@@ -91,7 +103,7 @@ export function App() {
     return () => {
       cancelled = true;
     };
-  }, [refreshNonce]);
+  }, []);
 
   const toggleLab = (lab: LabName) => {
     setActiveLabs((prev) => {
@@ -103,27 +115,6 @@ export function App() {
       }
       return next;
     });
-  };
-
-  const handleRefreshData = async () => {
-    setIsRefreshing(true);
-    setRefreshMessage(null);
-    try {
-      const res = await fetch('/api/refresh', { method: 'POST' });
-      if (!res.ok) {
-        throw new Error('Live refresh is available in local dev mode (run `npm run fetch-data`).');
-      }
-      setRefreshNonce((n) => n + 1);
-      setRefreshMessage('Benchmark CSVs refreshed from upstream sources.');
-    } catch (err) {
-      setRefreshMessage(
-        err instanceof Error
-          ? err.message
-          : 'Run `npm run fetch-data` to refresh local benchmark CSVs.'
-      );
-    } finally {
-      setIsRefreshing(false);
-    }
   };
 
   const allCategories = useMemo(() => {
@@ -216,32 +207,17 @@ export function App() {
           </div>
 
           <div className="header-actions">
-            <button
-              type="button"
-              className="refresh-button"
-              onClick={handleRefreshData}
-              disabled={isRefreshing}
-            >
-              <RefreshCw size={15} className={isRefreshing ? 'spin' : ''} aria-hidden="true" />
-              {isRefreshing ? 'Refreshing CSVs…' : 'Refresh Data'}
-            </button>
+            <div className="auto-update-notice">
+              <Clock size={14} aria-hidden="true" />
+              <span>Data automatically updates every 4 hours</span>
+            </div>
             {manifest && (
               <span className="last-updated">
-                Updated {new Date(manifest.generatedAt).toLocaleDateString('en-US', {
-                  year: 'numeric',
-                  month: 'short',
-                  day: 'numeric',
-                })}
+                Last refreshed {formatUtcTimestamp(manifest.generatedAt)}
               </span>
             )}
           </div>
         </div>
-
-        {refreshMessage && (
-          <div className="refresh-banner" role="status">
-            {refreshMessage}
-          </div>
-        )}
 
         {manifest && (
           <div className="stats-strip" aria-label="Benchmark catalog summary">
@@ -455,7 +431,6 @@ export function App() {
                           benchmark={benchmark}
                           cachedPoints={cachedSeries[benchmark.slug]}
                           activeLabs={activeLabs}
-                          refreshNonce={refreshNonce}
                         />
                       ))}
                     </div>
