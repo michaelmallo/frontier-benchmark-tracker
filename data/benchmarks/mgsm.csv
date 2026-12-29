@@ -1,1 +1,7 @@
 date,lab,model_name,score,unit,is_frontier,source_url,retrieved_at
+2024-07-23,Meta,Llama 3.1 70B,86.9,%,true,https://benchlm.ai/benchmarks/mgsm,2026-12-29T19:04:00.773Z
+2024-09-12,OpenAI,o1-mini,89.9,%,true,https://benchlm.ai/benchmarks/mgsm,2026-12-29T19:04:00.773Z
+2024-10-22,Anthropic,Claude 3.5 Haiku,85.6,%,true,https://benchlm.ai/benchmarks/mgsm,2026-12-29T19:04:00.773Z
+2024-12-06,Meta,Llama 3.3 70B,91.1,%,true,https://benchlm.ai/benchmarks/mgsm,2026-12-29T19:04:00.773Z
+2025-02-27,OpenAI,GPT-4.5,86.9,%,false,https://benchlm.ai/benchmarks/mgsm,2026-12-29T19:04:00.773Z
+2025-04-16,OpenAI,o4-mini,93.7,%,true,https://benchlm.ai/benchmarks/mgsm,2026-12-29T19:04:00.773Z

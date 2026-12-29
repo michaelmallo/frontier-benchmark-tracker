@@ -1,1 +1,13 @@
 date,lab,model_name,score,unit,is_frontier,source_url,retrieved_at
+2026-06-30,Anthropic,Claude Sonnet 5 (Claude Code) xhigh,93.15,%,true,https://benchlm.ai/benchmarks/scale-swe-bench-pro-public-v2-full,2026-12-29T19:04:00.773Z
+2026-07-09,OpenAI,GPT 5.6 Sol (Codex) xhigh,95.5,%,true,https://benchlm.ai/benchmarks/scale-swe-bench-pro-public-v2-full,2026-12-29T19:04:00.773Z
+2026-07-24,Anthropic,Claude Opus 5 (Claude Code) xhigh,99.4,%,true,https://benchlm.ai/benchmarks/scale-swe-bench-pro-public-v2-full,2026-12-29T19:04:00.773Z
+2026-09-01,Anthropic,Claude Fable 5.1 (Claude Code) high,99.1,%,false,https://benchlm.ai/benchmarks/scale-swe-bench-pro-public-v2-full,2026-12-29T19:04:00.773Z
+2026-09-02,Google DeepMind,Gemini 3.8 Flash (mini-swe-agent) high,94.86,%,true,https://benchlm.ai/benchmarks/scale-swe-bench-pro-public-v2-full,2026-12-29T19:04:00.773Z
+2026-09-03,OpenAI,GPT 6 Astra (Codex) high,96.9,%,true,https://benchlm.ai/benchmarks/scale-swe-bench-pro-public-v2-full,2026-12-29T19:04:00.773Z
+2026-09-28,Anthropic,Claude Sonnet 5.5 (mini-swe-agent) xhigh,95.79,%,false,https://benchlm.ai/benchmarks/scale-swe-bench-pro-public-v2-full,2026-12-29T19:04:00.773Z
+2026-09-29,OpenAI,GPT 6.1 Sol (mini-swe-agent) xhigh,96.11,%,false,https://benchlm.ai/benchmarks/scale-swe-bench-pro-public-v2-full,2026-12-29T19:04:00.773Z
+2026-10-07,Anthropic,Claude Haiku 5.5 (mini-swe-agent) high,87.23,%,false,https://benchlm.ai/benchmarks/scale-swe-bench-pro-public-v2-full,2026-12-29T19:04:00.773Z
+2026-10-12,Meta,Muse Wonder 1.0 (mini-swe-agent) xhigh,96.73,%,true,https://benchlm.ai/benchmarks/scale-swe-bench-pro-public-v2-full,2026-12-29T19:04:00.773Z
+2026-10-13,Google DeepMind,Gemini 4 Argon (mini-swe-agent) high,99.22,%,true,https://benchlm.ai/benchmarks/scale-swe-bench-pro-public-v2-full,2026-12-29T19:04:00.773Z
+2026-10-15,Meta,Muse Spark Open (mini-swe-agent) xhigh,95.02,%,false,https://benchlm.ai/benchmarks/scale-swe-bench-pro-public-v2-full,2026-12-29T19:04:00.773Z
