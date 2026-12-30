@@ -784,6 +784,57 @@ async function scrapeExploitGym() {
 }
 
 /**
+ * Official Surge AI GDP.pdf leaderboard: https://surgehq.ai/benchmarks/gdp-pdf
+ * Extracts brand, model name, and `data-score` directly from the rendered leaderboard rows.
+ */
+async function scrapeSurgeGdpPdf() {
+  const pageUrl = 'https://surgehq.ai/benchmarks/gdp-pdf';
+  const res = await fetch(pageUrl, {
+    headers: { 'User-Agent': 'frontier-benchmark-tracker/0.1 (+https://github.com)' },
+    cache: 'no-store',
+  });
+  if (!res.ok) throw new Error(`Surge GDP.pdf HTTP ${res.status}`);
+  const html = await res.text();
+
+  const blocks = html.split('class="head-rank-table-name-wrap"').slice(1);
+  const rows = [];
+  for (const block of blocks) {
+    const slice = block.slice(0, 900);
+    const brandM = slice.match(/class="head-rank-table-brand"[^>]*>[\s\S]*?<div[^>]*>([^<]+)<\/div>/i);
+    const nameM = slice.match(/class="head-rank-table-name"[^>]*>[\s\S]*?<div[^>]*>([^<]+)<\/div>/i);
+    const scoreM = slice.match(/data-score="([0-9]+(?:\.[0-9]+)?)"/i);
+    if (!brandM || !nameM || !scoreM) continue;
+
+    const brand = stripHtml(brandM[1]).trim();
+    const rawName = stripHtml(nameM[1]).trim();
+    const score = Number(scoreM[1]);
+    if (!brand || !rawName || !Number.isFinite(score) || score < 0 || score > 100) continue;
+
+    const fullModel = rawName.toLowerCase().startsWith(brand.toLowerCase())
+      ? rawName
+      : `${brand} ${rawName}`;
+    const creator = normalizeLab(brand) || normalizeLab(fullModel);
+    if (!creator) continue;
+
+    // Strip reasoning tags and trailing "1.0" (e.g. "Muse Wonder 1.0" -> "Muse Wonder") for date lookup
+    const cleanSlug = fullModel
+      .replace(/\s*\([^)]*\)/g, '')
+      .replace(/\s+1\.0$/i, '')
+      .trim();
+
+    rows.push({
+      model: fullModel,
+      slug: cleanSlug,
+      creator,
+      score,
+      date: null,
+      sourceUrl: pageUrl,
+    });
+  }
+  return rows;
+}
+
+/**
  * Agents' Last Exam (ALE v1.1) official leaderboard API:
  * https://agents-last-exam.org/api/demo/leaderboard (split === 'full')
  */
@@ -1223,15 +1274,9 @@ const CUSTOM_BENCHMARK_SOURCES = {
     replaceExisting: false,
   },
   'GDP.pdf': {
-    label: 'benchleader:gdp_pdf + benchlm:gdp-pdf',
-    fetchRows: async () => {
-      const [bl, benchLm] = await Promise.all([
-        scrapeBenchLeader('gdp_pdf').catch(() => []),
-        scrapeBenchLm('gdp-pdf').catch(() => ({ rows: [] })),
-      ]);
-      return [...bl, ...(benchLm?.rows || [])];
-    },
-    replaceExisting: false,
+    label: 'surgehq.ai/benchmarks/gdp-pdf',
+    fetchRows: scrapeSurgeGdpPdf,
+    replaceExisting: true,
   },
 };
 
