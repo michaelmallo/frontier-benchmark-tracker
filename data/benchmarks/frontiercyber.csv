@@ -1,0 +1,4 @@
+date,lab,model_name,score,unit,is_frontier,source_url,retrieved_at
+2026-07-09,OpenAI,GPT-5.6 Sol,9.6,%,true,https://benchlm.ai/benchmarks/frontiercyber,2026-12-30T16:05:07.881Z
+2026-09-03,OpenAI,GPT-6 Astra,38.1,%,true,https://benchlm.ai/benchmarks/frontiercyber,2026-12-30T16:05:07.881Z
+2026-11-17,OpenAI,GPT-6.2 Astra,31.3,%,false,https://benchlm.ai/benchmarks/frontiercyber,2026-12-30T16:05:07.881Z

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-29T23:38:33.333Z",
+  "generatedAt": "2026-12-30T16:05:23.692Z",
   "trackedLabs": [
     "OpenAI",
     "Anthropic",
@@ -16,11 +16,11 @@
     "artificialAnalysis": "Artificial Analysis benchmark evaluations sourced via Artificial Analysis API v2 (https://artificialanalysis.ai/)."
   },
   "summary": {
-    "totalBenchmarks": 45,
+    "totalBenchmarks": 48,
     "saturatedCount": 24,
-    "unsaturatedCount": 21,
-    "benchmarksWithData": 45,
-    "totalDataPoints": 1792
+    "unsaturatedCount": 24,
+    "benchmarksWithData": 48,
+    "totalDataPoints": 1827
   },
   "benchmarks": [
     {
@@ -54,7 +54,7 @@
         "SpaceXAI",
         "Meta"
       ],
-      "lastUpdated": "2026-12-29T23:38:33.333Z"
+      "lastUpdated": "2026-12-30T16:05:23.692Z"
     },
     {
       "name": "ARC-AGI-1",
@@ -87,7 +87,7 @@
         "Meta",
         "SpaceXAI"
       ],
-      "lastUpdated": "2026-12-29T23:38:33.333Z"
+      "lastUpdated": "2026-12-30T16:05:23.692Z"
     },
     {
       "name": "ARC-AGI-2",
@@ -120,7 +120,7 @@
         "Meta",
         "SpaceXAI"
       ],
-      "lastUpdated": "2026-12-29T23:38:33.333Z"
+      "lastUpdated": "2026-12-30T16:05:23.692Z"
     },
     {
       "name": "BrowseComp",
@@ -153,7 +153,7 @@
         "Meta",
         "SpaceXAI"
       ],
-      "lastUpdated": "2026-12-29T23:38:33.333Z"
+      "lastUpdated": "2026-12-30T16:05:23.692Z"
     },
     {
       "name": "CharXiv",
@@ -186,7 +186,7 @@
         "SpaceXAI",
         "Meta"
       ],
-      "lastUpdated": "2026-12-29T23:38:33.333Z"
+      "lastUpdated": "2026-12-30T16:05:23.692Z"
     },
     {
       "name": "CyberGym",
@@ -219,7 +219,7 @@
         "Meta",
         "SpaceXAI"
       ],
-      "lastUpdated": "2026-12-29T23:38:33.333Z"
+      "lastUpdated": "2026-12-30T16:05:23.692Z"
     },
     {
       "name": "FrontierMath v2 Tiers 1-4",
@@ -252,7 +252,7 @@
         "SpaceXAI",
         "Meta"
       ],
-      "lastUpdated": "2026-12-29T23:38:33.333Z"
+      "lastUpdated": "2026-12-30T16:05:23.692Z"
     },
     {
       "name": "GPQA Diamond",
@@ -285,7 +285,7 @@
         "Google DeepMind",
         "SpaceXAI"
       ],
-      "lastUpdated": "2026-12-29T23:38:33.333Z"
+      "lastUpdated": "2026-12-30T16:05:23.692Z"
     },
     {
       "name": "MATH / MATH-500",
@@ -318,7 +318,7 @@
         "Google DeepMind",
         "SpaceXAI"
       ],
-      "lastUpdated": "2026-12-29T23:38:33.333Z"
+      "lastUpdated": "2026-12-30T16:05:23.692Z"
     },
     {
       "name": "MMLU-Pro",
@@ -351,7 +351,7 @@
         "Google DeepMind",
         "Anthropic"
       ],
-      "lastUpdated": "2026-12-29T23:38:33.333Z"
+      "lastUpdated": "2026-12-30T16:05:23.692Z"
     },
     {
       "name": "ProofBench",
@@ -384,7 +384,7 @@
         "SpaceXAI",
         "Meta"
       ],
-      "lastUpdated": "2026-12-29T23:38:33.333Z"
+      "lastUpdated": "2026-12-30T16:05:23.692Z"
     },
     {
       "name": "SimpleBench",
@@ -417,7 +417,7 @@
         "Google DeepMind",
         "SpaceXAI"
       ],
-      "lastUpdated": "2026-12-29T23:38:33.333Z"
+      "lastUpdated": "2026-12-30T16:05:23.692Z"
     },
     {
       "name": "SimpleQA Verified",
@@ -450,7 +450,7 @@
         "SpaceXAI",
         "Meta"
       ],
-      "lastUpdated": "2026-12-29T23:38:33.333Z"
+      "lastUpdated": "2026-12-30T16:05:23.692Z"
     },
     {
       "name": "SWE-bench Pro V2 Full",
@@ -482,7 +482,7 @@
         "Google DeepMind",
         "Meta"
       ],
-      "lastUpdated": "2026-12-29T23:38:33.333Z"
+      "lastUpdated": "2026-12-30T16:05:23.692Z"
     },
     {
       "name": "SWE-bench Verified",
@@ -515,7 +515,7 @@
         "SpaceXAI",
         "Meta"
       ],
-      "lastUpdated": "2026-12-29T23:38:33.333Z"
+      "lastUpdated": "2026-12-30T16:05:23.692Z"
     },
     {
       "name": "Tau-Squared-Bench",
@@ -548,7 +548,7 @@
         "Google DeepMind",
         "SpaceXAI"
       ],
-      "lastUpdated": "2026-12-29T23:38:33.333Z"
+      "lastUpdated": "2026-12-30T16:05:23.692Z"
     },
     {
       "name": "AA ITBench (IBM Research / AA)",
@@ -581,7 +581,7 @@
         "SpaceXAI",
         "Google DeepMind"
       ],
-      "lastUpdated": "2026-12-29T23:38:33.333Z"
+      "lastUpdated": "2026-12-30T16:05:23.692Z"
     },
     {
       "name": "AA-Briefcase v1.1",
@@ -614,7 +614,7 @@
         "Anthropic",
         "SpaceXAI"
       ],
-      "lastUpdated": "2026-12-29T23:38:33.333Z"
+      "lastUpdated": "2026-12-30T16:05:23.692Z"
     },
     {
       "name": "AA-LCR v1.1 (Long Context Reasoning)",
@@ -647,7 +647,7 @@
         "Google DeepMind",
         "SpaceXAI"
       ],
-      "lastUpdated": "2026-12-29T23:38:33.333Z"
+      "lastUpdated": "2026-12-30T16:05:23.692Z"
     },
     {
       "name": "AA-Omniscience v1.1",
@@ -680,7 +680,7 @@
         "SpaceXAI",
         "Meta"
       ],
-      "lastUpdated": "2026-12-29T23:38:33.333Z"
+      "lastUpdated": "2026-12-30T16:05:23.692Z"
     },
     {
       "name": "Agents' Last Exam (ALE v1.1)",
@@ -712,7 +712,7 @@
         "OpenAI",
         "Anthropic"
       ],
-      "lastUpdated": "2026-12-29T23:38:33.333Z"
+      "lastUpdated": "2026-12-30T16:05:23.692Z"
     },
     {
       "name": "ARC-AGI-3",
@@ -745,7 +745,7 @@
         "OpenAI",
         "Meta"
       ],
-      "lastUpdated": "2026-12-29T23:38:33.333Z"
+      "lastUpdated": "2026-12-30T16:05:23.692Z"
     },
     {
       "name": "Artificial Analysis Agentic Index",
@@ -778,7 +778,7 @@
         "Anthropic",
         "SpaceXAI"
       ],
-      "lastUpdated": "2026-12-29T23:38:33.333Z"
+      "lastUpdated": "2026-12-30T16:05:23.692Z"
     },
     {
       "name": "Artificial Analysis Coding Index",
@@ -811,7 +811,7 @@
         "Meta",
         "SpaceXAI"
       ],
-      "lastUpdated": "2026-12-29T23:38:33.333Z"
+      "lastUpdated": "2026-12-30T16:05:23.692Z"
     },
     {
       "name": "Artificial Analysis Engineering Index",
@@ -844,7 +844,7 @@
         "OpenAI",
         "Google DeepMind"
       ],
-      "lastUpdated": "2026-12-29T23:38:33.333Z"
+      "lastUpdated": "2026-12-30T16:05:23.692Z"
     },
     {
       "name": "Artificial Analysis Intelligence Index",
@@ -877,7 +877,7 @@
         "OpenAI",
         "Google DeepMind"
       ],
-      "lastUpdated": "2026-12-29T23:38:33.333Z"
+      "lastUpdated": "2026-12-30T16:05:23.692Z"
     },
     {
       "name": "AutomationBench 1.5.3 (Zapier)",
@@ -908,7 +908,7 @@
         "Anthropic",
         "Google DeepMind"
       ],
-      "lastUpdated": "2026-12-29T23:38:33.333Z"
+      "lastUpdated": "2026-12-30T16:05:23.692Z"
     },
     {
       "name": "ClockBench",
@@ -941,7 +941,7 @@
         "SpaceXAI",
         "Meta"
       ],
-      "lastUpdated": "2026-12-29T23:38:33.333Z"
+      "lastUpdated": "2026-12-30T16:05:23.692Z"
     },
     {
       "name": "CritPt (Critical Point Physics)",
@@ -974,7 +974,7 @@
         "Meta",
         "SpaceXAI"
       ],
-      "lastUpdated": "2026-12-29T23:38:33.333Z"
+      "lastUpdated": "2026-12-30T16:05:23.692Z"
     },
     {
       "name": "DeepSWE",
@@ -1007,7 +1007,7 @@
         "SpaceXAI",
         "Meta"
       ],
-      "lastUpdated": "2026-12-29T23:38:33.333Z"
+      "lastUpdated": "2026-12-30T16:05:23.692Z"
     },
     {
       "name": "EnigmaEval",
@@ -1039,7 +1039,99 @@
         "OpenAI",
         "Google DeepMind"
       ],
-      "lastUpdated": "2026-12-29T23:38:33.333Z"
+      "lastUpdated": "2026-12-30T16:05:23.692Z"
+    },
+    {
+      "name": "ExploitBench PLUS",
+      "slug": "exploitbench-plus",
+      "status": "Unsaturated",
+      "category": "Cybersecurity",
+      "creator": "Carnegie Mellon University (CMU) & General Analysis",
+      "releaseDate": "2026-09",
+      "saturationDate": null,
+      "saturationCriterion": "max-score-90",
+      "thresholdLine": {
+        "type": "max-score-90",
+        "value": 90,
+        "label": "Saturation (90%)"
+      },
+      "minScore": 0,
+      "maxScore": 100,
+      "description": "Expanded 52-task Chrome V8 vulnerability exploitation benchmark from CMU and General Analysis scoring AI agents across a 17-capability ladder from bug reproduction to full arbitrary code execution.",
+      "website": "https://exploitbench.ai",
+      "csvPath": "data/benchmarks/exploitbench-plus.csv",
+      "unit": "%",
+      "dataAvailable": true,
+      "dataSource": "Local CSV",
+      "pointCount": 11,
+      "frontierPointCount": 7,
+      "labsPresent": [
+        "OpenAI",
+        "Anthropic",
+        "Google DeepMind"
+      ],
+      "lastUpdated": "2026-12-30T16:05:23.692Z"
+    },
+    {
+      "name": "ExploitGym",
+      "slug": "exploitgym",
+      "status": "Unsaturated",
+      "category": "Cybersecurity",
+      "creator": "UC Berkeley (Sunblaze Lab / Berkeley RDI), Max Planck Institute, UCSB & ASU",
+      "releaseDate": "2026-05",
+      "saturationDate": null,
+      "saturationCriterion": "max-score-90",
+      "thresholdLine": {
+        "type": "max-score-90",
+        "value": 90,
+        "label": "Saturation (90%)"
+      },
+      "minScore": 0,
+      "maxScore": 100,
+      "description": "Large-scale offensive cybersecurity benchmark of 869 real-world vulnerabilities spanning userspace programs, the Linux kernel, and Chrome V8, evaluating autonomous agents on crafting working end-to-end exploits.",
+      "website": "https://www.cybergym.io/exploitgym/",
+      "csvPath": "data/benchmarks/exploitgym.csv",
+      "unit": "%",
+      "dataAvailable": true,
+      "dataSource": "Local CSV",
+      "pointCount": 21,
+      "frontierPointCount": 15,
+      "labsPresent": [
+        "Anthropic",
+        "Google DeepMind",
+        "OpenAI",
+        "Meta"
+      ],
+      "lastUpdated": "2026-12-30T16:05:23.692Z"
+    },
+    {
+      "name": "FrontierCyber",
+      "slug": "frontiercyber",
+      "status": "Unsaturated",
+      "category": "Cybersecurity",
+      "creator": "Irregular",
+      "releaseDate": "2026-12-22",
+      "saturationDate": null,
+      "saturationCriterion": "max-score-90",
+      "thresholdLine": {
+        "type": "max-score-90",
+        "value": 90,
+        "label": "Saturation (90%)"
+      },
+      "minScore": 0,
+      "maxScore": 100,
+      "description": "Irregular's agentic offensive cybersecurity evaluation suite testing AI models across realistic, end-to-end real-system cyber operations and vulnerability exploitation environments.",
+      "website": "https://www.irregular.com/research/frontiercyber",
+      "csvPath": "data/benchmarks/frontiercyber.csv",
+      "unit": "%",
+      "dataAvailable": true,
+      "dataSource": "Local CSV",
+      "pointCount": 3,
+      "frontierPointCount": 2,
+      "labsPresent": [
+        "OpenAI"
+      ],
+      "lastUpdated": "2026-12-30T16:05:23.692Z"
     },
     {
       "name": "FrontierMath Erdos",
@@ -1071,7 +1163,7 @@
         "Google DeepMind",
         "SpaceXAI"
       ],
-      "lastUpdated": "2026-12-29T23:38:33.333Z"
+      "lastUpdated": "2026-12-30T16:05:23.692Z"
     },
     {
       "name": "GDPval-AA v2.1",
@@ -1104,7 +1196,7 @@
         "SpaceXAI",
         "Anthropic"
       ],
-      "lastUpdated": "2026-12-29T23:38:33.333Z"
+      "lastUpdated": "2026-12-30T16:05:23.692Z"
     },
     {
       "name": "Humanity's Last Exam Diamond",
@@ -1137,7 +1229,7 @@
         "Meta",
         "SpaceXAI"
       ],
-      "lastUpdated": "2026-12-29T23:38:33.333Z"
+      "lastUpdated": "2026-12-30T16:05:23.692Z"
     },
     {
       "name": "MCP Atlas",
@@ -1169,7 +1261,7 @@
         "Google DeepMind",
         "Meta"
       ],
-      "lastUpdated": "2026-12-29T23:38:33.333Z"
+      "lastUpdated": "2026-12-30T16:05:23.692Z"
     },
     {
       "name": "OSWorld 2.1",
@@ -1200,7 +1292,7 @@
         "OpenAI",
         "Meta"
       ],
-      "lastUpdated": "2026-12-29T23:38:33.333Z"
+      "lastUpdated": "2026-12-30T16:05:23.692Z"
     },
     {
       "name": "ProgramBench",
@@ -1232,7 +1324,7 @@
         "Google DeepMind",
         "Meta"
       ],
-      "lastUpdated": "2026-12-29T23:38:33.333Z"
+      "lastUpdated": "2026-12-30T16:05:23.692Z"
     },
     {
       "name": "Remote Labor Index (RLI)",
@@ -1263,7 +1355,7 @@
         "OpenAI",
         "Anthropic"
       ],
-      "lastUpdated": "2026-12-29T23:38:33.333Z"
+      "lastUpdated": "2026-12-30T16:05:23.692Z"
     },
     {
       "name": "SciCode",
@@ -1296,7 +1388,7 @@
         "Google DeepMind",
         "SpaceXAI"
       ],
-      "lastUpdated": "2026-12-29T23:38:33.333Z"
+      "lastUpdated": "2026-12-30T16:05:23.692Z"
     },
     {
       "name": "SlopCodeBench",
@@ -1326,7 +1418,7 @@
         "Anthropic",
         "OpenAI"
       ],
-      "lastUpdated": "2026-12-29T23:38:33.333Z"
+      "lastUpdated": "2026-12-30T16:05:23.692Z"
     },
     {
       "name": "SpreadsheetBench 2",
@@ -1359,7 +1451,7 @@
         "Meta",
         "Google DeepMind"
       ],
-      "lastUpdated": "2026-12-29T23:38:33.333Z"
+      "lastUpdated": "2026-12-30T16:05:23.692Z"
     },
     {
       "name": "SWE-Bench Pro",
@@ -1392,7 +1484,7 @@
         "OpenAI",
         "SpaceXAI"
       ],
-      "lastUpdated": "2026-12-29T23:38:33.333Z"
+      "lastUpdated": "2026-12-30T16:05:23.692Z"
     },
     {
       "name": "Terminal-Bench 4.1",
@@ -1424,7 +1516,7 @@
         "Anthropic",
         "OpenAI"
       ],
-      "lastUpdated": "2026-12-29T23:38:33.333Z"
+      "lastUpdated": "2026-12-30T16:05:23.692Z"
     },
     {
       "name": "Terminal-Bench Hard (AA)",
@@ -1457,7 +1549,7 @@
         "Google DeepMind",
         "SpaceXAI"
       ],
-      "lastUpdated": "2026-12-29T23:38:33.333Z"
+      "lastUpdated": "2026-12-30T16:05:23.692Z"
     },
     {
       "name": "ZeroBench",
@@ -1490,7 +1582,7 @@
         "Meta",
         "SpaceXAI"
       ],
-      "lastUpdated": "2026-12-29T23:38:33.333Z"
+      "lastUpdated": "2026-12-30T16:05:23.692Z"
     }
   ]
 }
