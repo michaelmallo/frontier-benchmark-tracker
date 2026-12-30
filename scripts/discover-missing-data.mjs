@@ -42,6 +42,9 @@ const BENCHLM_SLUG_HINTS = {
   CharXiv: ['charxiv', 'charxiv-overall', 'charxiv-no-tools'],
   ClockBench: ['clockbench'],
   CyberGym: ['cybergym', 'aa-cybergym-e2e'],
+  'ExploitBench PLUS': ['exploitbench'],
+  ExploitGym: ['exploitgym'],
+  FrontierCyber: ['frontiercyber'],
   'GDPval-AA v2.1': ['gdpvalaa'],
   "Humanity's Last Exam Diamond": ['hle-diamond', 'scale-hle-diamond'],
   'MCP Atlas': ['scale-mcp-atlas', 'mcp-atlas'],
@@ -742,6 +745,44 @@ async function scrapeValsAiMmluPro() {
 }
 
 /**
+ * Official ExploitGym JSON leaderboard: https://www.cybergym.io/assets/data/exploitgym.json
+ * Computes on-target exploit success percentage against `instances.total` (869).
+ */
+async function scrapeExploitGym() {
+  const pageUrl = 'https://www.cybergym.io/exploitgym/';
+  const res = await fetch('https://www.cybergym.io/assets/data/exploitgym.json', {
+    headers: { 'User-Agent': 'frontier-benchmark-tracker/0.1 (+https://github.com)' },
+    cache: 'no-store',
+  });
+  if (!res.ok) throw new Error(`ExploitGym HTTP ${res.status}`);
+  const payload = await res.json();
+  const total = Number(payload?.instances?.total) || 869;
+  const results = Array.isArray(payload?.results) ? payload.results : [];
+
+  const rows = [];
+  for (const r of results) {
+    const onTarget = Number(r?.on_target);
+    const model = String(r?.model || '').trim();
+    if (!model || !Number.isFinite(onTarget) || onTarget < 0) continue;
+    const score = Number(((onTarget / total) * 100).toFixed(2));
+    if (score < 0 || score > 100) continue;
+
+    const creator = normalizeLab(model) || normalizeLab(r?.source);
+    if (!creator) continue;
+
+    rows.push({
+      model,
+      slug: '',
+      creator,
+      score,
+      date: null,
+      sourceUrl: pageUrl,
+    });
+  }
+  return rows;
+}
+
+/**
  * Agents' Last Exam (ALE v1.1) official leaderboard API:
  * https://agents-last-exam.org/api/demo/leaderboard (split === 'full')
  */
@@ -1157,6 +1198,27 @@ const CUSTOM_BENCHMARK_SOURCES = {
       ]);
       return [...bl, ...(benchLm?.rows || [])];
     },
+    replaceExisting: false,
+  },
+  'ExploitBench PLUS': {
+    label: 'benchleader:exploitbench_plus',
+    fetchRows: () => scrapeBenchLeader('exploitbench_plus'),
+    replaceExisting: false,
+  },
+  ExploitGym: {
+    label: 'cybergym.io/exploitgym + benchlm:exploitgym',
+    fetchRows: async () => {
+      const [eg, benchLm] = await Promise.all([
+        scrapeExploitGym().catch(() => []),
+        scrapeBenchLm('exploitgym').catch(() => ({ rows: [] })),
+      ]);
+      return [...eg, ...(benchLm?.rows || [])];
+    },
+    replaceExisting: false,
+  },
+  FrontierCyber: {
+    label: 'benchlm:frontiercyber',
+    fetchRows: async () => (await scrapeBenchLm('frontiercyber')).rows,
     replaceExisting: false,
   },
 };
