@@ -21,3 +21,5 @@ date,lab,model_name,score,unit,is_frontier,source_url,retrieved_at
 2026-11-17,OpenAI,GPT-6.2 Astra (default),85.62,%,false,https://www.benchleader.com/benchmarks/kaggle_browsecomp,2026-12-29T23:22:19.554Z
 2026-11-18,Google DeepMind,Gemini 4 Neon (default),86.41,%,false,https://www.benchleader.com/benchmarks/kaggle_browsecomp,2026-12-29T23:22:19.554Z
 2026-12-11,OpenAI,GPT-6.3 Astra (default),86.81,%,false,https://www.benchleader.com/benchmarks/kaggle_browsecomp,2026-12-29T23:22:19.554Z
+2026-12-18,Google DeepMind,Gemini Helium (default),81.96,%,false,https://www.benchleader.com/benchmarks/kaggle_browsecomp,2026-12-30T17:35:30.632Z
+2026-12-21,Anthropic,Claude Sonnet 5.6 (default),71.46,%,false,https://www.benchleader.com/benchmarks/kaggle_browsecomp,2026-12-30T17:35:30.632Z

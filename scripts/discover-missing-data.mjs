@@ -44,6 +44,7 @@ const BENCHLM_SLUG_HINTS = {
   CyberGym: ['cybergym', 'aa-cybergym-e2e'],
   'ExploitBench PLUS': ['exploitbench'],
   ExploitGym: ['exploitgym'],
+  FACTS: ['facts'],
   FrontierCyber: ['frontiercyber'],
   'GDP.pdf': ['gdp-pdf'],
   'GDPval-AA v2.1': ['gdpvalaa'],
@@ -1355,6 +1356,11 @@ const CUSTOM_BENCHMARK_SOURCES = {
   'AI4Sci-Bench': {
     label: 'benchleader:scale_ai4sci',
     fetchRows: () => scrapeBenchLeader('scale_ai4sci'),
+    replaceExisting: false,
+  },
+  FACTS: {
+    label: 'benchlm:facts',
+    fetchRows: async () => (await scrapeBenchLm('facts')).rows,
     replaceExisting: false,
   },
 };
