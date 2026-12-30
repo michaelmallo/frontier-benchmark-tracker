@@ -21,11 +21,7 @@
   },
   "Knowledge Work & Business Automation": {
     "slug": "knowledge-work-and-business-automation",
-    "description": "Benchmarks economically valuable, long-horizon professional workflows across real occupations—producing spreadsheets, memos, presentations, freelance deliverables, and running simulated business operations."
-  },
-  "Long-Context Reasoning": {
-    "slug": "long-context-reasoning",
-    "description": "Tests comprehension, retrieval, and multi-hop reasoning across tens of thousands to millions of tokens—spanning multi-document legal/financial corpora, multi-page multimodal PDFs, large codebases, and synthetic graph traversals."
+    "description": "Benchmarks economically valuable, long-horizon professional workflows across real occupations—producing spreadsheets, memos, presentations, freelance deliverables, and multi-document legal/financial reasoning."
   },
   "Mathematics & Formal Proof": {
     "slug": "mathematics-and-formal-proof",
