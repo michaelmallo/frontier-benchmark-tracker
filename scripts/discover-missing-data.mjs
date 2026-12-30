@@ -835,6 +835,74 @@ async function scrapeSurgeGdpPdf() {
 }
 
 /**
+ * Kaggle clean 77-task AA-LCR audit top-10 scores:
+ * https://www.kaggle.com/blog/aa-lcr-the-difference-in-long-context-reasoning-is-cost/
+ * Extracts the top-10 accuracy table on the 77 solvable tasks (plus the leading GPT-6.3 Astra 98.3% note).
+ */
+async function scrapeKaggleAaLcrClean() {
+  const pageUrl =
+    'https://www.kaggle.com/blog/aa-lcr-the-difference-in-long-context-reasoning-is-cost/';
+  const res = await fetch(pageUrl, {
+    headers: { 'User-Agent': 'frontier-benchmark-tracker/0.1 (+https://github.com)' },
+    cache: 'no-store',
+  });
+  if (!res.ok) throw new Error(`Kaggle AA-LCR HTTP ${res.status}`);
+  const raw = await res.text();
+  const dec = raw
+    .replace(/\\u003c/gi, '<')
+    .replace(/\\u003e/gi, '>')
+    .replace(/\\u0026/gi, '&')
+    .replace(/\\n/g, '\n')
+    .replace(/\\"/g, '"');
+
+  const rows = [];
+  const tableMatch = dec.match(/<table[\s\S]*?<\/table>/i);
+  if (tableMatch) {
+    const trs = [...tableMatch[0].matchAll(/<tr[\s\S]*?<\/tr>/gi)];
+    for (const tr of trs.slice(1)) {
+      const cells = [...tr[0].matchAll(/<t[hd][^>]*>([\s\S]*?)<\/t[hd]>/gi)].map((m) =>
+        stripHtml(m[1]).trim()
+      );
+      if (cells.length < 3) continue;
+      const model = cells[0];
+      const score = Number(cells[2].replace(/[^0-9.-]/g, ''));
+      if (!model || !Number.isFinite(score) || score < 0 || score > 100) continue;
+      const creator = normalizeLab(model);
+      if (!creator) continue;
+      const cleanSlug = model.replace(/\s*\([^)]*\)/g, '').trim();
+      rows.push({
+        model: `${model} [77-task clean]`,
+        slug: cleanSlug,
+        creator,
+        score,
+        date: null,
+        sourceUrl: pageUrl,
+      });
+    }
+  }
+
+  // Also capture the leading model explicitly cited in the Kaggle clean-77 prose ("86.6% to 98.3% scores, with GPT-6.3 Astra leading")
+  const leaderMatch = dec.match(/to\s+(\d{2,3}(?:\.\d+)?)%\s+scores[^.]*?with\s+(GPT-[0-9.]+\s+\w+)\s+leading/i);
+  if (leaderMatch) {
+    const score = Number(leaderMatch[1]);
+    const model = leaderMatch[2].trim();
+    const creator = normalizeLab(model);
+    if (creator && Number.isFinite(score) && score >= 0 && score <= 100) {
+      rows.push({
+        model: `${model} [77-task clean]`,
+        slug: model,
+        creator,
+        score,
+        date: null,
+        sourceUrl: pageUrl,
+      });
+    }
+  }
+
+  return rows;
+}
+
+/**
  * Agents' Last Exam (ALE v1.1) official leaderboard API:
  * https://agents-last-exam.org/api/demo/leaderboard (split === 'full')
  */
@@ -1188,8 +1256,14 @@ const CUSTOM_BENCHMARK_SOURCES = {
     replaceExisting: false,
   },
   'AA-LCR v1.1 (Long Context Reasoning)': {
-    label: 'benchleader:aa_lcr',
-    fetchRows: () => scrapeBenchLeader('aa_lcr'),
+    label: 'benchleader:aa_lcr + kaggle:aa-lcr-77-clean',
+    fetchRows: async () => {
+      const [bl, kaggle] = await Promise.all([
+        scrapeBenchLeader('aa_lcr').catch(() => []),
+        scrapeKaggleAaLcrClean().catch(() => []),
+      ]);
+      return [...bl, ...kaggle];
+    },
     replaceExisting: false,
   },
   "Humanity's Last Exam Diamond": {
