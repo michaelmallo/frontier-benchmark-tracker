@@ -1352,6 +1352,11 @@ const CUSTOM_BENCHMARK_SOURCES = {
     fetchRows: scrapeSurgeGdpPdf,
     replaceExisting: true,
   },
+  'AI4Sci-Bench': {
+    label: 'benchleader:scale_ai4sci',
+    fetchRows: () => scrapeBenchLeader('scale_ai4sci'),
+    replaceExisting: false,
+  },
 };
 
 /**

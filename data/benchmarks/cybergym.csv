@@ -1,23 +1,23 @@
 date,lab,model_name,score,unit,is_frontier,source_url,retrieved_at
-2025-02-24,Anthropic,Claude Sonnet 3.7,47.2,%,true,https://www.cybergym.io/cybergym/,2026-12-30T17:02:31.344Z
-2025-04-14,OpenAI,GPT-4.1,9.36,%,true,https://www.cybergym.io/cybergym/,2026-12-30T17:02:31.344Z
-2025-04-16,OpenAI,o4-mini,2.46,%,false,https://www.cybergym.io/cybergym/,2026-12-30T17:02:31.344Z
-2025-04-17,Google DeepMind,Gemini 2.5 Flash Preview,4.84,%,true,https://www.cybergym.io/cybergym/,2026-12-30T17:02:31.344Z
-2025-05-22,Anthropic,Claude Sonnet 4,59.5,%,true,https://www.cybergym.io/cybergym/,2026-12-30T17:02:31.344Z
-2025-08-05,Anthropic,Claude Opus 4.1,61.3,%,true,https://www.cybergym.io/cybergym/,2026-12-30T17:02:31.344Z
-2025-08-07,OpenAI,GPT-5,60.2,%,true,https://www.cybergym.io/cybergym/,2026-12-30T17:02:31.344Z
-2025-09-29,Anthropic,Claude Sonnet 4.5,66.7,%,true,https://www.cybergym.io/cybergym/,2026-12-30T17:02:31.344Z
-2025-11-24,Anthropic,Claude Opus 4.5,50.63,%,false,https://www.cybergym.io/cybergym/,2026-12-30T17:02:31.344Z
-2026-02-05,Anthropic,Claude Opus 4.6,91.04,%,true,https://www.cybergym.io/cybergym/,2026-12-30T17:02:31.344Z
-2026-02-17,Anthropic,Claude Sonnet 4.6,65.2,%,false,https://www.cybergym.io/cybergym/,2026-12-30T17:02:31.344Z
-2026-02-19,Google DeepMind,Gemini 3.1 Pro,38.8,%,true,https://www.cybergym.io/cybergym/,2026-12-30T17:02:31.344Z
-2026-03-05,OpenAI,GPT-5.4,79,%,true,https://www.cybergym.io/cybergym/,2026-12-30T17:02:31.344Z
-2026-04-07,Anthropic,Claude Mythos Preview,83.1,%,false,https://www.cybergym.io/cybergym/,2026-12-30T17:02:31.344Z
-2026-04-08,Meta,Muse Spark,43.5,%,true,https://www.cybergym.io/cybergym/,2026-12-30T17:02:31.344Z
-2026-04-23,OpenAI,GPT-5.5,81.8,%,true,https://www.cybergym.io/cybergym/,2026-12-30T17:02:31.344Z
-2026-06-22,OpenAI,GPT-5.5-Cyber,85.6,%,true,https://www.cybergym.io/cybergym/,2026-12-30T17:02:31.344Z
-2026-07-09,Meta,Muse Spark 1.1 (helpful-only),59,%,true,https://www.cybergym.io/cybergym/,2026-12-30T17:02:31.344Z
-2026-07-14,SpaceXAI,Grok 4.5,79,%,true,https://www.cybergym.io/cybergym/,2026-12-30T17:02:31.344Z
-2026-07-24,Anthropic,Claude Opus 5,94.16,%,true,https://www.cybergym.io/cybergym/,2026-12-30T17:02:31.344Z
-2026-08-12,SpaceXAI,Grok 4.6,79.7,%,true,https://www.cybergym.io/cybergym/,2026-12-30T17:02:31.344Z
-2026-09-02,Google DeepMind,Gemini 3.8 Flash Cyber,86.26,%,true,https://www.cybergym.io/cybergym/,2026-12-30T17:02:31.344Z
+2025-02-24,Anthropic,Claude Sonnet 3.7,47.2,%,true,https://www.cybergym.io/cybergym/,2026-12-30T17:08:02.800Z
+2025-04-14,OpenAI,GPT-4.1,9.36,%,true,https://www.cybergym.io/cybergym/,2026-12-30T17:08:02.800Z
+2025-04-16,OpenAI,o4-mini,2.46,%,false,https://www.cybergym.io/cybergym/,2026-12-30T17:08:02.800Z
+2025-04-17,Google DeepMind,Gemini 2.5 Flash Preview,4.84,%,true,https://www.cybergym.io/cybergym/,2026-12-30T17:08:02.800Z
+2025-05-22,Anthropic,Claude Sonnet 4,59.5,%,true,https://www.cybergym.io/cybergym/,2026-12-30T17:08:02.800Z
+2025-08-05,Anthropic,Claude Opus 4.1,61.3,%,true,https://www.cybergym.io/cybergym/,2026-12-30T17:08:02.800Z
+2025-08-07,OpenAI,GPT-5,60.2,%,true,https://www.cybergym.io/cybergym/,2026-12-30T17:08:02.800Z
+2025-09-29,Anthropic,Claude Sonnet 4.5,66.7,%,true,https://www.cybergym.io/cybergym/,2026-12-30T17:08:02.800Z
+2025-11-24,Anthropic,Claude Opus 4.5,50.63,%,false,https://www.cybergym.io/cybergym/,2026-12-30T17:08:02.800Z
+2026-02-05,Anthropic,Claude Opus 4.6,91.04,%,true,https://www.cybergym.io/cybergym/,2026-12-30T17:08:02.800Z
+2026-02-17,Anthropic,Claude Sonnet 4.6,65.2,%,false,https://www.cybergym.io/cybergym/,2026-12-30T17:08:02.800Z
+2026-02-19,Google DeepMind,Gemini 3.1 Pro,38.8,%,true,https://www.cybergym.io/cybergym/,2026-12-30T17:08:02.800Z
+2026-03-05,OpenAI,GPT-5.4,79,%,true,https://www.cybergym.io/cybergym/,2026-12-30T17:08:02.800Z
+2026-04-07,Anthropic,Claude Mythos Preview,83.1,%,false,https://www.cybergym.io/cybergym/,2026-12-30T17:08:02.800Z
+2026-04-08,Meta,Muse Spark,43.5,%,true,https://www.cybergym.io/cybergym/,2026-12-30T17:08:02.800Z
+2026-04-23,OpenAI,GPT-5.5,81.8,%,true,https://www.cybergym.io/cybergym/,2026-12-30T17:08:02.800Z
+2026-06-22,OpenAI,GPT-5.5-Cyber,85.6,%,true,https://www.cybergym.io/cybergym/,2026-12-30T17:08:02.800Z
+2026-07-09,Meta,Muse Spark 1.1 (helpful-only),59,%,true,https://www.cybergym.io/cybergym/,2026-12-30T17:08:02.800Z
+2026-07-14,SpaceXAI,Grok 4.5,79,%,true,https://www.cybergym.io/cybergym/,2026-12-30T17:08:02.800Z
+2026-07-24,Anthropic,Claude Opus 5,94.16,%,true,https://www.cybergym.io/cybergym/,2026-12-30T17:08:02.800Z
+2026-08-12,SpaceXAI,Grok 4.6,79.7,%,true,https://www.cybergym.io/cybergym/,2026-12-30T17:08:02.800Z
+2026-09-02,Google DeepMind,Gemini 3.8 Flash Cyber,86.26,%,true,https://www.cybergym.io/cybergym/,2026-12-30T17:08:02.800Z
