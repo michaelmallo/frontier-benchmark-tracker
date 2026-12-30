@@ -1,0 +1,23 @@
+date,lab,model_name,score,unit,is_frontier,source_url,retrieved_at
+2025-12-17,Google DeepMind,Gemini 3 Flash Preview,63.78,%,true,https://benchlm.ai/benchmarks/facts,2026-12-30T17:35:30.632Z
+2026-02-19,Google DeepMind,Gemini 3.1 Pro Preview,69.15,%,true,https://benchlm.ai/benchmarks/facts,2026-12-30T17:35:30.632Z
+2026-04-02,Google DeepMind,Gemma 4 31B,50.08,%,false,https://benchlm.ai/benchmarks/facts,2026-12-30T17:35:30.632Z
+2026-07-09,OpenAI,GPT-5.6 Sol,70.57,%,true,https://benchlm.ai/benchmarks/facts,2026-12-30T17:35:30.632Z
+2026-07-21,Google DeepMind,Gemini 3.6 Flash,67.47,%,false,https://benchlm.ai/benchmarks/facts,2026-12-30T17:35:30.632Z
+2026-08-12,SpaceXAI,Grok 4.6,59.55,%,true,https://benchlm.ai/benchmarks/facts,2026-12-30T17:35:30.632Z
+2026-09-02,Google DeepMind,Gemini 3.8 Flash,71.21,%,true,https://benchlm.ai/benchmarks/facts,2026-12-30T17:35:30.632Z
+2026-09-03,OpenAI,GPT-6 Astra,78.11,%,true,https://benchlm.ai/benchmarks/facts,2026-12-30T17:35:30.632Z
+2026-09-21,SpaceXAI,Grok 4.7,62.34,%,true,https://benchlm.ai/benchmarks/facts,2026-12-30T17:35:30.632Z
+2026-09-22,Anthropic,Claude Opus 5.5,66.49,%,true,https://benchlm.ai/benchmarks/facts,2026-12-30T17:35:30.632Z
+2026-09-22,OpenAI,GPT-6 Sol,74.01,%,false,https://benchlm.ai/benchmarks/facts,2026-12-30T17:35:30.632Z
+2026-09-28,Anthropic,Claude Sonnet 5.5,58.7,%,false,https://benchlm.ai/benchmarks/facts,2026-12-30T17:35:30.632Z
+2026-09-29,OpenAI,GPT-6.1 Sol,76.8,%,false,https://benchlm.ai/benchmarks/facts,2026-12-30T17:35:30.632Z
+2026-09-30,Google DeepMind,Gemini 4 Argon,72.4,%,true,https://benchlm.ai/benchmarks/facts,2026-12-30T17:35:30.632Z
+2026-10-07,Anthropic,Claude Haiku 5.5,47.32,%,false,https://benchlm.ai/benchmarks/facts,2026-12-30T17:35:30.632Z
+2026-10-26,OpenAI,GPT-6.1 Terra,74.13,%,false,https://benchlm.ai/benchmarks/facts,2026-12-30T17:35:30.632Z
+2026-10-28,Google DeepMind,Gemini 4 Carbon,78.35,%,true,https://benchlm.ai/benchmarks/facts,2026-12-30T17:35:30.632Z
+2026-11-12,Google DeepMind,Gemini 4 Hydrogen,78.03,%,false,https://benchlm.ai/benchmarks/facts,2026-12-30T17:35:30.632Z
+2026-11-17,OpenAI,GPT-6.2 Sol,78.05,%,false,https://benchlm.ai/benchmarks/facts,2026-12-30T17:35:30.632Z
+2026-11-18,Google DeepMind,Gemini 4 Neon,81.01,%,true,https://benchlm.ai/benchmarks/facts,2026-12-30T17:35:30.632Z
+2026-12-18,Google DeepMind,Gemini Helium,78.62,%,false,https://benchlm.ai/benchmarks/facts,2026-12-30T17:35:30.632Z
+2026-12-21,Anthropic,Claude Sonnet 5.6,75.18,%,true,https://benchlm.ai/benchmarks/facts,2026-12-30T17:35:30.632Z
