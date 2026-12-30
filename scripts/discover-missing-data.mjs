@@ -45,6 +45,7 @@ const BENCHLM_SLUG_HINTS = {
   'ExploitBench PLUS': ['exploitbench'],
   ExploitGym: ['exploitgym'],
   FrontierCyber: ['frontiercyber'],
+  'GDP.pdf': ['gdp-pdf'],
   'GDPval-AA v2.1': ['gdpvalaa'],
   "Humanity's Last Exam Diamond": ['hle-diamond', 'scale-hle-diamond'],
   'MCP Atlas': ['scale-mcp-atlas', 'mcp-atlas'],
@@ -1219,6 +1220,17 @@ const CUSTOM_BENCHMARK_SOURCES = {
   FrontierCyber: {
     label: 'benchlm:frontiercyber',
     fetchRows: async () => (await scrapeBenchLm('frontiercyber')).rows,
+    replaceExisting: false,
+  },
+  'GDP.pdf': {
+    label: 'benchleader:gdp_pdf + benchlm:gdp-pdf',
+    fetchRows: async () => {
+      const [bl, benchLm] = await Promise.all([
+        scrapeBenchLeader('gdp_pdf').catch(() => []),
+        scrapeBenchLm('gdp-pdf').catch(() => ({ rows: [] })),
+      ]);
+      return [...bl, ...(benchLm?.rows || [])];
+    },
     replaceExisting: false,
   },
 };
