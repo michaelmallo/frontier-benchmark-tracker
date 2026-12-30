@@ -35,9 +35,9 @@
     "slug": "reasoning-and-commonsense",
     "description": "Probes fluid intelligence, abstract pattern induction, algorithmic deduction, and physical or social commonsense—from early NLI benchmarks (HellaSwag, WinoGrande) to novel grid-transformation and interactive exploration challenges (ARC-AGI)."
   },
-  "Science & Medicine": {
-    "slug": "science-and-medicine",
-    "description": "Assesses graduate- and research-level mastery across physics, chemistry, biology, bioinformatics, and clinical medicine—combining PhD-authored Q&A, medical board exams, numerical scientific coding, and real-world research workflows."
+  "Physical Sciences": {
+    "slug": "physical-sciences",
+    "description": "Assesses graduate- and research-level mastery across physics, chemistry, biology, and natural-science domains—combining PhD-authored Q&A, numerical scientific coding, and real-world research workflows."
   },
   "Software Engineering & Coding": {
     "slug": "software-engineering-and-coding",
