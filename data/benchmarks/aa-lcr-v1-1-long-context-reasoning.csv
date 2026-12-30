@@ -66,31 +66,32 @@ date,lab,model_name,score,unit,is_frontier,source_url,retrieved_at
 2026-07-08,SpaceXAI,Grok 4.5 (high),79.33,%,true,https://www.benchleader.com/benchmarks/aa_lcr,2026-12-29T22:46:31.776Z
 2026-07-09,Meta,Muse Spark 1.1 (xhigh),77.67,%,false,https://www.benchleader.com/benchmarks/aa_lcr,2026-12-29T22:46:31.776Z
 2026-07-09,OpenAI,GPT-5.6 Sol (max),84,%,false,https://www.benchleader.com/benchmarks/aa_lcr,2026-12-29T22:46:31.776Z
-2026-07-21,Google DeepMind,Gemini 3.6 Flash (high),80,%,false,https://www.benchleader.com/benchmarks/aa_lcr,2026-12-29T22:46:31.776Z
+2026-07-21,Google DeepMind,Gemini 3.5 Flash-Lite (High Reasoning) [77-task clean],86.6,%,true,https://www.kaggle.com/blog/aa-lcr-the-difference-in-long-context-reasoning-is-cost/,2026-12-30T16:52:59.162Z
 2026-07-24,Anthropic,Claude Opus 5 (medium),82,%,false,https://www.benchleader.com/benchmarks/aa_lcr,2026-12-29T22:46:31.776Z
 2026-08-05,Meta,Muse Spark 1.2 (xhigh),79,%,true,https://www.benchleader.com/benchmarks/aa_lcr,2026-12-29T22:46:31.776Z
 2026-08-10,Meta,Muse Glimmer (high),83.33,%,true,https://www.benchleader.com/benchmarks/aa_lcr,2026-12-29T22:46:31.776Z
 2026-08-12,SpaceXAI,Grok 4.6 (xhigh),81,%,true,https://www.benchleader.com/benchmarks/aa_lcr,2026-12-29T22:46:31.776Z
-2026-08-13,Google DeepMind,Gemini 3.7 Flash (medium),83,%,true,https://www.benchleader.com/benchmarks/aa_lcr,2026-12-29T22:46:31.776Z
+2026-08-13,Google DeepMind,Gemini 3.7 Flash (medium),83,%,false,https://www.benchleader.com/benchmarks/aa_lcr,2026-12-29T22:46:31.776Z
 2026-09-01,Anthropic,Claude Fable 5.1 (max),85.33,%,true,https://www.benchleader.com/benchmarks/aa_lcr,2026-12-29T22:46:31.776Z
-2026-09-02,Google DeepMind,Gemini 3.8 Flash (medium),84,%,true,https://www.benchleader.com/benchmarks/aa_lcr,2026-12-29T22:46:31.776Z
+2026-09-02,Google DeepMind,Gemini 3.8 Flash (High Reasoning) [77-task clean],96.5,%,true,https://www.kaggle.com/blog/aa-lcr-the-difference-in-long-context-reasoning-is-cost/,2026-12-30T16:52:59.162Z
 2026-09-02,Meta,Muse Spark 1.3 (xhigh),83,%,false,https://www.benchleader.com/benchmarks/aa_lcr,2026-12-29T22:46:31.776Z
 2026-09-03,OpenAI,GPT-6 Astra (max),80.67,%,false,https://www.benchleader.com/benchmarks/aa_lcr,2026-12-29T22:46:31.776Z
 2026-09-21,SpaceXAI,Grok 4.7 (low),80,%,false,https://www.benchleader.com/benchmarks/aa_lcr,2026-12-29T22:46:31.776Z
 2026-09-22,Anthropic,Claude Opus 5.5 (max),84.67,%,false,https://www.benchleader.com/benchmarks/aa_lcr,2026-12-29T22:46:31.776Z
-2026-09-22,OpenAI,GPT-6 Sol (max),83.67,%,false,https://www.benchleader.com/benchmarks/aa_lcr,2026-12-29T22:46:31.776Z
-2026-09-28,Anthropic,Claude Sonnet 5.5 (max),82.67,%,false,https://www.benchleader.com/benchmarks/aa_lcr,2026-12-29T22:46:31.776Z
-2026-09-29,OpenAI,GPT-6.1 Sol (low),84,%,false,https://www.benchleader.com/benchmarks/aa_lcr,2026-12-29T22:46:31.776Z
-2026-09-30,Google DeepMind,Gemini 4 Argon (high),79.67,%,false,https://www.benchleader.com/benchmarks/aa_lcr,2026-12-29T22:46:31.776Z
+2026-09-22,OpenAI,GPT-6 Luna (Max Reasoning) [77-task clean],90,%,true,https://www.kaggle.com/blog/aa-lcr-the-difference-in-long-context-reasoning-is-cost/,2026-12-30T16:52:59.162Z
+2026-09-28,Anthropic,Claude Sonnet 5.5 (Max Reasoning) [77-task clean],97.4,%,true,https://www.kaggle.com/blog/aa-lcr-the-difference-in-long-context-reasoning-is-cost/,2026-12-30T16:52:59.162Z
+2026-09-29,OpenAI,GPT-6.1 Sol (Max Reasoning) [77-task clean],94.4,%,true,https://www.kaggle.com/blog/aa-lcr-the-difference-in-long-context-reasoning-is-cost/,2026-12-30T16:52:59.162Z
+2026-09-30,Google DeepMind,Gemini 4 Argon (High Reasoning) [77-task clean],93.9,%,false,https://www.kaggle.com/blog/aa-lcr-the-difference-in-long-context-reasoning-is-cost/,2026-12-30T16:52:59.162Z
 2026-10-07,Anthropic,Claude Haiku 5.5 (max),82.67,%,false,https://www.benchleader.com/benchmarks/aa_lcr,2026-12-29T22:46:31.776Z
 2026-10-12,Meta,Muse Wonder Full (max),83.67,%,true,https://www.benchleader.com/benchmarks/aa_lcr,2026-12-29T22:46:31.776Z
 2026-10-15,Meta,Muse Spark Open (xhigh),78.33,%,false,https://www.benchleader.com/benchmarks/aa_lcr,2026-12-29T22:46:31.776Z
 2026-10-26,OpenAI,GPT-6.1 Terra (max),82.67,%,false,https://www.benchleader.com/benchmarks/aa_lcr,2026-12-29T22:46:31.776Z
 2026-11-09,Anthropic,Claude Fable 5.2 (high),83.33,%,false,https://www.benchleader.com/benchmarks/aa_lcr,2026-12-29T22:46:31.776Z
 2026-11-10,Google DeepMind,Gemini 4 Carbon,19.4,%,false,https://benchlm.ai/benchmarks/aamlcr,2026-12-29T19:15:05.882Z
-2026-11-17,OpenAI,GPT-6.2 Sol,37.2,%,false,https://benchlm.ai/benchmarks/aamlcr,2026-12-29T19:15:05.882Z
+2026-11-12,Google DeepMind,Gemini 4 Hydrogen (High Reasoning) [77-task clean],92.6,%,false,https://www.kaggle.com/blog/aa-lcr-the-difference-in-long-context-reasoning-is-cost/,2026-12-30T16:52:59.162Z
+2026-11-17,OpenAI,GPT-6.2 Sol (Medium Reasoning) [77-task clean],97.4,%,true,https://www.kaggle.com/blog/aa-lcr-the-difference-in-long-context-reasoning-is-cost/,2026-12-30T16:52:59.162Z
 2026-11-18,Google DeepMind,Gemini 4 Neon,31.7,%,false,https://benchlm.ai/benchmarks/aamlcr,2026-12-29T19:15:05.882Z
 2026-12-08,Meta,Muse Ember 1.1,22.8,%,false,https://benchlm.ai/benchmarks/aamlcr,2026-12-29T19:15:05.882Z
-2026-12-11,OpenAI,GPT-6.3 Astra,41.1,%,false,https://benchlm.ai/benchmarks/aamlcr,2026-12-29T19:15:05.882Z
+2026-12-11,OpenAI,GPT-6.3 Astra [77-task clean],98.3,%,true,https://www.kaggle.com/blog/aa-lcr-the-difference-in-long-context-reasoning-is-cost/,2026-12-30T16:52:59.162Z
 2026-12-18,Google DeepMind,Gemini Helium,35.6,%,false,https://benchlm.ai/benchmarks/aamlcr,2026-12-29T19:15:05.882Z
 2026-12-21,Anthropic,Claude Opus 5.6,58.9,%,false,https://benchlm.ai/benchmarks/aamlcr,2026-12-29T19:15:05.882Z
