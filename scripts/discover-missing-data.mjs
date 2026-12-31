@@ -1793,6 +1793,21 @@ const CUSTOM_BENCHMARK_SOURCES = {
     fetchRows: scrapeVericodingBenchmark,
     replaceExisting: false,
   },
+  'MathArena LeanLean (Oct 2026)': {
+    label: 'benchleader:matharena_leanlean_oct_2026',
+    fetchRows: () => scrapeBenchLeader('matharena_leanlean_oct_2026'),
+    replaceExisting: false,
+  },
+  'MathArena ArXivLean (Sep 2026)': {
+    label: 'benchleader:matharena_arxivlean_sep_2026',
+    fetchRows: () => scrapeBenchLeader('matharena_arxivlean_sep_2026'),
+    replaceExisting: false,
+  },
+  ProofBench: {
+    label: 'benchleader:proofbench',
+    fetchRows: () => scrapeBenchLeader('proofbench'),
+    replaceExisting: false,
+  },
   'NVIDIA CVDP (Comprehensive Verilog Design Problems)': {
     label: 'benchlm:mercorcvdp',
     fetchRows: async () => (await scrapeBenchLm('mercorcvdp')).rows,

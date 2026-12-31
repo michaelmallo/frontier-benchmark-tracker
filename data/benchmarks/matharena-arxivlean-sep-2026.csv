@@ -1,0 +1,8 @@
+date,lab,model_name,score,unit,is_frontier,source_url,retrieved_at
+2026-09-03,OpenAI,GPT-6 Astra (max),37.74,%,true,https://www.benchleader.com/benchmarks/matharena_arxivlean_sep_2026,2026-12-31T17:14:23.024Z
+2026-09-22,Anthropic,Claude Opus 5.5 (high),47.17,%,true,https://www.benchleader.com/benchmarks/matharena_arxivlean_sep_2026,2026-12-31T17:14:23.024Z
+2026-09-29,OpenAI,GPT-6.1 Sol (max),35.85,%,false,https://www.benchleader.com/benchmarks/matharena_arxivlean_sep_2026,2026-12-31T17:14:23.024Z
+2026-09-30,Google DeepMind,Gemini 4 Argon (high),39.62,%,true,https://www.benchleader.com/benchmarks/matharena_arxivlean_sep_2026,2026-12-31T17:14:23.024Z
+2026-10-28,Google DeepMind,Gemini 4 Carbon (high),69.81,%,true,https://www.benchleader.com/benchmarks/matharena_arxivlean_sep_2026,2026-12-31T17:14:23.024Z
+2026-11-17,OpenAI,GPT-6.2 Astra (max),79.25,%,true,https://www.benchleader.com/benchmarks/matharena_arxivlean_sep_2026,2026-12-31T17:14:23.024Z
+2026-11-18,Google DeepMind,Gemini 4 Neon (high),84.91,%,true,https://www.benchleader.com/benchmarks/matharena_arxivlean_sep_2026,2026-12-31T17:14:23.024Z

@@ -1,5 +1,0 @@
-date,lab,model_name,score,unit,is_frontier,source_url,retrieved_at
-2024-03-04,Anthropic,Claude 3 Opus,67.8,%,true,https://arxiv.org/abs/2406.08467,2026-12-31T00:00:00.000Z
-2024-04-09,OpenAI,GPT-4 Turbo,59.8,%,true,https://arxiv.org/abs/2406.08467,2026-12-31T00:00:00.000Z
-2024-05-13,OpenAI,GPT-4o,59.3,%,false,https://arxiv.org/abs/2406.08467,2026-12-31T00:00:00.000Z
-2024-01-29,Meta,CodeLlama-7b-Instruct,28,%,true,https://arxiv.org/abs/2406.08467,2026-12-31T00:00:00.000Z
