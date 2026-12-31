@@ -12,6 +12,7 @@ import {
 } from 'lucide-react';
 import { LABS } from './lib/labs';
 import { BenchmarkCard } from './components/BenchmarkCard';
+import { BrandIcon } from './components/BrandIcon';
 import type {
   BenchmarkDataPoint,
   BenchmarkManifest,
@@ -246,7 +247,10 @@ export function App() {
   if (loadError) {
     return (
       <main className="error-screen">
-        <h1>Frontier Benchmark Tracker</h1>
+        <div className="error-brand">
+          <BrandIcon size={40} className="brand-icon" />
+          <h1>Frontier Benchmark Tracker</h1>
+        </div>
         <p>{loadError}</p>
         <p>
           Run <code>npm run fetch-data</code> to generate the local benchmark CSVs and manifest.
@@ -260,8 +264,13 @@ export function App() {
       <header className="top-header">
         <div className="header-inner">
           <div className="header-brand">
-            <div className="brand-kicker">AI Evaluation Observatory</div>
-            <h1>Frontier Benchmark Tracker</h1>
+            <div className="header-brand-row">
+              <BrandIcon size={48} className="brand-icon" />
+              <div className="header-brand-text">
+                <div className="brand-kicker">AI Evaluation Observatory</div>
+                <h1>Frontier Benchmark Tracker</h1>
+              </div>
+            </div>
             <p className="header-subtitle">
               Tracking frontier model scores over time across saturated and unsaturated AI
               benchmarks for OpenAI, Anthropic, Google DeepMind, Meta, and SpaceXAI.
