@@ -1304,57 +1304,54 @@ async function scrapeMultiSweBench() {
 }
 
 /**
- * Vericoding Benchmark (Beneficial AI Foundation & MIT, arXiv:2509.22908):
- * Aggregates official per-task pass rate across Dafny, Verus/Rust, and Lean 4
- * from vericoding_results_v1.csv.
+ * CRUST-bench (UT Austin, https://crust-bench.github.io/):
+ * Parses the official leaderboard table for C-to-safe-Rust transpilation
+ * and extracts the Test-Repair Test Pass % (column index 6).
  */
-async function scrapeVericodingBenchmark() {
-  const csvUrl =
-    'https://raw.githubusercontent.com/Beneficial-AI-Foundation/vericoding-benchmark/main/vericoding_results_v1.csv';
-  const sourceUrl = 'https://github.com/Beneficial-AI-Foundation/vericoding-benchmark';
-  const res = await fetch(csvUrl, {
+async function scrapeCrustBench() {
+  const pageUrl = 'https://crust-bench.github.io/';
+  const res = await fetch(pageUrl, {
     headers: { 'User-Agent': 'frontier-benchmark-tracker/0.1 (+https://github.com)' },
+    cache: 'no-store',
   });
   if (!res.ok) return [];
-  const text = await res.text();
-  const lines = text.split(/\r?\n/);
+  const html = await res.text();
 
-  const statsByLlm = new Map();
-  for (let i = 1; i < lines.length; i++) {
-    const line = lines[i];
-    if (!line) continue;
-    const cols = line.split(',');
-    const llm = (cols[1] || '').trim();
-    const ok = Number(cols[2]) === 1 ? 1 : 0;
-    if (!llm) continue;
-    const cur = statsByLlm.get(llm) || { ok: 0, total: 0 };
-    cur.ok += ok;
-    cur.total += 1;
-    statsByLlm.set(llm, cur);
-  }
-
-  const KNOWN_NAMES = {
-    'claude-opus-4.1': { model: 'Claude 4.1 Opus', date: '2025-08-05' },
-    'claude-sonnet-4': { model: 'Claude 4 Sonnet', date: '2025-05-22' },
-    'gemini-2.5-pro': { model: 'Gemini 2.5 Pro', date: '2025-06-17' },
-    'gemini-2.5-flash': { model: 'Gemini 2.5 Flash', date: '2025-06-17' },
-    'gpt-5': { model: 'GPT-5', date: '2025-08-07' },
-    'gpt-5-mini': { model: 'GPT-5 mini', date: '2025-08-07' },
-    'grok-code': { model: 'Grok Code Fast 1', date: '2025-08-28' },
+  const FALLBACK_DATES = {
+    'gpt-4o': '2024-05-13',
+    'gemini-1.5-pro': '2024-05-14',
+    'claude-3.5-sonnet-20240620': '2024-06-20',
+    'o1-preview-2024-09-12': '2024-09-12',
+    'o1-mini-2024-09-12': '2024-09-12',
+    'claude-3.7-sonnet-20250219': '2025-02-24',
+    'o3-2025-04-16': '2025-04-16',
+    'claude-opus-4-20250514': '2025-05-22',
+    'gpt-5 (high)': '2025-08-07',
+    'gemini-3-pro-preview': '2025-11-18',
+    'claude-4.5-opus': '2025-11-24',
   };
 
   const rows = [];
-  for (const [llm, st] of statsByLlm.entries()) {
-    const creator = normalizeLab(llm);
-    if (!creator || st.total === 0) continue;
-    const meta = KNOWN_NAMES[llm.toLowerCase()];
+  for (const tr of html.matchAll(/<tr[^>]*>([\s\S]*?)<\/tr>/gi)) {
+    const cells = [...tr[1].matchAll(/<t[dh][^>]*>([\s\S]*?)<\/t[dh]>/gi)].map((m) =>
+      m[1].replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim()
+    );
+    if (cells.length < 7) continue;
+    const rawModel = cells[0];
+    const testRepairPass = Number(cells[6]);
+    if (!rawModel || !Number.isFinite(testRepairPass) || testRepairPass < 0 || testRepairPass > 100) {
+      continue;
+    }
+    const creator = normalizeLab(rawModel);
+    if (!creator) continue;
+
     rows.push({
-      model: meta?.model || llm,
-      slug: llm,
+      model: rawModel,
+      slug: rawModel.replace(/\s*\([^)]*\)/g, '').trim(),
       creator,
-      score: Number(((st.ok / st.total) * 100).toFixed(2)),
-      date: meta?.date || null,
-      sourceUrl,
+      score: Number(testRepairPass.toFixed(2)),
+      date: FALLBACK_DATES[rawModel.toLowerCase()] || null,
+      sourceUrl: pageUrl,
     });
   }
   return rows;
@@ -1788,10 +1785,10 @@ const CUSTOM_BENCHMARK_SOURCES = {
     },
     replaceExisting: false,
   },
-  'Vericoding (Dafny / Verus / Lean)': {
-    label: 'github:Beneficial-AI-Foundation/vericoding-benchmark',
-    fetchRows: scrapeVericodingBenchmark,
-    replaceExisting: false,
+  'CRUST-bench': {
+    label: 'crust-bench.github.io (Test-Repair Test Pass %)',
+    fetchRows: scrapeCrustBench,
+    replaceExisting: true,
   },
   'MathArena LeanLean (Oct 2026)': {
     label: 'benchleader:matharena_leanlean_oct_2026',
