@@ -1218,92 +1218,6 @@ async function scrapeBenchLeader(slug, options = {}) {
 }
 
 /**
- * Multi-SWE-bench (ByteDance Seed): aggregates official per-language verified results.json
- * from https://github.com/multi-swe-bench/experiments across all 7 non-Python languages
- * (c, c++, go, java, javascript, rust, typescript) and takes the best scaffold per model.
- */
-async function scrapeMultiSweBench() {
-  const treeUrl =
-    'https://api.github.com/repos/multi-swe-bench/experiments/git/trees/main?recursive=1';
-  const sourceUrl = 'https://multi-swe-bench.github.io/';
-  const headers = { 'User-Agent': 'frontier-benchmark-tracker/0.1 (+https://github.com)' };
-  const res = await fetch(treeUrl, { headers });
-  if (!res.ok) return [];
-  const data = await res.json();
-  const tree = Array.isArray(data?.tree) ? data.tree : [];
-
-  const nonPythonLangs = new Set(['c', 'c++', 'go', 'java', 'javascript', 'rust', 'typescript']);
-  const runFiles = new Map();
-
-  for (const item of tree) {
-    const m = String(item.path || '').match(
-      /^evaluation\/([^/]+)\/verified\/(\d{8})_([^/]+)\/results\/results\.json$/
-    );
-    if (!m) continue;
-    const [, lang, , scaffoldAndModel] = m;
-    if (!nonPythonLangs.has(lang)) continue;
-
-    const parts = scaffoldAndModel.split('_');
-    const rawModel = parts.length > 1 ? parts.slice(1).join('_') : scaffoldAndModel;
-    const creator = normalizeLab(rawModel);
-    if (!creator) continue;
-
-    const runKey = `${m[2]}_${scaffoldAndModel}`;
-    if (!runFiles.has(runKey)) {
-      runFiles.set(runKey, { rawModel, creator, files: [] });
-    }
-    runFiles.get(runKey).files.push(item.path);
-  }
-
-  // Only keep runs evaluated on at least 5 of the 7 non-Python languages for apples-to-apples totals
-  const eligibleRuns = [...runFiles.entries()].filter(([, info]) => info.files.length >= 5);
-  const bestByModel = new Map();
-
-  for (const [, info] of eligibleRuns) {
-    let resolvedSum = 0;
-    let totalSum = 0;
-    await Promise.all(
-      info.files.map(async (filePath) => {
-        try {
-          const r = await fetch(
-            `https://raw.githubusercontent.com/multi-swe-bench/experiments/main/${filePath}`,
-            { headers }
-          );
-          if (!r.ok) return;
-          const j = await r.json();
-          if (typeof j?.resolved_instances === 'number' && typeof j?.total_instances === 'number') {
-            resolvedSum += j.resolved_instances;
-            totalSum += j.total_instances;
-          }
-        } catch {
-          // Ignore transient per-file fetch failures
-        }
-      })
-    );
-    if (totalSum <= 0) continue;
-    const pct = Number(((resolvedSum / totalSum) * 100).toFixed(2));
-    const cleanModel = info.rawModel
-      .replace(/\(Oct\)$/i, '')
-      .replace(/^OpenAI-/i, '')
-      .replace(/-/g, ' ')
-      .trim();
-    const prev = bestByModel.get(cleanModel);
-    if (!prev || pct > prev.score) {
-      bestByModel.set(cleanModel, {
-        model: cleanModel,
-        slug: cleanModel,
-        creator: info.creator,
-        score: pct,
-        date: null,
-        sourceUrl,
-      });
-    }
-  }
-
-  return [...bestByModel.values()];
-}
-
-/**
  * CRUST-bench (UT Austin, https://crust-bench.github.io/):
  * Parses the official leaderboard table for C-to-safe-Rust transpilation
  * and extracts the Test-Repair Test Pass % (column index 6).
@@ -1743,11 +1657,6 @@ const CUSTOM_BENCHMARK_SOURCES = {
       ]);
       return [...official, ...kaggle];
     },
-    replaceExisting: false,
-  },
-  'Multi-SWE-bench': {
-    label: 'github:multi-swe-bench/experiments',
-    fetchRows: scrapeMultiSweBench,
     replaceExisting: false,
   },
   'SWE-bench Multilingual': {

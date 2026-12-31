@@ -1,5 +1,0 @@
-date,lab,model_name,score,unit,is_frontier,source_url,retrieved_at
-2024-06-20,Anthropic,Claude 3.5 Sonnet,26.2,%,true,https://arxiv.org/abs/2502.12115,2026-12-31T00:00:00.000Z
-2024-08-06,OpenAI,GPT-4o,8,%,true,https://arxiv.org/abs/2502.12115,2026-12-31T00:00:00.000Z
-2024-12-06,Meta,Llama 3.3 70B Instruct,4.6,%,true,https://arxiv.org/abs/2502.12115,2026-12-31T00:00:00.000Z
-2024-12-17,OpenAI,o1,16.5,%,true,https://arxiv.org/abs/2502.12115,2026-12-31T00:00:00.000Z
