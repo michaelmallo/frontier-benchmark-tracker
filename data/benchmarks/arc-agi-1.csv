@@ -3,6 +3,7 @@ date,lab,model_name,score,unit,is_frontier,source_url,retrieved_at
 2024-11-20,OpenAI,GPT-4o,4.5,%,false,https://arcprize.org/leaderboard,2026-12-28T16:11:29.225Z
 2024-12-17,OpenAI,o1 (Medium),30.7,%,true,https://arcprize.org/leaderboard,2026-12-28T16:11:29.225Z
 2025-01-31,OpenAI,o3-mini (High),34.5,%,true,https://arcprize.org/leaderboard,2026-12-28T16:11:29.225Z
+2025-02-19,SpaceXAI,Grok 3,5.5,%,true,https://benchlm.ai/benchmarks/arcagi1,2026-12-31T16:09:11.881Z
 2025-02-24,Anthropic,Claude 3.7 (16K),28.6,%,true,https://arcprize.org/leaderboard,2026-12-28T16:11:29.225Z
 2025-02-27,OpenAI,GPT-4.5,10.3,%,false,https://arcprize.org/leaderboard,2026-12-28T16:11:29.225Z
 2025-03-19,OpenAI,o1-pro (Low),23.3,%,false,https://arcprize.org/leaderboard,2026-12-28T16:11:29.225Z
@@ -11,14 +12,16 @@ date,lab,model_name,score,unit,is_frontier,source_url,retrieved_at
 2025-04-09,SpaceXAI,Grok 3 Mini (Low),16.5,%,true,https://arcprize.org/leaderboard,2026-12-28T16:11:29.225Z
 2025-04-14,OpenAI,GPT-4.1,5.5,%,false,https://arcprize.org/leaderboard,2026-12-28T16:11:29.225Z
 2025-04-16,OpenAI,o3 (High),60.83,%,true,https://arcprize.org/leaderboard,2026-12-28T16:11:29.225Z
-2025-04-17,Google DeepMind,Gemini 2.5 Flash (Preview) (Thinking 24K),32.3,%,false,https://arcprize.org/leaderboard,2026-12-28T16:11:29.225Z
-2025-05-20,Google DeepMind,Gemini 2.5 Flash (Preview) (Thinking 16K),33.33,%,true,https://arcprize.org/leaderboard,2026-12-28T16:11:29.225Z
+2025-04-17,Google DeepMind,Gemini 2.5 Flash (Preview),33.33,%,true,https://benchlm.ai/benchmarks/arcagi1,2026-12-31T16:09:11.881Z
+2025-05-16,OpenAI,Codex Mini (Latest),27.33,%,false,https://arcprize.org/leaderboard,2026-12-31T16:09:37.616Z
+2025-05-20,Google DeepMind,Gemini 2.5 Flash (Preview) (Thinking 16K),33.33,%,false,https://arcprize.org/leaderboard,2026-12-28T16:11:29.225Z
 2025-05-22,Anthropic,Claude Sonnet 4 (Thinking 16K),40,%,true,https://arcprize.org/leaderboard,2026-12-28T16:11:29.225Z
 2025-06-05,Google DeepMind,"Gemini 2.5 Pro (Preview, Thinking 1K)",31.3,%,false,https://arcprize.org/leaderboard,2026-12-28T16:11:29.225Z
 2025-06-10,OpenAI,o3-Pro (High),59.33,%,false,https://arcprize.org/leaderboard,2026-12-28T16:11:29.225Z
 2025-06-17,Google DeepMind,Gemini 2.5 Pro (Thinking 16K),41,%,true,https://epoch.ai/benchmarks/arc-agi,2026-12-28T16:11:29.225Z
 2025-06-24,SpaceXAI,Grok 3 Mini (Low),16.5,%,false,https://epoch.ai/benchmarks/arc-agi,2026-12-28T16:11:29.225Z
 2025-07-09,SpaceXAI,Grok 4 (Thinking),66.67,%,true,https://epoch.ai/benchmarks/arc-agi,2026-12-28T16:11:29.225Z
+2025-07-10,SpaceXAI,Grok 4 (Refinement),79.6,%,true,https://benchlm.ai/benchmarks/arcagi1,2026-12-31T16:09:11.881Z
 2025-08-07,OpenAI,GPT-5 (High),65.67,%,true,https://arcprize.org/leaderboard,2026-12-28T16:11:29.225Z
 2025-09-19,SpaceXAI,Grok 4 (Fast Reasoning),48.5,%,false,https://epoch.ai/benchmarks/arc-agi,2026-12-28T16:11:29.225Z
 2025-09-29,Anthropic,Claude Sonnet 4.5 (Thinking 32K),63.67,%,true,https://epoch.ai/benchmarks/arc-agi,2026-12-28T16:11:29.225Z
@@ -27,14 +30,14 @@ date,lab,model_name,score,unit,is_frontier,source_url,retrieved_at
 2025-11-13,OpenAI,"GPT-5.1 (Thinking, High)",72.83,%,true,https://arcprize.org/leaderboard,2026-12-28T16:11:29.225Z
 2025-11-18,Google DeepMind,Gemini 3 Pro,75,%,true,https://arcprize.org/leaderboard,2026-12-28T16:11:29.225Z
 2025-11-24,Anthropic,Claude Opus 4.5 (64k thinking),80,%,true,https://arcprize.org/leaderboard,2026-12-28T16:11:29.225Z
-2025-12-11,OpenAI,GPT-5.2 Pro (X-High),90.5,%,true,https://epoch.ai/benchmarks/arc-agi,2026-12-28T16:11:29.225Z
+2025-12-11,OpenAI,GPT-5.2 (Refinement),94.5,%,true,https://benchlm.ai/benchmarks/arcagi1,2026-12-31T16:09:11.881Z
 2025-12-17,Google DeepMind,"Gemini 3 Flash (Preview, High)",84.67,%,true,https://arcprize.org/leaderboard,2026-12-28T16:11:29.225Z
 2026-02-05,Anthropic,"Claude Opus 4.6 (120K, High)",94,%,true,https://arcprize.org/leaderboard,2026-12-28T16:11:29.225Z
 2026-02-12,Google DeepMind,Gemini 3 Deep Think (2/26),96,%,true,https://arcprize.org/leaderboard,2026-12-28T16:11:29.225Z
 2026-02-17,Anthropic,Claude Sonnet 4.6 (High),86.5,%,false,https://epoch.ai/benchmarks/arc-agi,2026-12-28T16:11:29.225Z
 2026-02-17,SpaceXAI,Grok 4.20 (Reasoning),89.5,%,true,https://arcprize.org/leaderboard,2026-12-28T16:11:29.225Z
 2026-02-19,Google DeepMind,Gemini 3.1 Pro (Preview),98,%,true,https://arcprize.org/leaderboard,2026-12-28T16:11:29.225Z
-2026-03-05,OpenAI,GPT-5.4 Pro (xHigh),94.5,%,true,https://epoch.ai/benchmarks/arc-agi,2026-12-28T16:11:29.225Z
+2026-03-05,OpenAI,GPT-5.4 Pro (xHigh),94.5,%,false,https://epoch.ai/benchmarks/arc-agi,2026-12-28T16:11:29.225Z
 2026-03-17,OpenAI,GPT-5.4 Mini (xHigh),63.67,%,false,https://arcprize.org/leaderboard,2026-12-28T16:11:29.225Z
 2026-04-16,Anthropic,Claude Opus 4.7 (High),93.5,%,false,https://epoch.ai/benchmarks/arc-agi,2026-12-28T16:11:29.225Z
 2026-04-23,OpenAI,GPT-5.5 Pro (High),96.5,%,true,https://arcprize.org/leaderboard,2026-12-28T16:11:29.225Z
@@ -43,6 +46,7 @@ date,lab,model_name,score,unit,is_frontier,source_url,retrieved_at
 2026-06-09,Anthropic,Claude Fable 5 (XHigh),98.5,%,true,https://arcprize.org/leaderboard,2026-12-28T16:11:29.225Z
 2026-07-08,SpaceXAI,Grok 4.5 (Medium),87.17,%,false,https://arcprize.org/leaderboard,2026-12-28T16:11:29.225Z
 2026-07-09,OpenAI,GPT-5.6 Sol (xHigh),97.5,%,true,https://arcprize.org/leaderboard,2026-12-28T16:11:29.225Z
+2026-07-15,Thinking Machines,Inkling Small (XHigh),84,%,true,https://benchlm.ai/benchmarks/arcagi1,2026-12-31T16:09:11.881Z
 2026-07-21,Google DeepMind,Gemini 3.6 Flash (High),91.17,%,false,https://arcprize.org/leaderboard,2026-12-28T16:11:29.225Z
 2026-07-24,Anthropic,Claude Opus 5 (High),97.5,%,false,https://arcprize.org/leaderboard,2026-12-28T16:11:29.225Z
 2026-08-12,SpaceXAI,Grok 4.6 (Medium),87.5,%,false,https://arcprize.org/leaderboard,2026-12-28T16:11:29.225Z
@@ -55,13 +59,19 @@ date,lab,model_name,score,unit,is_frontier,source_url,retrieved_at
 2026-09-22,OpenAI,GPT-6 Sol (Max),95.5,%,false,https://arcprize.org/leaderboard,2026-12-28T16:11:29.225Z
 2026-09-28,Anthropic,Claude Sonnet 5.5 (Max),96.5,%,false,https://arcprize.org/leaderboard,2026-12-28T16:11:29.225Z
 2026-09-29,OpenAI,GPT-6.1 Sol (XHigh),98.5,%,false,https://arcprize.org/leaderboard,2026-12-28T16:11:29.225Z
+2026-09-30,Google DeepMind,Gemini 4 Argon (High),98.5,%,false,https://benchlm.ai/benchmarks/arcagi1,2026-12-31T16:09:11.881Z
 2026-10-07,Anthropic,Claude Haiku 5.5 (Max),89,%,false,https://arcprize.org/leaderboard,2026-12-28T16:11:29.225Z
 2026-10-13,Google DeepMind,Gemini 4 Argon (Medium),98.5,%,false,https://arcprize.org/leaderboard,2026-12-28T16:11:29.225Z
 2026-10-15,Meta,Muse Spark Open (XHigh),89,%,true,https://arcprize.org/leaderboard,2026-12-28T16:11:29.225Z
+2026-10-15,Nvidia,Nemotron 3.5 Super VL (High),22.67,%,true,https://benchlm.ai/benchmarks/arcagi1,2026-12-31T16:09:11.881Z
+2026-10-28,Google DeepMind,Gemini 4 Carbon (Medium),98.5,%,false,https://benchlm.ai/benchmarks/arcagi1,2026-12-31T16:09:11.881Z
+2026-11-05,Thinking Machines,Inkling 2 Small (XHigh),96.5,%,true,https://benchlm.ai/benchmarks/arcagi1,2026-12-31T16:09:11.881Z
 2026-11-09,Anthropic,Claude Fable 5.2 (XHigh),98.5,%,false,https://arcprize.org/leaderboard,2026-12-28T16:11:29.225Z
 2026-11-10,Google DeepMind,Gemini 4 Carbon (Medium),98.5,%,false,https://arcprize.org/leaderboard,2026-12-28T16:11:29.225Z
 2026-11-12,Google DeepMind,Gemini 4 Hydrogen (XHigh),98.5,%,false,https://arcprize.org/leaderboard,2026-12-28T16:11:29.225Z
 2026-11-17,OpenAI,GPT-6.2 Astra (Max),98.5,%,false,https://arcprize.org/leaderboard,2026-12-28T16:11:29.225Z
 2026-11-18,Google DeepMind,Gemini 4 Neon (Medium),98.5,%,false,https://arcprize.org/leaderboard,2026-12-28T16:11:29.225Z
+2026-11-20,Thinking Machines,Inkling 2 Mini (XHigh),84.5,%,false,https://benchlm.ai/benchmarks/arcagi1,2026-12-31T16:09:11.881Z
+2026-12-01,Amazon,Amazon Ergo 1.0,87,%,true,https://benchlm.ai/benchmarks/arcagi1,2026-12-31T16:09:11.881Z
 2026-12-11,OpenAI,GPT-6.3 Astra (Max),98.5,%,false,https://arcprize.org/leaderboard,2026-12-28T16:11:29.225Z
 2026-12-21,Anthropic,Claude Opus 5.6 (Max),98.5,%,false,https://arcprize.org/leaderboard,2026-12-28T16:11:29.225Z

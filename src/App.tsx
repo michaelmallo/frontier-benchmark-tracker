@@ -273,7 +273,8 @@ export function App() {
             </div>
             <p className="header-subtitle">
               Tracking frontier model scores over time across saturated and unsaturated AI
-              benchmarks for OpenAI, Anthropic, Google DeepMind, Meta, and SpaceXAI.
+              benchmarks for OpenAI, Anthropic, Google DeepMind, Meta, SpaceXAI, Nvidia, Amazon,
+              and Thinking Machines.
             </p>
           </div>
 

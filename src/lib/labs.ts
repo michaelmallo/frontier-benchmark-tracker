@@ -9,7 +9,15 @@ export interface LabConfig {
   lightColor: string;
   /** Accessible fallback hex for dark mode */
   darkColor: string;
-  marker: 'circle' | 'diamond' | 'square' | 'triangle' | 'pentagon';
+  marker:
+    | 'circle'
+    | 'diamond'
+    | 'square'
+    | 'triangle'
+    | 'pentagon'
+    | 'hexagon'
+    | 'star'
+    | 'cross';
 }
 
 export const LABS: LabConfig[] = [
@@ -52,6 +60,30 @@ export const LABS: LabConfig[] = [
     lightColor: '#E11D48',
     darkColor: '#FB7185',
     marker: 'pentagon',
+  },
+  {
+    id: 'Nvidia',
+    shortLabel: 'Nvidia',
+    cssVar: 'var(--lab-nvidia)',
+    lightColor: '#4D9E00',
+    darkColor: '#84CC16',
+    marker: 'hexagon',
+  },
+  {
+    id: 'Amazon',
+    shortLabel: 'Amazon',
+    cssVar: 'var(--lab-amazon)',
+    lightColor: '#B45309',
+    darkColor: '#FBBF24',
+    marker: 'star',
+  },
+  {
+    id: 'Thinking Machines',
+    shortLabel: 'Thinking Machines',
+    cssVar: 'var(--lab-thinking-machines)',
+    lightColor: '#0891B2',
+    darkColor: '#22D3EE',
+    marker: 'cross',
   },
 ];
 

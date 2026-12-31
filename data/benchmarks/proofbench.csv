@@ -19,11 +19,13 @@ date,lab,model_name,score,unit,is_frontier,source_url,retrieved_at
 2026-04-23,OpenAI,openai/gpt-5.5,50,%,false,https://www.vals.ai/benchmarks/proof_bench,2026-12-28T16:11:29.225Z
 2026-05-19,Google DeepMind,google/gemini-3.5-flash,31,%,true,https://www.vals.ai/benchmarks/proof_bench,2026-12-28T16:11:29.225Z
 2026-05-28,Anthropic,anthropic/claude-opus-4-8,69,%,true,https://www.vals.ai/benchmarks/proof_bench,2026-12-28T16:11:29.225Z
+2026-06-04,Nvidia,nvidia/nemotron-3-ultra-550b-a55b,2,%,true,https://www.vals.ai/benchmarks/proof_bench,2026-12-31T16:09:37.616Z
 2026-06-09,Anthropic,anthropic/claude-fable-5,95,%,true,https://www.vals.ai/benchmarks/proof_bench,2026-12-28T16:11:29.225Z
 2026-06-30,Anthropic,anthropic/claude-sonnet-5,77,%,false,https://www.vals.ai/benchmarks/proof_bench,2026-12-28T16:11:29.225Z
 2026-07-08,SpaceXAI,grok/grok-4.5,31,%,true,https://www.vals.ai/benchmarks/proof_bench,2026-12-28T16:11:29.225Z
 2026-07-09,Meta,meta/muse_spark_1_1,39,%,true,https://www.vals.ai/benchmarks/proof_bench,2026-12-28T16:11:29.225Z
 2026-07-09,OpenAI,openai/gpt-5.6-sol,83,%,true,https://www.vals.ai/benchmarks/proof_bench,2026-12-28T16:11:29.225Z
+2026-07-15,Thinking Machines,thinkingmachines/inkling-small,6,%,true,https://www.vals.ai/benchmarks/proof_bench,2026-12-31T16:09:37.616Z
 2026-07-21,Google DeepMind,google/gemini-3.6-flash,36,%,true,https://www.vals.ai/benchmarks/proof_bench,2026-12-28T16:11:29.225Z
 2026-07-24,Anthropic,anthropic/claude-opus-5,99,%,true,https://www.vals.ai/benchmarks/proof_bench,2026-12-28T16:11:29.225Z
 2026-08-05,Meta,meta/muse_spark_1_2,43,%,true,https://www.vals.ai/benchmarks/proof_bench,2026-12-28T16:11:29.225Z
@@ -42,3 +44,4 @@ date,lab,model_name,score,unit,is_frontier,source_url,retrieved_at
 2026-10-12,Meta,meta/muse-wonder,84,%,true,https://www.vals.ai/benchmarks/proof_bench,2026-12-28T16:11:29.225Z
 2026-10-13,Google DeepMind,google/gemini-4-argon,99,%,true,https://www.vals.ai/benchmarks/proof_bench,2026-12-28T16:11:29.225Z
 2026-11-09,Anthropic,anthropic/claude-fable-5-2,100,%,false,https://www.vals.ai/benchmarks/proof_bench,2026-12-28T16:11:29.225Z
+2026-11-20,Thinking Machines,thinkingmachines/inkling-2-mini,18,%,true,https://www.vals.ai/benchmarks/proof_bench,2026-12-31T16:09:37.616Z

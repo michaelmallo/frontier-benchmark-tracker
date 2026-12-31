@@ -15,6 +15,7 @@ date,lab,model_name,score,unit,is_frontier,source_url,retrieved_at
 2026-08-13,Google DeepMind,Gemini 3.7 Flash,26.3,%,false,https://benchlm.ai/benchmarks/agentslastexam,2026-12-29T19:04:00.773Z
 2026-09-01,Anthropic,Claude Fable 5.1 (high),58.71,%,true,https://www.benchleader.com/benchmarks/kaggle_agents_last_exam,2026-12-29T22:46:31.776Z
 2026-09-02,Google DeepMind,Gemini 3.8 Flash (high),57.56,%,true,https://www.benchleader.com/benchmarks/kaggle_agents_last_exam,2026-12-29T22:46:31.776Z
+2026-09-02,Meta,muse-spark-1-3,55.76,%,true,https://agents-last-exam.org/leaderboard,2026-12-31T16:09:11.881Z
 2026-09-03,OpenAI,GPT-6 Astra,59.3,%,true,https://benchlm.ai/benchmarks/agentslastexam,2026-12-29T19:04:00.773Z
 2026-09-22,Anthropic,claude-opus-5-5,63.24,%,true,https://agents-last-exam.org/leaderboard,2026-12-29T22:19:37.666Z
 2026-09-22,OpenAI,gpt-6-sol,58.57,%,false,https://agents-last-exam.org/leaderboard,2026-12-29T22:19:37.666Z

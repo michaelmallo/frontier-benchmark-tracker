@@ -1,16 +1,23 @@
 date,lab,model_name,score,unit,is_frontier,source_url,retrieved_at
 2025-08-05,OpenAI,gpt-oss-20b (high),4.8,%,true,https://www.benchleader.com/benchmarks/aa_hle_diamond,2026-12-29T22:46:31.776Z
 2025-10-15,Anthropic,Claude Haiku 4.5 (thinking),4.5,%,true,https://www.benchleader.com/benchmarks/aa_hle_diamond,2026-12-29T22:46:31.776Z
+2025-12-15,Nvidia,Nemotron 3 Nano 30B A3B (thinking),3.5,%,true,https://www.benchleader.com/benchmarks/aa_hle_diamond,2026-12-31T16:09:11.881Z
 2026-02-19,Google DeepMind,Gemini 3.1 Pro (default),31.4,%,true,https://www.benchleader.com/benchmarks/aa_hle_diamond,2026-12-29T22:46:31.776Z
 2026-03-03,Google DeepMind,Gemini 3.1 Flash-Lite (high),9,%,false,https://www.benchleader.com/benchmarks/aa_hle_diamond,2026-12-29T22:46:31.776Z
+2026-03-11,Nvidia,Nemotron 3 Super 120B A12B (thinking),4.9,%,true,https://www.benchleader.com/benchmarks/aa_hle_diamond,2026-12-31T16:09:11.881Z
+2026-03-16,Nvidia,Nemotron 3 Nano 4B (default),2.8,%,false,https://www.benchleader.com/benchmarks/aa_hle_diamond,2026-12-31T16:09:11.881Z
 2026-04-02,Google DeepMind,Gemma 4 31B (thinking),7.2,%,false,https://www.benchleader.com/benchmarks/aa_hle_diamond,2026-12-29T22:46:31.776Z
 2026-04-03,Google DeepMind,Gemma 4 E4B (thinking),3.7,%,false,https://www.benchleader.com/benchmarks/aa_hle_diamond,2026-12-29T22:46:31.776Z
 2026-06-03,Google DeepMind,Gemma 4 12B (thinking),5.2,%,false,https://www.benchleader.com/benchmarks/aa_hle_diamond,2026-12-29T22:46:31.776Z
+2026-06-04,Nvidia,Nemotron 3 Ultra (thinking),8.5,%,true,https://www.benchleader.com/benchmarks/aa_hle_diamond,2026-12-31T16:09:11.881Z
 2026-06-25,OpenAI,GPT-5.5 Instant 0626 (default),14.6,%,true,https://www.benchleader.com/benchmarks/aa_hle_diamond,2026-12-29T22:46:31.776Z
 2026-07-09,OpenAI,GPT-5.6 Sol (high),31.2,%,true,https://www.benchleader.com/benchmarks/scale_hle_diamond,2026-12-29T22:46:31.776Z
+2026-07-15,Thinking Machines,Inkling (xhigh),11.2,%,true,https://www.benchleader.com/benchmarks/scale_hle_diamond,2026-12-31T16:09:11.881Z
 2026-07-21,Google DeepMind,Gemini 3.5 Flash-Lite (high),9.9,%,false,https://www.benchleader.com/benchmarks/aa_hle_diamond,2026-12-29T22:46:31.776Z
 2026-07-24,Anthropic,Claude Opus 5 (max),44.8,%,true,https://www.benchleader.com/benchmarks/aa_hle_diamond,2026-12-29T22:46:31.776Z
+2026-07-30,Thinking Machines,Inkling Small (default),12.1,%,true,https://www.benchleader.com/benchmarks/aa_hle_diamond,2026-12-31T16:09:11.881Z
 2026-08-10,Meta,Muse Glimmer (high),9.1,%,true,https://www.benchleader.com/benchmarks/aa_hle_diamond,2026-12-29T22:46:31.776Z
+2026-08-11,Nvidia,Nemotron 3.5 Lightning (default),4.5,%,false,https://www.benchleader.com/benchmarks/aa_hle_diamond,2026-12-31T16:09:11.881Z
 2026-08-12,SpaceXAI,Grok 4.6 (xhigh),21.5,%,true,https://www.benchleader.com/benchmarks/aa_hle_diamond,2026-12-29T22:46:31.776Z
 2026-09-01,Anthropic,Claude Fable 5.1 (max),60.1,%,true,https://www.benchleader.com/benchmarks/aa_hle_diamond,2026-12-29T22:46:31.776Z
 2026-09-02,Google DeepMind,Gemini 3.8 Flash (high),34.2,%,true,https://www.benchleader.com/benchmarks/scale_hle_diamond,2026-12-29T22:46:31.776Z
@@ -26,14 +33,18 @@ date,lab,model_name,score,unit,is_frontier,source_url,retrieved_at
 2026-10-12,Meta,Muse Wonder Full (max),48.5,%,true,https://www.benchleader.com/benchmarks/aa_hle_diamond,2026-12-29T22:46:31.776Z
 2026-10-13,Google DeepMind,Gemini 4 Argon,56.9,%,true,https://benchlm.ai/benchmarks/hle-diamond,2026-12-29T18:53:40.648Z
 2026-10-15,Meta,Muse Spark Open (high),28,%,false,https://www.benchleader.com/benchmarks/scale_hle_diamond,2026-12-29T22:46:31.776Z
+2026-10-15,Nvidia,Nemotron 3.5 Super VL 120B A12B (high),8.8,%,true,https://www.benchleader.com/benchmarks/aa_hle_diamond,2026-12-31T16:09:11.881Z
 2026-10-26,OpenAI,GPT-6.1 Terra (max),47.3,%,false,https://www.benchleader.com/benchmarks/aa_hle_diamond,2026-12-29T22:46:31.776Z
 2026-10-28,Google DeepMind,Gemini 4 Carbon (high),69.1,%,true,https://www.benchleader.com/benchmarks/aa_hle_diamond,2026-12-29T22:46:31.776Z
+2026-11-05,Thinking Machines,Inkling 2 Small (xhigh),28.7,%,true,https://www.benchleader.com/benchmarks/aa_hle_diamond,2026-12-31T16:09:11.881Z
 2026-11-09,Anthropic,Claude Fable 5.2 (max),80.2,%,true,https://www.benchleader.com/benchmarks/aa_hle_diamond,2026-12-29T22:46:31.776Z
 2026-11-09,Meta,Muse Ember (max),25.1,%,false,https://www.benchleader.com/benchmarks/aa_hle_diamond,2026-12-29T22:46:31.776Z
 2026-11-10,Google DeepMind,Gemini 4 Carbon,63.6,%,false,https://benchlm.ai/benchmarks/hle-diamond,2026-12-29T18:53:40.648Z
 2026-11-12,Google DeepMind,Gemini 4 Hydrogen (xhigh),58.8,%,false,https://www.benchleader.com/benchmarks/aa_hle_diamond,2026-12-29T22:46:31.776Z
 2026-11-17,OpenAI,GPT-6.2 Astra (max),72.2,%,true,https://www.benchleader.com/benchmarks/aa_hle_diamond,2026-12-29T22:46:31.776Z
 2026-11-18,Google DeepMind,Gemini 4 Neon (xhigh),71.3,%,true,https://www.benchleader.com/benchmarks/aa_hle_diamond,2026-12-29T22:46:31.776Z
+2026-11-20,Thinking Machines,Inkling 2 Mini (default),15.2,%,false,https://www.benchleader.com/benchmarks/aa_hle_diamond,2026-12-31T16:09:11.881Z
+2026-12-01,Amazon,Ergo 1.0 (default),20.5,%,true,https://www.benchleader.com/benchmarks/aa_hle_diamond,2026-12-31T16:09:11.881Z
 2026-12-08,Meta,Muse Ember 1.1 (xhigh),30,%,false,https://www.benchleader.com/benchmarks/aa_hle_diamond,2026-12-29T22:46:31.776Z
 2026-12-11,OpenAI,GPT-6.3 Astra (persistent),74.6,%,true,https://www.benchleader.com/benchmarks/aa_hle_diamond,2026-12-29T22:46:31.776Z
 2026-12-18,Google DeepMind,Gemini Helium (xhigh),64.7,%,false,https://www.benchleader.com/benchmarks/aa_hle_diamond,2026-12-29T22:46:31.776Z

@@ -6,6 +6,9 @@ const VALID_LABS = new Set<LabName>([
   'Google DeepMind',
   'Meta',
   'SpaceXAI',
+  'Nvidia',
+  'Amazon',
+  'Thinking Machines',
 ]);
 
 export function parseCsvRows(text: string): Record<string, string>[] {

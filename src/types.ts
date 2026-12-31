@@ -1,4 +1,12 @@
-export type LabName = 'OpenAI' | 'Anthropic' | 'Google DeepMind' | 'Meta' | 'SpaceXAI';
+export type LabName =
+  | 'OpenAI'
+  | 'Anthropic'
+  | 'Google DeepMind'
+  | 'Meta'
+  | 'SpaceXAI'
+  | 'Nvidia'
+  | 'Amazon'
+  | 'Thinking Machines';
 
 export type BenchmarkStatus = 'Saturated' | 'Unsaturated';
 
