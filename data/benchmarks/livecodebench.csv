@@ -106,7 +106,7 @@ date,lab,model_name,score,unit,is_frontier,source_url,retrieved_at
 2026-07-15,Thinking Machines,Inkling Small (default),85.93,%,true,https://www.benchleader.com/benchmarks/vals_livecodebench,2026-12-31T16:09:11.881Z
 2026-07-21,Google DeepMind,Gemini 3.6 Flash (high),88.08,%,false,https://www.benchleader.com/benchmarks/vals_livecodebench,2026-12-31T06:06:07.438Z
 2026-07-24,Anthropic,Claude Opus 5 (max),89.03,%,false,https://www.benchleader.com/benchmarks/vals_livecodebench,2026-12-31T06:06:07.438Z
-2026-07-30,Thinking Machines,Inkling Small (default),85.93,%,false,https://www.benchleader.com/benchmarks/vals_livecodebench,2026-12-31T17:02:29.839Z
+2026-07-30,Thinking Machines,Inkling Small (default),85.93,%,false,https://www.benchleader.com/benchmarks/vals_livecodebench,2026-12-31T17:05:54.588Z
 2026-08-12,SpaceXAI,Grok 4.6 (high),88.22,%,true,https://www.benchleader.com/benchmarks/vals_livecodebench,2026-12-31T06:06:07.438Z
 2026-08-13,Google DeepMind,Gemini 3.7 Flash (high),88.65,%,false,https://www.benchleader.com/benchmarks/vals_livecodebench,2026-12-31T06:06:07.438Z
 2026-09-01,Anthropic,Claude Fable 5.1 (max),90.52,%,true,https://www.benchleader.com/benchmarks/vals_livecodebench,2026-12-31T06:06:07.438Z
