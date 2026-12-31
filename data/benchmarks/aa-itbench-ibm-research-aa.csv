@@ -5,6 +5,7 @@ date,lab,model_name,score,unit,is_frontier,source_url,retrieved_at
 2025-11-19,SpaceXAI,Grok 4.1 Fast (none),17.89,%,true,https://www.benchleader.com/benchmarks/aa_itbench_sre,2026-12-29T22:15:15.350Z
 2026-02-17,Anthropic,Claude Sonnet 4.6 (max),39.8,%,true,https://artificialanalysis.ai/evaluations/itbench-aa,2026-12-29T22:04:36.098Z
 2026-02-19,Google DeepMind,Gemini 3.1 Pro (default),30.33,%,true,https://www.benchleader.com/benchmarks/aa_itbench_sre,2026-12-29T22:15:15.350Z
+2026-03-11,Nvidia,Nemotron 3 Super,1.13,%,true,https://artificialanalysis.ai/evaluations/itbench-aa,2026-12-31T16:09:11.881Z
 2026-03-17,OpenAI,GPT-5.4 mini (xhigh),35.22,%,true,https://www.benchleader.com/benchmarks/aa_itbench_sre,2026-12-29T22:15:15.350Z
 2026-04-02,Google DeepMind,Gemma 4 31B,37.3,%,true,https://benchlm.ai/benchmarks/aaitbench,2026-12-29T20:56:38.172Z
 2026-04-16,Anthropic,Claude Opus 4.7,46.7,%,true,https://benchlm.ai/benchmarks/aaitbench,2026-12-29T19:15:05.882Z

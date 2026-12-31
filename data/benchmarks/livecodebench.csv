@@ -19,8 +19,10 @@ date,lab,model_name,score,unit,is_frontier,source_url,retrieved_at
 2024-09-25,Meta,Llama 3.2 90B Vision (default),21.38,%,false,https://www.benchleader.com/benchmarks/aa_livecodebench,2026-12-31T06:06:07.438Z
 2024-10-03,Google DeepMind,Gemini 1.5 Flash-8B (default),21.69,%,false,https://www.benchleader.com/benchmarks/aa_livecodebench,2026-12-31T06:06:07.438Z
 2024-10-15,Meta,Llama 3.1 Nemotron 70B Instruct (default),16.93,%,false,https://www.benchleader.com/benchmarks/aa_livecodebench,2026-12-31T06:06:07.438Z
+2024-10-15,Nvidia,Llama 3.1 Nemotron 70B Instruct (default),16.93,%,true,https://www.benchleader.com/benchmarks/aa_livecodebench,2026-12-31T16:09:11.881Z
 2024-10-22,Anthropic,Claude 3.5 Sonnet (default),49.63,%,true,https://www.benchleader.com/benchmarks/vals_livecodebench,2026-12-31T06:06:07.438Z
 2024-11-20,OpenAI,GPT-4o 1120 (default),43.44,%,false,https://www.benchleader.com/benchmarks/vals_livecodebench,2026-12-31T06:06:07.438Z
+2024-12-03,Amazon,Nova Pro (default),23.28,%,true,https://www.benchleader.com/benchmarks/aa_livecodebench,2026-12-31T16:09:11.881Z
 2024-12-05,OpenAI,o1 (default),67.94,%,true,https://www.benchleader.com/benchmarks/aa_livecodebench,2026-12-31T06:06:07.438Z
 2024-12-06,Meta,Llama 3.3 70B (default),36.34,%,true,https://www.benchleader.com/benchmarks/vals_livecodebench,2026-12-31T06:06:07.438Z
 2024-12-11,Google DeepMind,Gemini 2.0 Flash Experimental (default),20.95,%,false,https://www.benchleader.com/benchmarks/aa_livecodebench,2026-12-31T06:06:07.438Z
@@ -37,14 +39,17 @@ date,lab,model_name,score,unit,is_frontier,source_url,retrieved_at
 2025-03-12,Google DeepMind,Gemma 3 27B (default),13.65,%,false,https://www.benchleader.com/benchmarks/aa_livecodebench,2026-12-31T06:06:07.438Z
 2025-03-13,Google DeepMind,Gemma 3 1B (default),1.69,%,false,https://www.benchleader.com/benchmarks/aa_livecodebench,2026-12-31T06:06:07.438Z
 2025-03-18,Meta,Llama 3.3 Nemotron Super 49B v1 (thinking),58.37,%,true,https://www.benchleader.com/benchmarks/vals_livecodebench,2026-12-31T06:06:07.438Z
-2025-03-25,Google DeepMind,Gemini 2.5 Pro Preview 0325 (default),77.78,%,true,https://www.benchleader.com/benchmarks/aa_livecodebench,2026-12-31T06:06:07.438Z
+2025-03-18,Nvidia,Llama 3.3 Nemotron Super 49B v1 (thinking),58.37,%,true,https://www.benchleader.com/benchmarks/vals_livecodebench,2026-12-31T16:09:11.881Z
+2025-03-25,Google DeepMind,Gemini 2.5 Pro Preview 0325 (default),79.16,%,true,https://www.benchleader.com/benchmarks/vals_livecodebench,2026-12-31T16:09:11.881Z
 2025-03-27,OpenAI,ChatGPT-4o (default),42.54,%,false,https://www.benchleader.com/benchmarks/aa_livecodebench,2026-12-31T06:06:07.438Z
 2025-04-05,Meta,Llama 4 Maverick (default),47.25,%,false,https://www.benchleader.com/benchmarks/vals_livecodebench,2026-12-31T06:06:07.438Z
 2025-04-07,Meta,Llama Nemotron Ultra 253B (thinking),64.13,%,true,https://www.benchleader.com/benchmarks/aa_livecodebench,2026-12-31T06:06:07.438Z
+2025-04-07,Nvidia,Nemotron Ultra 253B,66.31,%,true,https://benchlm.ai/benchmarks/livecodebench,2026-12-31T16:09:11.881Z
 2025-04-09,SpaceXAI,Grok 3 Mini,74.8,%,true,https://benchlm.ai/benchmarks/livecodebench,2026-12-31T06:06:07.438Z
 2025-04-14,OpenAI,GPT-4.1 mini (default),58.16,%,false,https://www.benchleader.com/benchmarks/vals_livecodebench,2026-12-31T06:06:07.438Z
 2025-04-16,OpenAI,o4-mini (high),85.93,%,true,https://www.benchleader.com/benchmarks/aa_livecodebench,2026-12-31T06:06:07.438Z
-2025-04-17,Google DeepMind,Gemini 2.5 Flash Preview 0417 (thinking),50.48,%,false,https://www.benchleader.com/benchmarks/aa_livecodebench,2026-12-31T06:06:07.438Z
+2025-04-17,Google DeepMind,Gemini 2.5 Flash Preview 0417 (default),56.94,%,false,https://www.benchleader.com/benchmarks/vals_livecodebench,2026-12-31T16:09:11.881Z
+2025-04-30,Amazon,Nova Premier (default),31.75,%,true,https://www.benchleader.com/benchmarks/aa_livecodebench,2026-12-31T16:09:11.881Z
 2025-05-06,Google DeepMind,Gemini 2.5 Pro Preview 0506 (default),77.04,%,false,https://www.benchleader.com/benchmarks/aa_livecodebench,2026-12-31T06:06:07.438Z
 2025-05-20,Google DeepMind,Gemini 2.5 Flash (thinking),69.52,%,false,https://www.benchleader.com/benchmarks/aa_livecodebench,2026-12-31T06:06:07.438Z
 2025-05-22,Anthropic,Claude Opus 4 (thinking),70.19,%,true,https://www.benchleader.com/benchmarks/vals_livecodebench,2026-12-31T06:06:07.438Z
@@ -53,23 +58,30 @@ date,lab,model_name,score,unit,is_frontier,source_url,retrieved_at
 2025-06-26,Google DeepMind,Gemma 3n E4B (default),14.6,%,false,https://www.benchleader.com/benchmarks/aa_livecodebench,2026-12-31T06:06:07.438Z
 2025-07-10,SpaceXAI,Grok 4 (default),83.25,%,true,https://www.benchleader.com/benchmarks/vals_livecodebench,2026-12-31T06:06:07.438Z
 2025-07-25,Meta,Llama Nemotron Super 49B v1.5 (thinking),73.65,%,true,https://www.benchleader.com/benchmarks/aa_livecodebench,2026-12-31T06:06:07.438Z
+2025-07-25,Nvidia,Llama Nemotron Super 49B v1.5 (thinking),73.65,%,true,https://www.benchleader.com/benchmarks/aa_livecodebench,2026-12-31T16:09:11.881Z
 2025-08-05,Anthropic,Claude Opus 4.1 (thinking),66.46,%,false,https://www.benchleader.com/benchmarks/vals_livecodebench,2026-12-31T06:06:07.438Z
 2025-08-05,OpenAI,gpt-oss-120b (high),87.83,%,true,https://www.benchleader.com/benchmarks/aa_livecodebench,2026-12-31T06:06:07.438Z
 2025-08-07,OpenAI,GPT-5 mini (high),86.61,%,false,https://www.benchleader.com/benchmarks/vals_livecodebench,2026-12-31T06:06:07.438Z
 2025-08-14,Google DeepMind,Gemma 3 270M (default),0.32,%,false,https://www.benchleader.com/benchmarks/aa_livecodebench,2026-12-31T06:06:07.438Z
+2025-08-18,Nvidia,NVIDIA Nemotron Nano 9B v2 (thinking),72.38,%,false,https://www.benchleader.com/benchmarks/aa_livecodebench,2026-12-31T16:09:11.881Z
 2025-08-28,SpaceXAI,Grok Code Fast 1 (default),65.71,%,false,https://www.benchleader.com/benchmarks/aa_livecodebench,2026-12-31T06:06:07.438Z
 2025-09-19,SpaceXAI,Grok 4 Fast (thinking),83.17,%,false,https://www.benchleader.com/benchmarks/aa_livecodebench,2026-12-31T06:06:07.438Z
 2025-09-23,OpenAI,GPT-5-Codex (high),84.73,%,false,https://www.benchleader.com/benchmarks/vals_livecodebench,2026-12-31T06:06:07.438Z
 2025-09-25,Google DeepMind,Gemini 2.5 Flash Preview 09-2025 (thinking),76.21,%,false,https://www.benchleader.com/benchmarks/vals_livecodebench,2026-12-31T06:06:07.438Z
 2025-09-29,Anthropic,Claude Sonnet 4.5 (thinking),73,%,true,https://www.benchleader.com/benchmarks/vals_livecodebench,2026-12-31T06:06:07.438Z
 2025-10-15,Anthropic,Claude Haiku 4.5 (thinking),61.48,%,false,https://www.benchleader.com/benchmarks/aa_livecodebench,2026-12-31T06:06:07.438Z
+2025-10-28,Nvidia,Nemotron Nano 12B v2 VL (thinking),69.42,%,false,https://www.benchleader.com/benchmarks/aa_livecodebench,2026-12-31T16:09:11.881Z
+2025-10-29,Amazon,Nova 2 Lite (high),71.11,%,true,https://www.benchleader.com/benchmarks/aa_livecodebench,2026-12-31T16:09:11.881Z
 2025-11-12,OpenAI,GPT-5.1-Codex (default),85.55,%,false,https://www.benchleader.com/benchmarks/vals_livecodebench,2026-12-31T06:06:07.438Z
 2025-11-13,OpenAI,GPT-5.1 (high),86.77,%,false,https://www.benchleader.com/benchmarks/aa_livecodebench,2026-12-31T06:06:07.438Z
 2025-11-18,Google DeepMind,Gemini 3 Pro (high),91.75,%,true,https://www.benchleader.com/benchmarks/aa_livecodebench,2026-12-31T06:06:07.438Z
 2025-11-19,OpenAI,GPT-5.1-Codex-Max (high),83.56,%,false,https://www.benchleader.com/benchmarks/vals_livecodebench,2026-12-31T06:06:07.438Z
 2025-11-19,SpaceXAI,Grok 4.1 Fast (thinking),82.22,%,false,https://www.benchleader.com/benchmarks/aa_livecodebench,2026-12-31T06:06:07.438Z
 2025-11-24,Anthropic,Claude Opus 4.5 (thinking),87.09,%,true,https://www.benchleader.com/benchmarks/aa_livecodebench,2026-12-31T06:06:07.438Z
+2025-11-26,Amazon,Nova 2 Omni (medium),66.03,%,false,https://www.benchleader.com/benchmarks/aa_livecodebench,2026-12-31T16:09:11.881Z
+2025-11-27,Amazon,Nova 2 Pro (Preview) (medium),73.02,%,true,https://www.benchleader.com/benchmarks/aa_livecodebench,2026-12-31T16:09:11.881Z
 2025-12-11,OpenAI,GPT-5.2 (medium),89.42,%,true,https://www.benchleader.com/benchmarks/aa_livecodebench,2026-12-31T06:06:07.438Z
+2025-12-15,Nvidia,Nemotron 3 Nano 30B A3B (thinking),74.07,%,true,https://www.benchleader.com/benchmarks/aa_livecodebench,2026-12-31T16:09:11.881Z
 2025-12-17,Google DeepMind,Gemini 3 Flash (thinking),90.79,%,false,https://www.benchleader.com/benchmarks/aa_livecodebench,2026-12-31T06:06:07.438Z
 2025-12-18,OpenAI,GPT-5.2-Codex (default),87.99,%,false,https://www.benchleader.com/benchmarks/vals_livecodebench,2026-12-31T06:06:07.438Z
 2026-02-05,Anthropic,Claude Opus 4.6 (max),84.68,%,false,https://www.benchleader.com/benchmarks/vals_livecodebench,2026-12-31T06:06:07.438Z
@@ -85,11 +97,13 @@ date,lab,model_name,score,unit,is_frontier,source_url,retrieved_at
 2026-04-30,SpaceXAI,Grok 4.3 (high),84.49,%,true,https://www.benchleader.com/benchmarks/vals_livecodebench,2026-12-31T06:06:07.438Z
 2026-05-19,Google DeepMind,Gemini 3.5 Flash (high),87.6,%,false,https://www.benchleader.com/benchmarks/vals_livecodebench,2026-12-31T06:06:07.438Z
 2026-05-28,Anthropic,Claude Opus 4.8 (max),87.82,%,true,https://www.benchleader.com/benchmarks/vals_livecodebench,2026-12-31T06:06:07.438Z
+2026-06-04,Nvidia,Nemotron 3 Ultra (default),85.98,%,true,https://www.benchleader.com/benchmarks/vals_livecodebench,2026-12-31T16:09:11.881Z
 2026-06-09,Anthropic,Claude Fable 5 (max),89.78,%,true,https://www.benchleader.com/benchmarks/vals_livecodebench,2026-12-31T06:06:07.438Z
 2026-06-30,Anthropic,Claude Sonnet 5 (max),82.43,%,false,https://www.benchleader.com/benchmarks/vals_livecodebench,2026-12-31T06:06:07.438Z
 2026-07-08,SpaceXAI,Grok 4.5 (high),87.35,%,true,https://www.benchleader.com/benchmarks/vals_livecodebench,2026-12-31T06:06:07.438Z
 2026-07-09,Meta,Muse Spark 1.1 (xhigh),85.91,%,true,https://www.benchleader.com/benchmarks/vals_livecodebench,2026-12-31T06:06:07.438Z
 2026-07-09,OpenAI,GPT-5.6 Terra (xhigh),85.93,%,false,https://www.benchleader.com/benchmarks/vals_livecodebench,2026-12-31T06:06:07.438Z
+2026-07-15,Thinking Machines,Inkling Small (default),85.93,%,true,https://www.benchleader.com/benchmarks/vals_livecodebench,2026-12-31T16:09:11.881Z
 2026-07-21,Google DeepMind,Gemini 3.6 Flash (high),88.08,%,false,https://www.benchleader.com/benchmarks/vals_livecodebench,2026-12-31T06:06:07.438Z
 2026-07-24,Anthropic,Claude Opus 5 (max),89.03,%,false,https://www.benchleader.com/benchmarks/vals_livecodebench,2026-12-31T06:06:07.438Z
 2026-08-12,SpaceXAI,Grok 4.6 (high),88.22,%,true,https://www.benchleader.com/benchmarks/vals_livecodebench,2026-12-31T06:06:07.438Z

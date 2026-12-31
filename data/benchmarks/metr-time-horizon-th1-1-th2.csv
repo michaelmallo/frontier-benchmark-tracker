@@ -2,6 +2,7 @@ date,lab,model_name,score,unit,is_frontier,source_url,retrieved_at
 2023-03-14,OpenAI,GPT-4 (default),3.99,min,true,https://www.benchleader.com/benchmarks/metr_time_horizon_50,2026-12-31T06:06:07.438Z
 2023-11-06,OpenAI,GPT-4 Turbo (default),3.73,min,false,https://www.benchleader.com/benchmarks/metr_time_horizon_50,2026-12-31T06:06:07.438Z
 2024-02-29,Anthropic,Claude 3 Opus (default),3.95,min,true,https://www.benchleader.com/benchmarks/metr_time_horizon_50,2026-12-31T06:06:07.438Z
+2024-03-04,Anthropic,Claude 3 Opus (default),3.95,min,false,https://www.benchleader.com/benchmarks/metr_time_horizon_50,2026-12-31T16:09:11.881Z
 2024-05-13,OpenAI,GPT-4o,7.11,min,true,https://metr.org/blog/2025-03-19-measuring-ai-ability-to-complete-long-tasks/,2026-12-31T06:06:07.438Z
 2024-09-12,OpenAI,o1-preview (default),20.33,min,true,https://www.benchleader.com/benchmarks/metr_time_horizon_50,2026-12-31T06:06:07.438Z
 2024-10-22,Anthropic,Claude 3.5 Sonnet (default),20.52,min,true,https://www.benchleader.com/benchmarks/metr_time_horizon_50,2026-12-31T06:06:07.438Z

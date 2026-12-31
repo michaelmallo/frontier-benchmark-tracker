@@ -44,10 +44,12 @@ date,lab,model_name,score,unit,is_frontier,source_url,retrieved_at
 2026-04-23,OpenAI,gpt-5.5-pro,76.9,%,true,https://lmcouncil.ai/benchmarks,2026-12-28T16:11:29.225Z
 2026-05-19,Google DeepMind,gemini-3.5-flash,76.7,%,false,https://simple-bench.com/,2026-12-28T16:11:29.225Z
 2026-05-28,Anthropic,claude-opus-4-8,64.8,%,false,https://lmcouncil.ai/benchmarks,2026-12-28T16:11:29.225Z
+2026-06-04,Nvidia,nemotron-3-ultra,41.7,%,true,https://simple-bench.com/,2026-12-31T16:09:37.616Z
 2026-06-09,Anthropic,claude-fable-5_max,81.9,%,true,https://simple-bench.com/,2026-12-28T16:11:29.225Z
 2026-06-30,Anthropic,claude-sonnet-5,60.6,%,false,https://simple-bench.com/,2026-12-28T16:11:29.225Z
 2026-07-08,SpaceXAI,grok-4.5,70,%,true,https://lmcouncil.ai/benchmarks,2026-12-28T16:11:29.225Z
 2026-07-09,OpenAI,gpt-5.6-sol_proxhigh,71.7,%,false,https://lmcouncil.ai/benchmarks,2026-12-28T16:11:29.225Z
+2026-07-15,Thinking Machines,Inkling,50,%,true,https://lmcouncil.ai/benchmarks,2026-12-31T16:09:37.616Z
 2026-07-24,Anthropic,claude-opus-5,80.6,%,false,https://lmcouncil.ai/benchmarks,2026-12-28T16:11:29.225Z
 2026-08-05,Meta,muse-spark-1.2,74.5,%,true,https://lmcouncil.ai/benchmarks,2026-12-28T16:11:29.225Z
 2026-08-12,SpaceXAI,grok-4.6,75.9,%,true,https://lmcouncil.ai/benchmarks,2026-12-28T16:11:29.225Z

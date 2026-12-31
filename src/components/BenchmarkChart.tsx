@@ -1,5 +1,5 @@
 import { useMemo, useRef, useState } from 'react';
-import { LABS, LAB_MAP } from '../lib/labs';
+import { LABS, LAB_MAP, type LabConfig } from '../lib/labs';
 import type { BenchmarkDataPoint, LabName, ThresholdLine } from '../types';
 
 interface BenchmarkChartProps {
@@ -91,7 +91,7 @@ function parseSaturationTs(raw: string | null): number | null {
 }
 
 function renderMarker(
-  marker: 'circle' | 'diamond' | 'square' | 'triangle' | 'pentagon',
+  marker: LabConfig['marker'],
   cx: number,
   cy: number,
   size: number,
@@ -138,6 +138,42 @@ function renderMarker(
         pts.push(`${(cx + Math.cos(angle) * size * 1.15).toFixed(1)},${(cy + Math.sin(angle) * size * 1.15).toFixed(1)}`);
       }
       return <polygon points={pts.join(' ')} fill={color} stroke="var(--surface-card)" strokeWidth={1.5} />;
+    }
+    case 'hexagon': {
+      const pts: string[] = [];
+      for (let i = 0; i < 6; i++) {
+        const angle = (Math.PI * 2 * i) / 6 - Math.PI / 2;
+        pts.push(`${(cx + Math.cos(angle) * size * 1.15).toFixed(1)},${(cy + Math.sin(angle) * size * 1.15).toFixed(1)}`);
+      }
+      return <polygon points={pts.join(' ')} fill={color} stroke="var(--surface-card)" strokeWidth={1.5} />;
+    }
+    case 'star': {
+      const pts: string[] = [];
+      for (let i = 0; i < 10; i++) {
+        const angle = (Math.PI * i) / 5 - Math.PI / 2;
+        const r = i % 2 === 0 ? size * 1.3 : size * 0.58;
+        pts.push(`${(cx + Math.cos(angle) * r).toFixed(1)},${(cy + Math.sin(angle) * r).toFixed(1)}`);
+      }
+      return <polygon points={pts.join(' ')} fill={color} stroke="var(--surface-card)" strokeWidth={1.25} />;
+    }
+    case 'cross': {
+      const arm = size * 1.15;
+      const w = size * 0.42;
+      const pts = [
+        `${(cx - w).toFixed(1)},${(cy - arm).toFixed(1)}`,
+        `${(cx + w).toFixed(1)},${(cy - arm).toFixed(1)}`,
+        `${(cx + w).toFixed(1)},${(cy - w).toFixed(1)}`,
+        `${(cx + arm).toFixed(1)},${(cy - w).toFixed(1)}`,
+        `${(cx + arm).toFixed(1)},${(cy + w).toFixed(1)}`,
+        `${(cx + w).toFixed(1)},${(cy + w).toFixed(1)}`,
+        `${(cx + w).toFixed(1)},${(cy + arm).toFixed(1)}`,
+        `${(cx - w).toFixed(1)},${(cy + arm).toFixed(1)}`,
+        `${(cx - w).toFixed(1)},${(cy + w).toFixed(1)}`,
+        `${(cx - arm).toFixed(1)},${(cy + w).toFixed(1)}`,
+        `${(cx - arm).toFixed(1)},${(cy - w).toFixed(1)}`,
+        `${(cx - w).toFixed(1)},${(cy - w).toFixed(1)}`,
+      ];
+      return <polygon points={pts.join(' ')} fill={color} stroke="var(--surface-card)" strokeWidth={1.25} />;
     }
   }
 }

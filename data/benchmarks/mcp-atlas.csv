@@ -18,10 +18,13 @@ date,lab,model_name,score,unit,is_frontier,source_url,retrieved_at
 2026-04-23,OpenAI,GPT 5.5 (mcp-atlas) xhigh,75.3,%,true,https://benchlm.ai/benchmarks/scale-mcp-atlas,2026-12-29T19:04:00.773Z
 2026-05-19,Google DeepMind,Gemini 3.5 Flash (mcp-atlas) high,83.6,%,true,https://benchlm.ai/benchmarks/scale-mcp-atlas,2026-12-29T19:04:00.773Z
 2026-05-28,Anthropic,Claude Opus 4.8 (mcp-atlas) max,82.2,%,true,https://benchlm.ai/benchmarks/scale-mcp-atlas,2026-12-29T19:04:00.773Z
+2026-06-04,Nvidia,Nemotron 3 Ultra (mcp-atlas) max,63.1,%,true,https://benchlm.ai/benchmarks/scale-mcp-atlas,2026-12-31T16:09:11.881Z
 2026-06-09,Anthropic,Claude Fable 5 (mcp-atlas),83.3,%,true,https://benchlm.ai/benchmarks/scale-mcp-atlas,2026-12-29T19:04:00.773Z
 2026-07-09,Meta,Muse Spark 1.1 (mcp-atlas),88.1,%,true,https://benchlm.ai/benchmarks/scale-mcp-atlas,2026-12-29T19:04:00.773Z
 2026-07-09,OpenAI,GPT 5.6 Sol (mcp-atlas),81.8,%,true,https://benchlm.ai/benchmarks/scale-mcp-atlas,2026-12-29T19:04:00.773Z
+2026-07-15,Thinking Machines,Inkling-small (mcp-atlas),79.2,%,true,https://benchlm.ai/benchmarks/scale-mcp-atlas,2026-12-31T16:09:11.881Z
 2026-07-24,Anthropic,Claude Opus 5 (mcp-atlas) xhigh,85.8,%,true,https://benchlm.ai/benchmarks/scale-mcp-atlas,2026-12-29T19:04:00.773Z
 2026-09-01,Anthropic,Claude Fable 5.1 (mcp-atlas),87.2,%,true,https://benchlm.ai/benchmarks/scale-mcp-atlas,2026-12-29T19:04:00.773Z
 2026-09-22,Anthropic,Claude Opus 5.5 (mcp-atlas),85.4,%,false,https://benchlm.ai/benchmarks/scale-mcp-atlas,2026-12-29T19:04:00.773Z
 2026-10-13,Google DeepMind,Gemini 4 Argon (mcp-atlas),90.7,%,true,https://benchlm.ai/benchmarks/scale-mcp-atlas,2026-12-29T19:04:00.773Z
+2026-11-05,Thinking Machines,Inkling 2 Small (mcp-atlas) xhigh,85.4,%,true,https://benchlm.ai/benchmarks/scale-mcp-atlas,2026-12-31T16:09:11.881Z

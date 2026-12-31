@@ -15,6 +15,7 @@ date,lab,model_name,score,unit,is_frontier,source_url,retrieved_at
 2024-05-14,Google DeepMind,gemini-1.5-pro-001,45.86,%,true,https://epoch.ai/benchmarks/gpqa-diamond,2026-12-28T16:11:29.225Z
 2024-05-23,Google DeepMind,gemini-1.5-flash-001,40.37,%,false,https://epoch.ai/benchmarks/gpqa-diamond,2026-12-28T16:11:29.225Z
 2024-06-20,Anthropic,claude-3-5-sonnet-20240620,54.04,%,true,https://epoch.ai/benchmarks/gpqa-diamond,2026-12-28T16:11:29.225Z
+2024-06-20,Meta,Hermes-2-Theta-Llama-3-70B,37.47,%,false,https://epoch.ai/benchmarks/gpqa-diamond,2026-12-31T16:09:37.616Z
 2024-06-24,Google DeepMind,gemma-2-27b-it,36.49,%,false,https://epoch.ai/benchmarks/gpqa-diamond,2026-12-28T16:11:29.225Z
 2024-07-18,OpenAI,gpt-4o-mini-2024-07-18,37.72,%,false,https://epoch.ai/benchmarks/gpqa-diamond,2026-12-28T16:11:29.225Z
 2024-07-23,Meta,Llama-3.1-405B-Instruct,50.92,%,true,https://epoch.ai/benchmarks/gpqa-diamond,2026-12-28T16:11:29.225Z
@@ -25,9 +26,11 @@ date,lab,model_name,score,unit,is_frontier,source_url,retrieved_at
 2024-10-03,Google DeepMind,gemini-1.5-flash-8b-001,32.95,%,false,https://epoch.ai/benchmarks/gpqa-diamond,2026-12-28T16:11:29.225Z
 2024-10-22,Anthropic,claude-3-5-sonnet-20241022,55.3,%,true,https://epoch.ai/benchmarks/gpqa-diamond,2026-12-28T16:11:29.225Z
 2024-11-20,OpenAI,gpt-4o-2024-11-20,47.89,%,false,https://epoch.ai/benchmarks/gpqa-diamond,2026-12-28T16:11:29.225Z
+2024-11-21,Meta,Llama-3.1-Tulu-3-70B-DPO,46.28,%,false,https://epoch.ai/benchmarks/gpqa-diamond,2026-12-31T16:09:37.616Z
 2024-12-06,Meta,Llama-3.3-70B-Instruct,47.44,%,false,https://epoch.ai/benchmarks/gpqa-diamond,2026-12-28T16:11:29.225Z
 2024-12-12,SpaceXAI,grok-2-1212,53.79,%,true,https://epoch.ai/benchmarks/gpqa-diamond,2026-12-28T16:11:29.225Z
 2024-12-17,OpenAI,o1-2024-12-17_high,76.77,%,true,https://epoch.ai/benchmarks/gpqa-diamond,2026-12-28T16:11:29.225Z
+2025-01-20,Meta,DeepSeek-R1-Distill-Llama-70B,55.74,%,true,https://epoch.ai/benchmarks/gpqa-diamond,2026-12-31T16:09:37.616Z
 2025-01-21,Google DeepMind,gemini-2.0-flash-thinking-exp-01-21,57.07,%,false,https://epoch.ai/benchmarks/gpqa-diamond,2026-12-28T16:11:29.225Z
 2025-01-31,OpenAI,o3-mini-2025-01-31_high,77.02,%,true,https://epoch.ai/benchmarks/gpqa-diamond,2026-12-28T16:11:29.225Z
 2025-02-05,Google DeepMind,gemini-2.0-pro-exp-02-05,65.66,%,true,https://epoch.ai/benchmarks/gpqa-diamond,2026-12-28T16:11:29.225Z
@@ -62,38 +65,48 @@ date,lab,model_name,score,unit,is_frontier,source_url,retrieved_at
 2026-03-05,OpenAI,gpt-5.4-pro-2026-03-05_xhigh,94.6,%,true,https://epoch.ai/benchmarks/gpqa-diamond,2026-12-28T16:11:29.225Z
 2026-03-17,OpenAI,gpt-5.4-mini-2026-03-17_xhigh,86.87,%,false,https://epoch.ai/benchmarks/gpqa-diamond,2026-12-28T16:11:29.225Z
 2026-04-02,Google DeepMind,gemma-4-31B-it-self-hosted,86.55,%,false,https://epoch.ai/benchmarks/gpqa-diamond,2026-12-28T16:11:29.225Z
+2026-04-07,SpaceXAI,Grok 4.20,88.5,%,false,https://benchlm.ai/benchmarks/gpqa-diamond,2026-12-31T16:09:11.881Z
 2026-04-08,Meta,muse-spark,89.8,%,true,https://epoch.ai/benchmarks/gpqa-diamond,2026-12-28T16:11:29.225Z
-2026-04-16,Anthropic,claude-opus-4-7_xhigh,90.15,%,false,https://epoch.ai/benchmarks/gpqa-diamond,2026-12-28T16:11:29.225Z
+2026-04-16,Anthropic,Claude Opus 4.7,94.2,%,true,https://benchlm.ai/benchmarks/gpqa-diamond,2026-12-31T16:09:11.881Z
 2026-04-17,SpaceXAI,grok-4.3_high,88.83,%,false,https://epoch.ai/benchmarks/gpqa-diamond,2026-12-28T16:11:29.225Z
 2026-04-23,OpenAI,gpt-5.5-pre-release_xhigh,94,%,false,https://epoch.ai/benchmarks/gpqa-diamond,2026-12-28T16:11:29.225Z
+2026-04-28,Nvidia,Nemotron 3 Nano Omni 30B A3B,72.2,%,true,https://benchlm.ai/benchmarks/gpqa-diamond,2026-12-31T16:09:11.881Z
 2026-05-05,OpenAI,gpt-5.5-instant,82.51,%,false,https://epoch.ai/benchmarks/gpqa-diamond,2026-12-28T16:11:29.225Z
 2026-05-19,Google DeepMind,gemini-3.5-flash_high,92.8,%,false,https://epoch.ai/benchmarks/gpqa-diamond,2026-12-28T16:11:29.225Z
-2026-05-28,Anthropic,claude-opus-4-8_max,91.04,%,true,https://epoch.ai/benchmarks/gpqa-diamond,2026-12-28T16:11:29.225Z
+2026-05-28,Anthropic,Claude Opus 4.8,93.6,%,false,https://benchlm.ai/benchmarks/gpqa-diamond,2026-12-31T16:09:11.881Z
+2026-06-03,Google DeepMind,Gemma 4 12B,78.8,%,false,https://benchlm.ai/benchmarks/gpqa-diamond,2026-12-31T16:09:11.881Z
+2026-06-04,Nvidia,Nemotron 3 Ultra,87,%,true,https://benchlm.ai/benchmarks/gpqa-diamond,2026-12-31T16:09:11.881Z
 2026-06-05,Google DeepMind,gemma-4-31B-it-qat-w4a16-ct,85.16,%,false,https://epoch.ai/benchmarks/gpqa-diamond,2026-12-28T16:11:29.225Z
-2026-06-09,Anthropic,claude-fable-5-fallback_max,93.88,%,true,https://epoch.ai/benchmarks/gpqa-diamond,2026-12-28T16:11:29.225Z
+2026-06-09,Anthropic,claude-fable-5-fallback_max,93.88,%,false,https://epoch.ai/benchmarks/gpqa-diamond,2026-12-28T16:11:29.225Z
 2026-06-30,Anthropic,claude-sonnet-5_xhigh,90.53,%,false,https://epoch.ai/benchmarks/gpqa-diamond,2026-12-28T16:11:29.225Z
 2026-07-08,SpaceXAI,grok-4.5_high,93.43,%,true,https://epoch.ai/benchmarks/gpqa-diamond,2026-12-28T16:11:29.225Z
-2026-07-09,OpenAI,gpt-5.6-sol_max,93.5,%,false,https://epoch.ai/benchmarks/gpqa-diamond,2026-12-28T16:11:29.225Z
+2026-07-09,OpenAI,GPT-5.6 Sol,94.6,%,false,https://benchlm.ai/benchmarks/gpqa-diamond,2026-12-31T16:09:11.881Z
+2026-07-15,Thinking Machines,Inkling-Small,89.5,%,true,https://benchlm.ai/benchmarks/gpqa-diamond,2026-12-31T16:09:11.881Z
 2026-07-21,Google DeepMind,gemini-3.6-flash_high,94.13,%,false,https://epoch.ai/benchmarks/gpqa-diamond,2026-12-28T16:11:29.225Z
 2026-07-24,Anthropic,claude-opus-5_max,93.88,%,false,https://epoch.ai/benchmarks/gpqa-diamond,2026-12-28T16:11:29.225Z
+2026-08-11,Nvidia,Nemotron 3.5 Lightning 30B A3B NVFP4,75.57,%,false,https://benchlm.ai/benchmarks/gpqa-diamond,2026-12-31T16:09:11.881Z
 2026-08-12,SpaceXAI,grok-4.6_high,94,%,true,https://epoch.ai/benchmarks/gpqa-diamond,2026-12-28T16:11:29.225Z
 2026-08-13,Google DeepMind,gemini-3.7-flash_high,94.82,%,true,https://epoch.ai/benchmarks/gpqa-diamond,2026-12-28T16:11:29.225Z
 2026-09-02,Google DeepMind,gemini-3.8-flash_high,95.39,%,true,https://epoch.ai/benchmarks/gpqa-diamond,2026-12-28T16:11:29.225Z
-2026-09-03,OpenAI,gpt-6-astra_max,95.77,%,true,https://epoch.ai/benchmarks/gpqa-diamond,2026-12-28T16:11:29.225Z
+2026-09-03,OpenAI,GPT-6 Astra,96,%,true,https://benchlm.ai/benchmarks/gpqa-diamond,2026-12-31T16:09:11.881Z
 2026-09-21,SpaceXAI,grok-4.7_xhigh,92.74,%,false,https://epoch.ai/benchmarks/gpqa-diamond,2026-12-28T16:11:29.225Z
-2026-09-22,Anthropic,claude-opus-5-5-fallback_max,94.07,%,true,https://epoch.ai/benchmarks/gpqa-diamond,2026-12-28T16:11:29.225Z
+2026-09-22,Anthropic,claude-opus-5-5-fallback_max,94.07,%,false,https://epoch.ai/benchmarks/gpqa-diamond,2026-12-28T16:11:29.225Z
 2026-09-22,OpenAI,gpt-6-sol_max,94.32,%,false,https://epoch.ai/benchmarks/gpqa-diamond,2026-12-28T16:11:29.225Z
 2026-09-28,Anthropic,claude-sonnet-5-5_max,95.58,%,true,https://epoch.ai/benchmarks/gpqa-diamond,2026-12-28T16:11:29.225Z
 2026-09-29,OpenAI,gpt-6.1-sol_max,95.39,%,false,https://epoch.ai/benchmarks/gpqa-diamond,2026-12-28T16:11:29.225Z
 2026-10-07,Anthropic,claude-haiku-5-5_max,89.65,%,false,https://epoch.ai/benchmarks/gpqa-diamond,2026-12-28T16:11:29.225Z
 2026-10-13,Google DeepMind,gemini-4-argon_high,96.4,%,true,https://epoch.ai/benchmarks/gpqa-diamond,2026-12-28T16:11:29.225Z
 2026-10-15,Meta,Muse-Spark-Open-816B-A42B_xhigh,88.57,%,false,https://epoch.ai/benchmarks/gpqa-diamond,2026-12-28T16:11:29.225Z
+2026-10-15,Nvidia,Nemotron 3.5 Super VL 120B A12B NVFP4,89.9,%,true,https://benchlm.ai/benchmarks/gpqa-diamond,2026-12-31T16:09:11.881Z
 2026-10-26,OpenAI,gpt-6.1-terra_max,94.32,%,false,https://epoch.ai/benchmarks/gpqa-diamond,2026-12-28T16:11:29.225Z
+2026-11-05,Thinking Machines,Inkling 2 Small,93,%,true,https://benchlm.ai/benchmarks/gpqa-diamond,2026-12-31T16:09:11.881Z
 2026-11-09,Anthropic,claude-fable-5-2-fallback_max,96.02,%,true,https://epoch.ai/benchmarks/gpqa-diamond,2026-12-28T16:11:29.225Z
 2026-11-10,Google DeepMind,gemini-4-carbon_high,96.53,%,true,https://epoch.ai/benchmarks/gpqa-diamond,2026-12-28T16:11:29.225Z
 2026-11-12,Google DeepMind,gemini-4-hydrogen_xhigh,96.78,%,true,https://epoch.ai/benchmarks/gpqa-diamond,2026-12-28T16:11:29.225Z
-2026-11-17,OpenAI,gpt-6.2-astra_max,96.84,%,true,https://epoch.ai/benchmarks/gpqa-diamond,2026-12-28T16:11:29.225Z
+2026-11-17,OpenAI,GPT-6.2 Astra,97,%,true,https://benchlm.ai/benchmarks/gpqa-diamond,2026-12-31T16:09:11.881Z
 2026-11-18,Google DeepMind,gemini-4-neon_xhigh,96.28,%,false,https://epoch.ai/benchmarks/gpqa-diamond,2026-12-28T16:11:29.225Z
+2026-11-20,Thinking Machines,inkling-2-mini_xhigh,86.93,%,false,https://epoch.ai/benchmarks/gpqa-diamond,2026-12-31T16:09:37.616Z
+2026-12-01,Amazon,Ergo,91.54,%,true,https://epoch.ai/benchmarks/gpqa-diamond,2026-12-31T16:09:37.616Z
 2026-12-08,Meta,muse-ember-1.1_max,92.3,%,true,https://epoch.ai/benchmarks/gpqa-diamond,2026-12-28T16:11:29.225Z
 2026-12-11,OpenAI,gpt-6.3-astra_max,96.53,%,false,https://epoch.ai/benchmarks/gpqa-diamond,2026-12-28T16:11:29.225Z
 2026-12-18,Google DeepMind,gemini-helium_xhigh,93.62,%,false,https://epoch.ai/benchmarks/gpqa-diamond,2026-12-28T16:11:29.225Z

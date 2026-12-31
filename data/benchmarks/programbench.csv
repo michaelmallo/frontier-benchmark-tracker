@@ -22,13 +22,17 @@ date,lab,model_name,score,unit,is_frontier,source_url,retrieved_at
 2026-09-03,OpenAI,GPT-6 Astra,52.5,%,true,https://benchlm.ai/benchmarks/programbench,2026-12-29T19:04:00.773Z
 2026-09-22,Anthropic,Claude Opus 5.5,70.5,%,true,https://benchlm.ai/benchmarks/programbench,2026-12-29T19:04:00.773Z
 2026-09-22,OpenAI,GPT-6 Luna,16,%,false,https://benchlm.ai/benchmarks/programbench,2026-12-29T19:04:00.773Z
+2026-09-28,Anthropic,Claude Sonnet 5.5,55,%,false,https://benchlm.ai/benchmarks/programbench,2026-12-31T16:09:11.881Z
 2026-09-29,OpenAI,GPT-6.1 Sol,50,%,false,https://benchlm.ai/benchmarks/programbench,2026-12-29T19:04:00.773Z
 2026-09-30,Google DeepMind,Gemini 4 Argon,39.5,%,true,https://benchlm.ai/benchmarks/programbench,2026-12-29T22:49:28.822Z
+2026-10-07,Anthropic,Claude Haiku 5.5,31,%,false,https://benchlm.ai/benchmarks/programbench,2026-12-31T16:09:11.881Z
 2026-10-12,Meta,Muse Wonder Full,60,%,true,https://benchlm.ai/benchmarks/programbench,2026-12-29T20:35:52.236Z
 2026-10-13,Google DeepMind,Gemini 4 Argon,39.5,%,false,https://benchlm.ai/benchmarks/programbench,2026-12-29T19:04:00.773Z
 2026-10-28,Google DeepMind,Gemini 4 Carbon,41.5,%,true,https://benchlm.ai/benchmarks/programbench,2026-12-29T22:46:31.776Z
+2026-11-09,Anthropic,Claude Fable 5.2,61,%,false,https://benchlm.ai/benchmarks/programbench,2026-12-31T16:09:11.881Z
 2026-11-10,Google DeepMind,Gemini 4 Carbon,41.5,%,false,https://benchlm.ai/benchmarks/programbench,2026-12-29T19:04:00.773Z
 2026-11-12,Google DeepMind,Gemini 4 Hydrogen,32.5,%,false,https://benchlm.ai/benchmarks/programbench,2026-12-29T19:04:00.773Z
 2026-11-17,OpenAI,GPT-6.2 Astra,65,%,true,https://benchlm.ai/benchmarks/programbench,2026-12-29T19:04:00.773Z
 2026-11-18,Google DeepMind,Gemini 4 Neon,42.5,%,true,https://benchlm.ai/benchmarks/programbench,2026-12-29T19:04:00.773Z
 2026-12-11,OpenAI,GPT-6.3 Astra,68.5,%,true,https://benchlm.ai/benchmarks/programbench,2026-12-29T19:04:00.773Z
+2026-12-21,Anthropic,Claude Opus 5.6,59,%,false,https://benchlm.ai/benchmarks/programbench,2026-12-31T16:09:11.881Z

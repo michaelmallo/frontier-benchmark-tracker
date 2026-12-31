@@ -28,6 +28,12 @@
   --lab-meta-dark: #c084fc;
   --lab-spacexai-light: #e11d48;
   --lab-spacexai-dark: #fb7185;
+  --lab-nvidia-light: #4d9e00;
+  --lab-nvidia-dark: #84cc16;
+  --lab-amazon-light: #b45309;
+  --lab-amazon-dark: #fbbf24;
+  --lab-thinking-machines-light: #0891b2;
+  --lab-thinking-machines-dark: #22d3ee;
 
   /* Semantic tokens with fallback for browsers without light-dark() */
   --bg-page: var(--bg-page-light);
@@ -43,6 +49,9 @@
   --lab-deepmind: var(--lab-deepmind-light);
   --lab-meta: var(--lab-meta-light);
   --lab-spacexai: var(--lab-spacexai-light);
+  --lab-nvidia: var(--lab-nvidia-light);
+  --lab-amazon: var(--lab-amazon-light);
+  --lab-thinking-machines: var(--lab-thinking-machines-light);
 
   --sat-bg: #fef3c7;
   --sat-fg: #92400e;
@@ -66,6 +75,9 @@
     --lab-deepmind: var(--lab-deepmind-dark);
     --lab-meta: var(--lab-meta-dark);
     --lab-spacexai: var(--lab-spacexai-dark);
+    --lab-nvidia: var(--lab-nvidia-dark);
+    --lab-amazon: var(--lab-amazon-dark);
+    --lab-thinking-machines: var(--lab-thinking-machines-dark);
 
     --sat-bg: #451a03;
     --sat-fg: #fcd34d;
@@ -90,6 +102,12 @@
     --lab-deepmind: light-dark(var(--lab-deepmind-light), var(--lab-deepmind-dark));
     --lab-meta: light-dark(var(--lab-meta-light), var(--lab-meta-dark));
     --lab-spacexai: light-dark(var(--lab-spacexai-light), var(--lab-spacexai-dark));
+    --lab-nvidia: light-dark(var(--lab-nvidia-light), var(--lab-nvidia-dark));
+    --lab-amazon: light-dark(var(--lab-amazon-light), var(--lab-amazon-dark));
+    --lab-thinking-machines: light-dark(
+      var(--lab-thinking-machines-light),
+      var(--lab-thinking-machines-dark)
+    );
   }
 
   accent-color: var(--accent);

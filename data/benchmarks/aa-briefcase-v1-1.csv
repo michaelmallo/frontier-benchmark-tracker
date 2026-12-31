@@ -6,10 +6,13 @@ date,lab,model_name,score,unit,is_frontier,source_url,retrieved_at
 2025-08-07,OpenAI,GPT-5 mini (high),8.28,%,true,https://artificialanalysis.ai/evaluations/aa-briefcase?results=rubric-score,2026-12-29T23:22:19.554Z
 2025-09-29,Anthropic,Claude 4.5 Sonnet,14.65,%,true,https://artificialanalysis.ai/evaluations/aa-briefcase?results=rubric-score,2026-12-29T23:22:19.554Z
 2025-10-15,Anthropic,Claude 4.5 Haiku,10.81,%,false,https://artificialanalysis.ai/evaluations/aa-briefcase?results=rubric-score,2026-12-29T23:22:19.554Z
+2025-12-15,Nvidia,Nemotron 3 Nano,2.95,%,true,https://artificialanalysis.ai/evaluations/aa-briefcase?results=rubric-score,2026-12-31T16:09:11.881Z
 2026-02-05,OpenAI,GPT-5.3 Codex (xhigh),21.82,%,true,https://artificialanalysis.ai/evaluations/aa-briefcase?results=rubric-score,2026-12-29T23:22:19.554Z
 2026-02-17,Anthropic,Claude Sonnet 4.6 (max),28.99,%,true,https://artificialanalysis.ai/evaluations/aa-briefcase?results=rubric-score,2026-12-29T23:22:19.554Z
 2026-02-19,Google DeepMind,Gemini 3.1 Pro Preview,12.36,%,true,https://artificialanalysis.ai/evaluations/aa-briefcase?results=rubric-score,2026-12-29T23:22:19.554Z
 2026-03-03,Google DeepMind,Gemini 3.1 Flash-Lite,6.33,%,false,https://artificialanalysis.ai/evaluations/aa-briefcase?results=rubric-score,2026-12-29T23:22:19.554Z
+2026-03-11,Nvidia,Nemotron 3 Super,0.61,%,false,https://artificialanalysis.ai/evaluations/aa-briefcase?results=rubric-score,2026-12-31T16:09:11.881Z
+2026-03-16,Nvidia,Nemotron 3 Nano 4B,3.54,%,true,https://artificialanalysis.ai/evaluations/aa-briefcase?results=rubric-score,2026-12-31T16:09:11.881Z
 2026-03-17,OpenAI,GPT-5.4 nano (xhigh),14.62,%,false,https://artificialanalysis.ai/evaluations/aa-briefcase?results=rubric-score,2026-12-29T23:22:19.554Z
 2026-04-02,Google DeepMind,Gemma 4 31B,7.78,%,false,https://artificialanalysis.ai/evaluations/aa-briefcase?results=rubric-score,2026-12-29T23:22:19.554Z
 2026-04-03,Google DeepMind,Gemma 4 E4B,1.92,%,false,https://artificialanalysis.ai/evaluations/aa-briefcase?results=rubric-score,2026-12-29T23:22:19.554Z
@@ -20,16 +23,20 @@ date,lab,model_name,score,unit,is_frontier,source_url,retrieved_at
 2026-05-19,Google DeepMind,Gemini 3.5 Flash (high),27.96,%,true,https://artificialanalysis.ai/evaluations/aa-briefcase?results=rubric-score,2026-12-29T23:22:19.554Z
 2026-05-28,Anthropic,Claude Opus 4.8 (max),38.69,%,true,https://artificialanalysis.ai/evaluations/aa-briefcase?results=rubric-score,2026-12-29T23:22:19.554Z
 2026-06-03,Google DeepMind,Gemma 4 12B,5.95,%,false,https://artificialanalysis.ai/evaluations/aa-briefcase?results=rubric-score,2026-12-29T23:22:19.554Z
+2026-06-04,Nvidia,Nemotron 3 Ultra,22.02,%,true,https://artificialanalysis.ai/evaluations/aa-briefcase?results=rubric-score,2026-12-31T16:09:11.881Z
 2026-06-09,Anthropic,Claude Fable 5,55.96,%,true,https://artificialanalysis.ai/evaluations/aa-briefcase?results=rubric-score,2026-12-29T23:22:19.554Z
 2026-06-25,OpenAI,GPT-5.5 Instant (June 2026),26.97,%,false,https://artificialanalysis.ai/evaluations/aa-briefcase?results=rubric-score,2026-12-29T23:22:19.554Z
 2026-06-30,Anthropic,Claude Sonnet 5 (max),42.32,%,false,https://artificialanalysis.ai/evaluations/aa-briefcase?results=rubric-score,2026-12-29T23:22:19.554Z
 2026-07-08,SpaceXAI,Grok 4.5 (high),40.71,%,true,https://artificialanalysis.ai/evaluations/aa-briefcase?results=rubric-score,2026-12-29T23:22:19.554Z
 2026-07-09,Meta,Muse Spark 1.1 (xhigh),34.55,%,true,https://artificialanalysis.ai/evaluations/aa-briefcase?results=rubric-score,2026-12-29T23:22:19.554Z
 2026-07-09,OpenAI,GPT-5.6 Sol (max),41.85,%,true,https://artificialanalysis.ai/evaluations/aa-briefcase?results=rubric-score,2026-12-29T23:22:19.554Z
+2026-07-15,Thinking Machines,Inkling (xhigh),19.29,%,true,https://artificialanalysis.ai/evaluations/aa-briefcase?results=rubric-score,2026-12-31T16:09:11.881Z
 2026-07-21,Google DeepMind,Gemini 3.6 Flash (high),28.08,%,true,https://artificialanalysis.ai/evaluations/aa-briefcase?results=rubric-score,2026-12-29T23:22:19.554Z
 2026-07-24,Anthropic,Claude Opus 5 (xhigh),57.98,%,true,https://artificialanalysis.ai/evaluations/aa-briefcase?results=rubric-score,2026-12-29T23:22:19.554Z
+2026-07-30,Thinking Machines,Inkling Small,20,%,true,https://artificialanalysis.ai/evaluations/aa-briefcase?results=rubric-score,2026-12-31T16:09:11.881Z
 2026-08-05,Meta,Muse Spark 1.2 (xhigh),45.15,%,true,https://artificialanalysis.ai/evaluations/aa-briefcase?results=rubric-score,2026-12-29T23:22:19.554Z
 2026-08-10,Meta,Muse Glimmer (high),11.51,%,false,https://artificialanalysis.ai/evaluations/aa-briefcase?results=rubric-score,2026-12-29T23:22:19.554Z
+2026-08-11,Nvidia,Nemotron 3.5 Lightning,8.89,%,false,https://artificialanalysis.ai/evaluations/aa-briefcase?results=rubric-score,2026-12-31T16:09:11.881Z
 2026-08-12,SpaceXAI,Grok 4.6 (xhigh),53.84,%,true,https://artificialanalysis.ai/evaluations/aa-briefcase?results=rubric-score,2026-12-29T23:22:19.554Z
 2026-08-13,Google DeepMind,Gemini 3.7 Flash (high),36.36,%,true,https://artificialanalysis.ai/evaluations/aa-briefcase?results=rubric-score,2026-12-29T23:22:19.554Z
 2026-09-01,Anthropic,Claude Fable 5.1 (max),61.52,%,true,https://artificialanalysis.ai/evaluations/aa-briefcase?results=rubric-score,2026-12-29T23:22:19.554Z
@@ -45,14 +52,18 @@ date,lab,model_name,score,unit,is_frontier,source_url,retrieved_at
 2026-10-07,Anthropic,Claude Haiku 5.5 (max),52.32,%,false,https://artificialanalysis.ai/evaluations/aa-briefcase?results=rubric-score,2026-12-29T22:17:33.511Z
 2026-10-12,Meta,Muse Wonder Full (max),61.31,%,true,https://artificialanalysis.ai/evaluations/aa-briefcase?results=rubric-score,2026-12-29T22:17:33.511Z
 2026-10-15,Meta,Muse Spark Open (xhigh),45.66,%,false,https://artificialanalysis.ai/evaluations/aa-briefcase?results=rubric-score,2026-12-29T23:22:19.554Z
+2026-10-15,Nvidia,Nemotron 3.5 Super VL,26.87,%,true,https://artificialanalysis.ai/evaluations/aa-briefcase?results=rubric-score,2026-12-31T16:09:11.881Z
 2026-10-26,OpenAI,GPT-6.1 Terra (max),42.42,%,false,https://artificialanalysis.ai/evaluations/aa-briefcase?results=rubric-score,2026-12-29T22:17:33.511Z
 2026-10-28,Google DeepMind,Gemini 4 Carbon (medium),62.32,%,false,https://artificialanalysis.ai/evaluations/aa-briefcase?results=rubric-score,2026-12-29T23:22:19.554Z
+2026-11-05,Thinking Machines,Inkling 2 Small,50.2,%,true,https://artificialanalysis.ai/evaluations/aa-briefcase?results=rubric-score,2026-12-31T16:09:11.881Z
 2026-11-09,Anthropic,Claude Fable 5.2,66.1,%,true,https://benchlm.ai/benchmarks/aa-briefcase-rubric,2026-12-29T19:15:05.882Z
 2026-11-09,Meta,Muse Ember (xhigh),56.87,%,false,https://artificialanalysis.ai/evaluations/aa-briefcase?results=rubric-score,2026-12-29T23:22:19.554Z
 2026-11-10,Google DeepMind,Gemini 4 Carbon,61.8,%,false,https://benchlm.ai/benchmarks/aa-briefcase-rubric,2026-12-29T19:15:05.882Z
 2026-11-12,Google DeepMind,Gemini 4 Hydrogen (xhigh),55.96,%,false,https://artificialanalysis.ai/evaluations/aa-briefcase?results=rubric-score,2026-12-29T23:22:19.554Z
 2026-11-17,OpenAI,GPT-6.2 Astra (max),59.19,%,true,https://artificialanalysis.ai/evaluations/aa-briefcase?results=rubric-score,2026-12-29T23:22:19.554Z
 2026-11-18,Google DeepMind,Gemini 4 Neon (xhigh),62.02,%,false,https://artificialanalysis.ai/evaluations/aa-briefcase?results=rubric-score,2026-12-29T22:17:33.511Z
+2026-11-20,Thinking Machines,Inkling 2 Mini,39.49,%,false,https://artificialanalysis.ai/evaluations/aa-briefcase?results=rubric-score,2026-12-31T16:09:11.881Z
+2026-12-01,Amazon,Amazon Ergo,50.4,%,true,https://artificialanalysis.ai/evaluations/aa-briefcase?results=rubric-score,2026-12-31T16:09:11.881Z
 2026-12-08,Meta,Muse Ember 1.1 (max),58.39,%,false,https://artificialanalysis.ai/evaluations/aa-briefcase?results=rubric-score,2026-12-29T22:17:33.511Z
 2026-12-11,OpenAI,GPT-6.3 Astra (max),65.05,%,true,https://artificialanalysis.ai/evaluations/aa-briefcase?results=rubric-score,2026-12-29T22:17:33.511Z
 2026-12-18,Google DeepMind,Gemini Helium (xhigh),60.1,%,false,https://artificialanalysis.ai/evaluations/aa-briefcase?results=rubric-score,2026-12-29T22:17:33.511Z

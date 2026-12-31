@@ -13,29 +13,36 @@ date,lab,model_name,score,unit,is_frontier,source_url,retrieved_at
 2025-09-29,Anthropic,Claude 4.5 Sonnet (Reasoning),45.72,%,true,https://artificialanalysis.ai/evaluations/scicode,2026-12-28T16:11:29.225Z
 2025-10-15,Anthropic,Claude 4.5 Haiku (Reasoning),42.25,%,false,https://artificialanalysis.ai/evaluations/scicode,2026-12-28T16:11:29.225Z
 2025-11-13,OpenAI,GPT-5.1 (high),43.29,%,true,https://artificialanalysis.ai/evaluations/scicode,2026-12-28T16:11:29.225Z
+2025-12-02,Amazon,Nova 2.0 Pro Preview (medium),42.71,%,true,https://artificialanalysis.ai/evaluations/scicode,2026-12-31T16:09:37.616Z
 2026-02-17,Anthropic,"Claude Sonnet 4.6 (Adaptive Reasoning, Max Effort)",46.76,%,true,https://artificialanalysis.ai/evaluations/scicode,2026-12-28T16:11:29.225Z
 2026-02-19,Google DeepMind,Gemini 3.1 Pro Preview,58.68,%,true,https://artificialanalysis.ai/evaluations/scicode,2026-12-28T16:11:29.225Z
 2026-03-03,Google DeepMind,Gemini 3.1 Flash-Lite,43.4,%,false,https://artificialanalysis.ai/evaluations/scicode,2026-12-28T16:11:29.225Z
 2026-03-05,OpenAI,GPT-5.4 (xhigh),56.6,%,true,https://artificialanalysis.ai/evaluations/scicode,2026-12-28T16:11:29.225Z
+2026-03-11,Nvidia,NVIDIA Nemotron 3 Super 120B A12B (Reasoning),36,%,true,https://artificialanalysis.ai/evaluations/scicode,2026-12-31T16:09:37.616Z
 2026-03-17,OpenAI,GPT-5.4 mini (Xhigh),52.08,%,false,https://artificialanalysis.ai/evaluations/scicode,2026-12-28T16:11:29.225Z
 2026-04-02,Google DeepMind,Gemma 4 31B (Reasoning),45.49,%,false,https://artificialanalysis.ai/evaluations/scicode,2026-12-28T16:11:29.225Z
 2026-04-08,Meta,Muse Spark,51.5,%,true,https://artificialanalysis.ai/evaluations/scicode,2026-12-28T16:11:29.225Z
 2026-04-16,Anthropic,"Claude Opus 4.7 (Adaptive Reasoning, Max Effort)",54.51,%,true,https://artificialanalysis.ai/evaluations/scicode,2026-12-28T16:11:29.225Z
 2026-04-17,SpaceXAI,Grok 4.3 (High),48.26,%,true,https://artificialanalysis.ai/evaluations/scicode,2026-12-28T16:11:29.225Z
 2026-04-23,OpenAI,GPT-5.5 (High),56.13,%,false,https://artificialanalysis.ai/evaluations/scicode,2026-12-28T16:11:29.225Z
+2026-04-28,Nvidia,Nemotron 3 Nano Omni 30B A3B,32,%,false,https://benchlm.ai/benchmarks/scicode,2026-12-31T16:09:11.881Z
+2026-04-30,SpaceXAI,Grok 4.3,47.3,%,false,https://benchlm.ai/benchmarks/scicode,2026-12-31T16:09:11.881Z
 2026-05-05,OpenAI,GPT-5.5 Instant (June 2026),52.55,%,false,https://artificialanalysis.ai/evaluations/scicode,2026-12-28T16:11:29.225Z
 2026-05-19,Google DeepMind,Gemini 3.5 Flash (High),53.94,%,false,https://artificialanalysis.ai/evaluations/scicode,2026-12-28T16:11:29.225Z
 2026-05-28,Anthropic,"Claude Opus 4.8 (Adaptive Reasoning, Max Effort)",53.47,%,false,https://artificialanalysis.ai/evaluations/scicode,2026-12-28T16:11:29.225Z
 2026-05-29,SpaceXAI,Grok Build 0.1 0616,50.23,%,true,https://artificialanalysis.ai/evaluations/scicode,2026-12-28T16:11:29.225Z
+2026-06-04,Nvidia,Nemotron 3 Ultra,44.6,%,true,https://benchlm.ai/benchmarks/scicode,2026-12-31T16:09:11.881Z
 2026-06-09,Anthropic,"Claude Fable 5 (Max, Opus 4.8 Fallback)",61,%,true,https://artificialanalysis.ai/evaluations/scicode,2026-12-28T16:11:29.225Z
 2026-06-30,Anthropic,"Claude Sonnet 5 (Adaptive Reasoning, High Effort)",54.28,%,false,https://artificialanalysis.ai/evaluations/scicode,2026-12-28T16:11:29.225Z
 2026-07-08,SpaceXAI,Grok 4.5 (High),54.98,%,true,https://artificialanalysis.ai/evaluations/scicode,2026-12-28T16:11:29.225Z
 2026-07-09,Meta,Muse Spark 1.1 (Xhigh),58.8,%,true,https://artificialanalysis.ai/evaluations/scicode,2026-12-28T16:11:29.225Z
 2026-07-09,OpenAI,GPT-5.6 Sol (High),57.75,%,true,https://artificialanalysis.ai/evaluations/scicode,2026-12-28T16:11:29.225Z
+2026-07-15,Thinking Machines,Inkling Small,49.65,%,true,https://artificialanalysis.ai/evaluations/scicode,2026-12-31T16:09:37.616Z
 2026-07-21,Google DeepMind,Gemini 3.6 Flash (High),53.36,%,false,https://artificialanalysis.ai/evaluations/scicode,2026-12-28T16:11:29.225Z
 2026-07-24,Anthropic,"Claude Opus 5 (Adaptive Reasoning, Max Effort)",56.37,%,false,https://artificialanalysis.ai/evaluations/scicode,2026-12-28T16:11:29.225Z
 2026-08-05,Meta,Muse Spark 1.2 (Xhigh),57.41,%,false,https://artificialanalysis.ai/evaluations/scicode,2026-12-28T16:11:29.225Z
 2026-08-10,Meta,Muse Glimmer (High),44.91,%,false,https://artificialanalysis.ai/evaluations/scicode,2026-12-28T16:11:29.225Z
+2026-08-11,Nvidia,Nemotron 3.5 Lightning 30B A3B NVFP4,31.38,%,false,https://benchlm.ai/benchmarks/scicode,2026-12-31T16:09:11.881Z
 2026-08-12,SpaceXAI,Grok 4.6 (High),56.48,%,true,https://artificialanalysis.ai/evaluations/scicode,2026-12-28T16:11:29.225Z
 2026-08-13,Google DeepMind,Gemini 3.7 Flash (Medium),59.84,%,true,https://artificialanalysis.ai/evaluations/scicode,2026-12-28T16:11:29.225Z
 2026-09-01,Anthropic,"Claude Fable 5.1 (Max, Default Fallback)",63.08,%,true,https://artificialanalysis.ai/evaluations/scicode,2026-12-28T16:11:29.225Z
@@ -52,5 +59,6 @@ date,lab,model_name,score,unit,is_frontier,source_url,retrieved_at
 2026-10-13,Google DeepMind,Gemini 4 Argon (High),61.81,%,true,https://artificialanalysis.ai/evaluations/scicode,2026-12-28T16:11:29.225Z
 2026-10-15,Meta,Muse Spark Open (Xhigh),58.45,%,false,https://artificialanalysis.ai/evaluations/scicode,2026-12-28T16:11:29.225Z
 2026-10-26,OpenAI,GPT-6.1 Terra (Max),55.09,%,false,https://artificialanalysis.ai/evaluations/scicode,2026-12-28T16:11:29.225Z
+2026-11-05,Thinking Machines,Inkling 2 Small,52.31,%,true,https://artificialanalysis.ai/evaluations/scicode,2026-12-31T16:09:37.616Z
 2026-11-09,Anthropic,"Claude Fable 5.2 (Max, Default Fallback)",67.71,%,true,https://artificialanalysis.ai/evaluations/scicode,2026-12-28T16:11:29.225Z
 2026-11-10,Google DeepMind,Gemini 4 Carbon (High),64.24,%,true,https://artificialanalysis.ai/evaluations/scicode,2026-12-28T16:11:29.225Z

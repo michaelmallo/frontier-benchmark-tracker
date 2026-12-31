@@ -4,6 +4,7 @@ date,lab,model_name,score,unit,is_frontier,source_url,retrieved_at
 2025-08-05,Anthropic,Claude Opus 4.1,37.98,%,true,https://www.tbench.ai/leaderboard/terminal-bench/2.0,2026-12-28T16:11:29.225Z
 2025-08-05,OpenAI,GPT-OSS-120B,18.69,%,true,https://www.tbench.ai/leaderboard/terminal-bench/2.0,2026-12-28T16:11:29.225Z
 2025-08-07,OpenAI,GPT-5,49.61,%,true,https://www.tbench.ai/leaderboard/terminal-bench/2.0,2026-12-28T16:11:29.225Z
+2025-08-28,SpaceXAI,Grok Code Fast 1,25.84,%,false,https://www.tbench.ai/leaderboard/terminal-bench/2.0,2026-12-31T16:09:37.616Z
 2025-09-15,OpenAI,GPT-5-Codex,44.33,%,false,https://www.tbench.ai/leaderboard/terminal-bench/2.0,2026-12-28T16:11:29.225Z
 2025-09-29,Anthropic,Claude Sonnet 4.5,46.52,%,true,https://www.tbench.ai/leaderboard/terminal-bench/2.0,2026-12-28T16:11:29.225Z
 2025-10-15,Anthropic,Claude Haiku 4.5,35.51,%,false,https://www.tbench.ai/leaderboard/terminal-bench/2.0,2026-12-28T16:11:29.225Z

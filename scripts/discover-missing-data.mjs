@@ -17,7 +17,16 @@ const ARTIFICIAL_ANALYSIS_API_URL = 'https://artificialanalysis.ai/api/v2/langua
 const BENCHLM_INDEX_URL = 'https://benchlm.ai/benchmarks';
 const TERMINAL_BENCH_HARD_AA_URL =
   'https://artificialanalysis.ai/evaluations/terminalbench-hard?model-filters=proprietary%2Clarge-models%2Creasoning-models&models=gemini-3-5-flash%2Cgpt-5-2-codex%2Cgrok-4-20-0309%2Cgpt-5-1-codex%2Cgpt-5-6-sol-low%2Cnova-2-0-pro-reasoning-medium%2Cgpt-5-5%2Cclaude-opus-4-5-thinking%2Cgemini-2-5-pro%2Cgpt-5-4-mini-medium%2Cgpt-5%2Cgpt-5-2%2Cgpt-5-1%2Cgemini-3-5-flash-medium%2Cgpt-5-4-low%2Cclaude-opus-4-6-adaptive%2Cgpt-5-3-codex%2Co1%2Cgpt-5-codex%2Cgrok-4-3-medium%2Cgpt-5-medium%2Cgrok-4%2Cqwen3-7-max%2Cgpt-5-5-medium%2Cgpt-5-6-sol-medium%2Cgemini-3-flash-reasoning%2Cgpt-5-low%2Cgpt-5-6-terra-high%2Cgpt-5-2-medium%2Cclaude-4-opus-thinking%2Cgpt-5-6-sol-high%2Cclaude-4-5-sonnet-thinking%2Cgrok-4-3%2Cclaude-opus-4-8%2Cgpt-5-6-terra-xhigh%2Cclaude-4-5-haiku-reasoning%2Cgpt-5-4%2Cgpt-5-5-high%2Cgemini-3-pro-low%2Cgpt-5-4-mini%2Cgemini-3-1-pro-preview%2Cgpt-5-6-terra%2Cgrok-4-20%2Cgpt-5-5-low%2Cgpt-5-6-terra-low%2Cclaude-4-1-opus-thinking%2Cclaude-fable-5%2Cgemini-3-pro%2Cgpt-5-6-sol%2Cgpt-5-6-sol-xhigh%2Cclaude-sonnet-4-6-adaptive%2Cgpt-5-5-instant-05-26%2Cclaude-opus-4-7%2Cqwen3-6-plus%2Cnova-2-0-pro-reasoning-low%2Cgrok-4-3-low';
-const TRACKED_LABS = ['OpenAI', 'Anthropic', 'Google DeepMind', 'Meta', 'SpaceXAI'];
+const TRACKED_LABS = [
+  'OpenAI',
+  'Anthropic',
+  'Google DeepMind',
+  'Meta',
+  'SpaceXAI',
+  'Nvidia',
+  'Amazon',
+  'Thinking Machines',
+];
 const CSV_HEADER = 'date,lab,model_name,score,unit,is_frontier,source_url,retrieved_at';
 
 /**
@@ -125,15 +134,67 @@ function normalizeLab(raw) {
   if (!raw) return null;
   const s = String(raw).toLowerCase();
   if (s.includes('multi-model')) return null;
-  if (s.includes('openai') || /\bgpt[-\s]?(?:\d|oss)|\bo[134](?:[-\s]|$)/.test(s)) return 'OpenAI';
-  if (s.includes('anthropic') || s.includes('claude') || /\bfable\s*\d/.test(s)) return 'Anthropic';
-  if (s.includes('deepmind') || s.includes('google') || s.includes('gemini') || s.includes('gemma')) {
+  if (s.includes('mistral') && !s.includes('nemotron')) return null;
+
+  // Check Nvidia before Meta so Llama-Nemotron models map to Nvidia
+  if (
+    s.includes('nvidia') ||
+    s.includes('nemotron') ||
+    /\b(?:nvila|nvlm|minitron|hymba)\b/.test(s)
+  ) {
+    return 'Nvidia';
+  }
+  if (
+    s.includes('thinking machines') ||
+    s.includes('thinkingmachines') ||
+    s.includes('thinking-machines') ||
+    /\binkling\b/.test(s)
+  ) {
+    return 'Thinking Machines';
+  }
+  if (
+    s.includes('amazon') ||
+    /\baws\b/.test(s) ||
+    /\bnova(?:[-\s]?(?:\d|pro|lite|micro|premier|sonic|omni|canvas|reel))\b/.test(s) ||
+    /\bergo\b/.test(s)
+  ) {
+    return 'Amazon';
+  }
+  if (
+    s.includes('openai') ||
+    s.includes('chatgpt') ||
+    /\bgpt[-\s]?(?:\d|oss|ada)|\binstructgpt\b|\bcodex\b|\bo[134](?:[-\s]|$)/.test(s)
+  ) {
+    return 'OpenAI';
+  }
+  if (s.includes('anthropic') || s.includes('claude') || /\b(?:fable|mythos)\b/.test(s)) {
+    return 'Anthropic';
+  }
+  if (
+    s.includes('deepmind') ||
+    s.includes('google') ||
+    s.includes('gemini') ||
+    s.includes('gemma') ||
+    /\bpalm\b/.test(s)
+  ) {
     return 'Google DeepMind';
   }
-  if (s.includes('meta') || s.includes('facebook') || s.includes('llama') || s.includes('muse ')) {
+  if (
+    s.includes('meta') ||
+    s.includes('facebook') ||
+    s.includes('llama') ||
+    /\bmuse\b/.test(s) ||
+    /\bglimmer\b/.test(s)
+  ) {
     return 'Meta';
   }
-  if (s.includes('xai') || s.includes('x.ai') || s.includes('spacexai') || s.includes('grok')) {
+  if (
+    s.includes('xai') ||
+    s.includes('x.ai') ||
+    s.includes('spacexai') ||
+    s.includes('spacexsai') ||
+    s.includes('grok')
+  ) {
     return 'SpaceXAI';
   }
   return null;
@@ -1764,7 +1825,7 @@ async function discoverWithGeminiSearch(benchmarkName, websiteUrl, missingLabs) 
 
   const prompt = `Search the web for official, published benchmark scores on "${benchmarkName}" (${websiteUrl}) for frontier models from these labs: ${missingLabs.join(', ')}.
 Return ONLY a valid JSON array (no markdown fences) of objects with keys:
-- "lab": one of "OpenAI", "Anthropic", "Google DeepMind", "Meta", "SpaceXAI"
+- "lab": one of "OpenAI", "Anthropic", "Google DeepMind", "Meta", "SpaceXAI", "Nvidia", "Amazon", "Thinking Machines"
 - "model": exact model name
 - "date": model release date in YYYY-MM-DD format
 - "score": numeric score (percentage 0-100 if accuracy/pass-rate)

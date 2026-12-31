@@ -42,7 +42,16 @@ const BENCHLM_BENCHMARK_MAP = {
     scaleMode: 'percent',
   },
 };
-const TRACKED_LABS = ['OpenAI', 'Anthropic', 'Google DeepMind', 'Meta', 'SpaceXAI'];
+const TRACKED_LABS = [
+  'OpenAI',
+  'Anthropic',
+  'Google DeepMind',
+  'Meta',
+  'SpaceXAI',
+  'Nvidia',
+  'Amazon',
+  'Thinking Machines',
+];
 
 const CSV_HEADER = 'date,lab,model_name,score,unit,is_frontier,source_url,retrieved_at';
 
@@ -308,12 +317,69 @@ function escapeCsvCell(value) {
 
 function normalizeLab(orgRaw) {
   if (!orgRaw) return null;
-  const org = orgRaw.toLowerCase();
-  if (org.includes('openai')) return 'OpenAI';
-  if (org.includes('anthropic')) return 'Anthropic';
-  if (org.includes('deepmind') || org.includes('google')) return 'Google DeepMind';
-  if (org.includes('meta') || org.includes('facebook ai')) return 'Meta';
-  if (org.includes('xai') || org.includes('x.ai') || org.includes('spacexai')) return 'SpaceXAI';
+  const org = String(orgRaw).toLowerCase();
+  if (org.includes('multi-model')) return null;
+  if (org.includes('mistral') && !org.includes('nemotron')) return null;
+  if (
+    org.includes('nvidia') ||
+    org.includes('nemotron') ||
+    /\b(?:nvila|nvlm|minitron|hymba)\b/.test(org)
+  ) {
+    return 'Nvidia';
+  }
+  if (
+    org.includes('thinking machines') ||
+    org.includes('thinkingmachines') ||
+    org.includes('thinking-machines') ||
+    /\binkling\b/.test(org)
+  ) {
+    return 'Thinking Machines';
+  }
+  if (
+    org.includes('amazon') ||
+    /\baws\b/.test(org) ||
+    /\bnova(?:[-\s]?(?:\d|pro|lite|micro|premier|sonic|omni|canvas|reel))\b/.test(org) ||
+    /\bergo\b/.test(org)
+  ) {
+    return 'Amazon';
+  }
+  if (
+    org.includes('openai') ||
+    org.includes('chatgpt') ||
+    /\bgpt[-\s]?(?:\d|oss|ada)|\binstructgpt\b|\bcodex\b|\bo[134](?:[-\s]|$)/.test(org)
+  ) {
+    return 'OpenAI';
+  }
+  if (org.includes('anthropic') || org.includes('claude') || /\b(?:fable|mythos)\b/.test(org)) {
+    return 'Anthropic';
+  }
+  if (
+    org.includes('deepmind') ||
+    org.includes('google') ||
+    org.includes('gemini') ||
+    org.includes('gemma') ||
+    /\bpalm\b/.test(org)
+  ) {
+    return 'Google DeepMind';
+  }
+  if (
+    org.includes('meta') ||
+    org.includes('facebook') ||
+    org.includes('llama') ||
+    /\bmuse\b/.test(org) ||
+    /\bglimmer\b/.test(org)
+  ) {
+    return 'Meta';
+  }
+  if (
+    org.includes('xai') ||
+    org.includes('x.ai') ||
+    org.includes('spacexai') ||
+    org.includes('spacexsai') ||
+    org.includes('grok')
+  ) {
+    return 'SpaceXAI';
+  }
   return null;
 }
 
@@ -341,7 +407,9 @@ function cleanModelName(row) {
 function buildFrontierSeries(rawRows, config, retrievedAt) {
   const parsed = [];
   for (const row of rawRows) {
-    const lab = normalizeLab(row['Organization'] || row['Company'] || row['Provider']);
+    const lab =
+      normalizeLab(row['Organization'] || row['Company'] || row['Provider']) ||
+      normalizeLab(cleanModelName(row));
     if (!lab) continue;
 
     const date = normalizeDate(row['Release date'] || row['Run date'] || row['date']);
