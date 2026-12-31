@@ -1406,6 +1406,60 @@ async function scrapeTurtleRtllm() {
 }
 
 /**
+ * RTLLM v2 via SigmanticAI RTL Arena (https://sigmanticai.com/rtl-arena.html):
+ * Fetches the live rtl-arena.json snapshot (graded by Icarus Verilog on hkust-zhiyao/RTLLM v2.0, 50 tasks).
+ */
+async function scrapeRtlArenaRtllm() {
+  const jsonUrl = 'https://sigmanticai.com/data/rtl-arena.json';
+  const sourceUrl = 'https://sigmanticai.com/rtl-arena.html';
+  const res = await fetch(jsonUrl, {
+    headers: { 'User-Agent': 'frontier-benchmark-tracker/0.1 (+https://github.com)' },
+    cache: 'no-store',
+  });
+  if (!res.ok) return [];
+  const data = await res.json();
+  const rawRows = Array.isArray(data?.rows) ? data.rows : [];
+
+  const EFFORT_SUFFIX_RE = /-(none|minimal|low|medium|high|xhigh|max)$/i;
+
+  const rows = [];
+  for (const r of rawRows) {
+    const comp = String(r?.competitor || '').trim();
+    const rtllm = r?.suites?.rtllm;
+    if (!comp || !rtllm || typeof rtllm.passed !== 'number') continue;
+    const denom = Number(rtllm.raw_total || rtllm.total || 0);
+    if (!Number.isFinite(denom) || denom <= 0) continue;
+
+    const creator = normalizeLab(comp);
+    if (!creator) continue;
+
+    const effortMatch = comp.match(EFFORT_SUFFIX_RE);
+    const effort = effortMatch ? effortMatch[1].toLowerCase() : null;
+    const baseRaw = effort ? comp.slice(0, -(effort.length + 1)) : comp;
+
+    // Normalize hyphenated versions like claude-opus-5-5 -> Claude Opus 5.5
+    const baseNormalized = baseRaw
+      .replace(/^claude-([a-z]+)-(\d+)-(\d+)$/i, (_, fam, maj, min) => `Claude ${fam[0].toUpperCase()}${fam.slice(1)} ${maj}.${min}`)
+      .replace(/^claude-([a-z]+)-(\d+(?:\.\d+)?)$/i, (_, fam, ver) => `Claude ${fam[0].toUpperCase()}${fam.slice(1)} ${ver}`)
+      .replace(/^gpt-([0-9.]+)-([a-z]+)$/i, (_, ver, tier) => `GPT-${ver} ${tier[0].toUpperCase()}${tier.slice(1)}`)
+      .replace(/^gpt-([0-9.]+)$/i, (_, ver) => `GPT-${ver}`);
+
+    const displayModel = effort ? `${baseNormalized} (${effort})` : baseNormalized;
+    const score = Number(((rtllm.passed / denom) * 100).toFixed(2));
+
+    rows.push({
+      model: displayModel,
+      slug: baseNormalized,
+      creator,
+      score,
+      date: null,
+      sourceUrl,
+    });
+  }
+  return rows;
+}
+
+/**
  * METR Time Horizon (TH1.1 + TH2): merges official METR benchmark_results_1_1.yaml,
  * Q4 2026 capability update JSON, and BenchLeader metr_time_horizon_50 (all in minutes).
  */
@@ -1745,8 +1799,14 @@ const CUSTOM_BENCHMARK_SOURCES = {
     replaceExisting: false,
   },
   'RTLLM v2': {
-    label: 'huggingface:HPAI-BSC/TuRTLe-Leaderboard',
-    fetchRows: scrapeTurtleRtllm,
+    label: 'sigmanticai.com/rtl-arena (RTLLM v2.0) + huggingface:HPAI-BSC/TuRTLe-Leaderboard',
+    fetchRows: async () => {
+      const [arena, turtle] = await Promise.all([
+        scrapeRtlArenaRtllm().catch(() => []),
+        scrapeTurtleRtllm().catch(() => []),
+      ]);
+      return [...arena, ...turtle];
+    },
     replaceExisting: false,
   },
   'METR Time Horizon (TH1.1 + TH2)': {
