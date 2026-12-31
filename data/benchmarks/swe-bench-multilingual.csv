@@ -1,0 +1,34 @@
+date,lab,model_name,score,unit,is_frontier,source_url,retrieved_at
+2025-08-07,OpenAI,GPT-5 mini (default),39.67,%,true,https://www.benchleader.com/benchmarks/swe_bench_multilingual,2026-12-31T06:06:07.438Z
+2025-09-29,Anthropic,Claude Sonnet 4.5 (default),67,%,true,https://www.benchleader.com/benchmarks/swe_bench_multilingual,2026-12-31T06:06:07.438Z
+2025-10-15,Anthropic,Claude Haiku 4.5 (default),64.67,%,false,https://www.benchleader.com/benchmarks/swe_bench_multilingual,2026-12-31T06:06:07.438Z
+2025-11-18,Google DeepMind,Gemini 3 Pro (default),68.67,%,true,https://www.benchleader.com/benchmarks/swe_bench_multilingual,2026-12-31T06:06:07.438Z
+2025-11-24,Anthropic,Claude Opus 4.5,77.5,%,true,https://benchlm.ai/benchmarks/swe-bench-multilingual,2026-12-31T06:06:07.438Z
+2025-12-11,OpenAI,GPT-5.2 (high),66.67,%,true,https://www.benchleader.com/benchmarks/swe_bench_multilingual,2026-12-31T06:06:07.438Z
+2025-12-17,Google DeepMind,Gemini 3 Flash (default),72.67,%,true,https://www.benchleader.com/benchmarks/swe_bench_multilingual,2026-12-31T06:06:07.438Z
+2025-12-18,OpenAI,GPT-5.2-Codex (default),66.33,%,false,https://www.benchleader.com/benchmarks/swe_bench_multilingual,2026-12-31T06:06:07.438Z
+2026-02-05,Anthropic,Claude Opus 4.6 (default),72,%,false,https://www.benchleader.com/benchmarks/swe_bench_multilingual,2026-12-31T06:06:07.438Z
+2026-02-19,Google DeepMind,Gemini 3.1 Pro (high),76.67,%,true,https://www.benchleader.com/benchmarks/kaggle_swe_bench_multilingual,2026-12-31T06:06:07.438Z
+2026-05-19,Google DeepMind,Gemini 3.5 Flash (medium),67,%,false,https://www.benchleader.com/benchmarks/swe_bench_multilingual,2026-12-31T06:06:07.438Z
+2026-05-28,Anthropic,Claude Opus 4.8,84.4,%,true,https://benchlm.ai/benchmarks/swe-bench-multilingual,2026-12-31T06:06:07.438Z
+2026-06-30,Anthropic,Claude Sonnet 5,78.3,%,false,https://benchlm.ai/benchmarks/swe-bench-multilingual,2026-12-31T06:06:07.438Z
+2026-07-08,SpaceXAI,Grok 4.5,78,%,true,https://benchlm.ai/benchmarks/swe-bench-multilingual,2026-12-31T06:06:07.438Z
+2026-07-24,Anthropic,Claude Opus 5,89.5,%,true,https://benchlm.ai/benchmarks/swe-bench-multilingual,2026-12-31T06:06:07.438Z
+2026-09-01,Anthropic,Claude Fable 5.1 (max),89.67,%,true,https://www.benchleader.com/benchmarks/kaggle_swe_bench_multilingual,2026-12-31T06:06:07.438Z
+2026-09-02,Google DeepMind,Gemini 3.8 Flash (high),81.33,%,true,https://www.benchleader.com/benchmarks/kaggle_swe_bench_multilingual,2026-12-31T06:06:07.438Z
+2026-09-03,OpenAI,GPT-6 Astra (max),84.67,%,true,https://www.benchleader.com/benchmarks/kaggle_swe_bench_multilingual,2026-12-31T06:06:07.438Z
+2026-09-21,SpaceXAI,Grok 4.7 (xhigh),76.33,%,false,https://www.benchleader.com/benchmarks/kaggle_swe_bench_multilingual,2026-12-31T06:06:07.438Z
+2026-09-22,Anthropic,Claude Opus 5.5 (max),94.33,%,true,https://www.benchleader.com/benchmarks/kaggle_swe_bench_multilingual,2026-12-31T06:06:07.438Z
+2026-09-22,OpenAI,GPT-6 Luna (max),74,%,false,https://www.benchleader.com/benchmarks/kaggle_swe_bench_multilingual,2026-12-31T06:06:07.438Z
+2026-09-28,Anthropic,Claude Sonnet 5.5,90.3,%,false,https://benchlm.ai/benchmarks/swe-bench-multilingual,2026-12-31T06:06:07.438Z
+2026-09-29,OpenAI,GPT-6.1 Sol (max),83.33,%,false,https://www.benchleader.com/benchmarks/kaggle_swe_bench_multilingual,2026-12-31T06:06:07.438Z
+2026-09-30,Google DeepMind,Gemini 4 Argon (high),88.33,%,true,https://www.benchleader.com/benchmarks/kaggle_swe_bench_multilingual,2026-12-31T06:06:07.438Z
+2026-10-26,OpenAI,GPT-6.1 Terra (max),80.67,%,false,https://www.benchleader.com/benchmarks/kaggle_swe_bench_multilingual,2026-12-31T06:06:07.438Z
+2026-10-28,Google DeepMind,Gemini 4 Carbon (high),86,%,false,https://www.benchleader.com/benchmarks/kaggle_swe_bench_multilingual,2026-12-31T06:06:07.438Z
+2026-11-09,Anthropic,Claude Fable 5.2,96.6,%,true,https://benchlm.ai/benchmarks/swe-bench-multilingual,2026-12-31T06:06:07.438Z
+2026-11-12,Google DeepMind,Gemini 4 Hydrogen (xhigh),85.67,%,false,https://www.benchleader.com/benchmarks/kaggle_swe_bench_multilingual,2026-12-31T06:06:07.438Z
+2026-11-17,OpenAI,GPT-6.2 Astra (max),85.67,%,true,https://www.benchleader.com/benchmarks/kaggle_swe_bench_multilingual,2026-12-31T06:06:07.438Z
+2026-11-18,Google DeepMind,Gemini 4 Neon (xhigh),85.67,%,false,https://www.benchleader.com/benchmarks/kaggle_swe_bench_multilingual,2026-12-31T06:06:07.438Z
+2026-12-11,OpenAI,GPT-6.3 Astra (max),84.33,%,false,https://www.benchleader.com/benchmarks/kaggle_swe_bench_multilingual,2026-12-31T06:06:07.438Z
+2026-12-18,Google DeepMind,Gemini Helium (xhigh),85.33,%,false,https://www.benchleader.com/benchmarks/kaggle_swe_bench_multilingual,2026-12-31T06:06:07.438Z
+2026-12-21,Anthropic,Claude Sonnet 5.6 (max),87,%,false,https://www.benchleader.com/benchmarks/kaggle_swe_bench_multilingual,2026-12-31T06:06:07.438Z

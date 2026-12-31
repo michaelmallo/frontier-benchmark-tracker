@@ -38,6 +38,12 @@ const EXPANDED_DIMS = {
 
 function formatScore(score: number, unit: string): string {
   if (unit === '%') return `${score.toFixed(1)}%`;
+  if (unit === 'min') {
+    if (score >= 60) {
+      return `${(score / 60).toFixed(1)}h (${Math.round(score)} min)`;
+    }
+    return `${score.toFixed(1)} min`;
+  }
   if (unit === 'USD') {
     return new Intl.NumberFormat('en-US', {
       style: 'currency',
@@ -50,12 +56,21 @@ function formatScore(score: number, unit: string): string {
 
 function formatAxisScore(value: number, unit: string): string {
   if (unit === '%') return `${Math.round(value)}%`;
+  if (unit === 'min') {
+    if (value >= 60) {
+      const hrs = value / 60;
+      return Number.isInteger(hrs) ? `${hrs}h` : `${hrs.toFixed(1)}h`;
+    }
+    return value >= 1 ? `${Math.round(value)}m` : `${value.toFixed(1)}m`;
+  }
   if (unit === 'USD') {
     if (Math.abs(value) >= 1000) return `$${(value / 1000).toFixed(0)}k`;
     return `$${Math.round(value)}`;
   }
   return `${Math.round(value)}`;
 }
+
+const DURATION_LOG_TICKS = [1, 5, 15, 60, 240, 960, 2880, 10080];
 
 function formatAxisDate(ts: number): string {
   const d = new Date(ts);
@@ -208,20 +223,42 @@ export function BenchmarkChart({
       Number.isFinite(knownMaxScore) &&
       knownMaxScore > knownMinScore;
 
+    const isLogScale = unit === 'min';
     let sMin: number;
     let sMax: number;
+    let computedYTicks: number[];
 
-    if (hasKnownRange) {
-      sMin = Math.min(knownMinScore, dataMin);
-      sMax = Math.max(knownMaxScore, dataMax);
-    } else if (unit === '%' || unit === 'Index') {
-      sMin = Math.min(0, dataMin);
-      sMax = Math.max(100, dataMax);
+    if (isLogScale) {
+      const posMin = Math.max(0.5, dataMin);
+      const posMax = Math.max(posMin * 2, dataMax);
+      const lowerTicks = DURATION_LOG_TICKS.filter((t) => t <= posMin);
+      const upperTicks = DURATION_LOG_TICKS.filter((t) => t >= posMax);
+      sMin = lowerTicks.length > 0 ? lowerTicks[lowerTicks.length - 1] : 1;
+      sMax = upperTicks.length > 0 ? upperTicks[0] : Math.ceil(posMax / 60) * 60;
+      if (sMax <= sMin) sMax = sMin * 10;
+      computedYTicks = DURATION_LOG_TICKS.filter((t) => t >= sMin && t <= sMax);
+      if (computedYTicks.length < 2) {
+        computedYTicks = [sMin, sMax];
+      }
     } else {
-      const range = dataMax - dataMin || Math.abs(dataMax) * 0.2 || 10;
-      sMin = Math.max(0, Math.floor((dataMin - range * 0.1) / 10) * 10);
-      sMax = Math.ceil((dataMax + range * 0.12) / 10) * 10;
-      if (sMax <= sMin) sMax = sMin + 10;
+      if (hasKnownRange) {
+        sMin = Math.min(knownMinScore, dataMin);
+        sMax = Math.max(knownMaxScore, dataMax);
+      } else if (unit === '%' || unit === 'Index') {
+        sMin = Math.min(0, dataMin);
+        sMax = Math.max(100, dataMax);
+      } else {
+        const range = dataMax - dataMin || Math.abs(dataMax) * 0.2 || 10;
+        sMin = Math.max(0, Math.floor((dataMin - range * 0.1) / 10) * 10);
+        sMax = Math.ceil((dataMax + range * 0.12) / 10) * 10;
+        if (sMax <= sMin) sMax = sMin + 10;
+      }
+
+      const yTickCount = expanded ? 5 : 4;
+      computedYTicks = [];
+      for (let i = 0; i <= yTickCount; i++) {
+        computedYTicks.push(sMin + ((sMax - sMin) * i) / yTickCount);
+      }
     }
 
     const grouped = new Map<LabName, BenchmarkDataPoint[]>();
@@ -232,12 +269,6 @@ export function BenchmarkChart({
       if (labPts.length > 0) {
         grouped.set(lab.id, labPts);
       }
-    }
-
-    const yTickCount = expanded ? 5 : 4;
-    const computedYTicks: number[] = [];
-    for (let i = 0; i <= yTickCount; i++) {
-      computedYTicks.push(sMin + ((sMax - sMin) * i) / yTickCount);
     }
 
     const xTickCount = expanded ? 6 : 4;
@@ -265,9 +296,17 @@ export function BenchmarkChart({
     );
   }
 
+  const isLogScale = unit === 'min';
   const xScale = (ts: number) => padLeft + ((ts - minTs) / (maxTs - minTs)) * plotW;
-  const yScale = (score: number) =>
-    padTop + plotH - ((score - minScore) / (maxScore - minScore)) * plotH;
+  const yScale = (score: number) => {
+    if (isLogScale) {
+      const logMin = Math.log10(Math.max(0.1, minScore));
+      const logMax = Math.log10(Math.max(minScore * 1.1, maxScore));
+      const logVal = Math.log10(Math.max(0.1, score));
+      return padTop + plotH - ((logVal - logMin) / (logMax - logMin)) * plotH;
+    }
+    return padTop + plotH - ((score - minScore) / (maxScore - minScore)) * plotH;
+  };
 
   const satTs = parseSaturationTs(saturationDate);
   const showSatLine = satTs !== null && satTs >= minTs && satTs <= maxTs;

@@ -19,6 +19,10 @@
     "slug": "general-knowledge-and-nlu",
     "description": "Covers broad natural language understanding, reading comprehension, and multi-domain academic knowledge from foundational NLP suites (GLUE, SQuAD, MMLU) to expert-authored, Google-proof frontier exams (Humanity's Last Exam)."
   },
+  "Hardware Design & Embedded Systems": {
+    "slug": "hardware-design-and-embedded-systems",
+    "description": "Evaluates Register-Transfer Level (RTL) Verilog/SystemVerilog generation, hardware verification, simulation, and synthesis across open-source EDA toolchains (Icarus Verilog, Verilator, Yosys, cocotb)."
+  },
   "Knowledge Work & Business Automation": {
     "slug": "knowledge-work-and-business-automation",
     "description": "Benchmarks economically valuable, long-horizon professional workflows across real occupations—producing spreadsheets, memos, presentations, freelance deliverables, and multi-document legal/financial reasoning."
