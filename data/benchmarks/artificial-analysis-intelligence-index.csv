@@ -1,23 +1,22 @@
 date,lab,model_name,score,unit,is_frontier,source_url,retrieved_at
-2026-08-10,Meta,Muse Glimmer (High),6,Index,true,https://artificialanalysis.ai/evaluations/artificial-analysis-intelligence-index,2026-12-31T16:11:26.971Z
-2026-09-21,SpaceXAI,Grok 4.7 (High),34,Index,true,https://artificialanalysis.ai/evaluations/artificial-analysis-intelligence-index,2026-12-31T16:11:26.971Z
-2026-09-22,Anthropic,"Claude Opus 5.5 (Max, Default Fallback)",55,Index,true,https://artificialanalysis.ai/evaluations/artificial-analysis-intelligence-index,2026-12-31T16:11:26.971Z
-2026-09-22,OpenAI,GPT-6 Luna (Max),24,Index,true,https://artificialanalysis.ai/evaluations/artificial-analysis-intelligence-index,2026-12-31T16:11:26.971Z
-2026-09-28,Anthropic,"Claude Sonnet 5.5 (Max, Default Fallback)",52,Index,false,https://artificialanalysis.ai/evaluations/artificial-analysis-intelligence-index,2026-12-31T16:11:26.971Z
-2026-10-07,Anthropic,Claude Haiku 5.5 (Max),34,Index,false,https://artificialanalysis.ai/evaluations/artificial-analysis-intelligence-index,2026-12-31T16:11:26.971Z
-2026-10-12,Meta,Muse Wonder Full (Max),46,Index,true,https://artificialanalysis.ai/evaluations/artificial-analysis-intelligence-index,2026-12-31T16:11:26.971Z
-2026-10-15,Nvidia,Nemotron 3.5 Super VL,13,Index,true,https://artificialanalysis.ai/evaluations/artificial-analysis-intelligence-index,2026-12-31T16:11:26.971Z
-2026-10-26,OpenAI,GPT-6.1 Terra (Max),47,Index,true,https://artificialanalysis.ai/evaluations/artificial-analysis-intelligence-index,2026-12-31T16:11:26.971Z
-2026-10-28,Google DeepMind,Gemini 4 Carbon (High),55,Index,true,https://artificialanalysis.ai/evaluations/artificial-analysis-intelligence-index,2026-12-31T16:11:26.971Z
-2026-11-05,Thinking Machines,Inkling 2 Small,28,Index,true,https://artificialanalysis.ai/evaluations/artificial-analysis-intelligence-index,2026-12-31T16:11:26.971Z
-2026-11-09,Anthropic,"Claude Fable 5.2 (Max, Default Fallback)",62,Index,true,https://artificialanalysis.ai/evaluations/artificial-analysis-intelligence-index,2026-12-31T16:11:26.971Z
-2026-11-12,Google DeepMind,Gemini 4 Hydrogen (Xhigh),51,Index,false,https://artificialanalysis.ai/evaluations/artificial-analysis-intelligence-index,2026-12-31T16:11:26.971Z
-2026-11-17,OpenAI,GPT-6.2 Sol (Max),54,Index,true,https://artificialanalysis.ai/evaluations/artificial-analysis-intelligence-index,2026-12-31T16:11:26.971Z
-2026-11-18,Google DeepMind,Gemini 4 Neon (Xhigh),59,Index,true,https://artificialanalysis.ai/evaluations/artificial-analysis-intelligence-index,2026-12-31T16:11:26.971Z
-2026-11-20,Thinking Machines,Inkling 2 Mini,19,Index,false,https://artificialanalysis.ai/evaluations/artificial-analysis-intelligence-index,2026-12-31T16:11:26.971Z
-2026-12-01,Amazon,Amazon Ergo,35,Index,true,https://artificialanalysis.ai/evaluations/artificial-analysis-intelligence-index,2026-12-31T16:11:26.971Z
-2026-12-08,Meta,Muse Ember 1.1 (Max),37,Index,false,https://artificialanalysis.ai/evaluations/artificial-analysis-intelligence-index,2026-12-31T16:11:26.971Z
-2026-12-11,OpenAI,GPT-6.3 Astra (Max),61,Index,true,https://artificialanalysis.ai/evaluations/artificial-analysis-intelligence-index,2026-12-31T16:11:26.971Z
-2026-12-18,Google DeepMind,Gemini Helium (Xhigh),55,Index,false,https://artificialanalysis.ai/evaluations/artificial-analysis-intelligence-index,2026-12-31T16:11:26.971Z
-2026-12-18,Meta,Muse Glimmer 1.5 (Xhigh),31,Index,false,https://artificialanalysis.ai/evaluations/artificial-analysis-intelligence-index,2026-12-31T16:11:26.971Z
-2026-12-21,Anthropic,"Claude Opus 5.6 (Max, Default Fallback)",65,Index,true,https://artificialanalysis.ai/evaluations/artificial-analysis-intelligence-index,2026-12-31T16:11:26.971Z
+2026-08-10,Meta,Muse Glimmer (High),6,Index,true,https://artificialanalysis.ai/evaluations/artificial-analysis-intelligence-index,2026-12-31T21:52:04.611Z
+2026-09-22,Anthropic,"Claude Opus 5.5 (Max, Default Fallback)",55,Index,true,https://artificialanalysis.ai/evaluations/artificial-analysis-intelligence-index,2026-12-31T21:52:04.611Z
+2026-09-22,OpenAI,GPT-6 Luna (Max),24,Index,true,https://artificialanalysis.ai/evaluations/artificial-analysis-intelligence-index,2026-12-31T21:52:04.611Z
+2026-09-28,Anthropic,"Claude Sonnet 5.5 (Max, Default Fallback)",52,Index,false,https://artificialanalysis.ai/evaluations/artificial-analysis-intelligence-index,2026-12-31T21:52:04.611Z
+2026-10-07,Anthropic,Claude Haiku 5.5 (Max),34,Index,false,https://artificialanalysis.ai/evaluations/artificial-analysis-intelligence-index,2026-12-31T21:52:04.611Z
+2026-10-12,Meta,Muse Wonder Full (Max),46,Index,true,https://artificialanalysis.ai/evaluations/artificial-analysis-intelligence-index,2026-12-31T21:52:04.611Z
+2026-10-15,Nvidia,Nemotron 3.5 Super VL,13,Index,true,https://artificialanalysis.ai/evaluations/artificial-analysis-intelligence-index,2026-12-31T21:52:04.611Z
+2026-10-26,OpenAI,GPT-6.1 Terra (Max),47,Index,true,https://artificialanalysis.ai/evaluations/artificial-analysis-intelligence-index,2026-12-31T21:52:04.611Z
+2026-10-28,Google DeepMind,Gemini 4 Carbon (High),55,Index,true,https://artificialanalysis.ai/evaluations/artificial-analysis-intelligence-index,2026-12-31T21:52:04.611Z
+2026-11-05,Thinking Machines,Inkling 2 Small,28,Index,true,https://artificialanalysis.ai/evaluations/artificial-analysis-intelligence-index,2026-12-31T21:52:04.611Z
+2026-11-09,Anthropic,"Claude Fable 5.2 (Max, Default Fallback)",62,Index,true,https://artificialanalysis.ai/evaluations/artificial-analysis-intelligence-index,2026-12-31T21:52:04.611Z
+2026-11-12,Google DeepMind,Gemini 4 Hydrogen (Xhigh),51,Index,false,https://artificialanalysis.ai/evaluations/artificial-analysis-intelligence-index,2026-12-31T21:52:04.611Z
+2026-11-17,OpenAI,GPT-6.2 Sol (Max),54,Index,true,https://artificialanalysis.ai/evaluations/artificial-analysis-intelligence-index,2026-12-31T21:52:04.611Z
+2026-11-18,Google DeepMind,Gemini 4 Neon (Xhigh),59,Index,true,https://artificialanalysis.ai/evaluations/artificial-analysis-intelligence-index,2026-12-31T21:52:04.611Z
+2026-11-20,Thinking Machines,Inkling 2 Mini,19,Index,false,https://artificialanalysis.ai/evaluations/artificial-analysis-intelligence-index,2026-12-31T21:52:04.611Z
+2026-12-01,Amazon,Amazon Ergo,35,Index,true,https://artificialanalysis.ai/evaluations/artificial-analysis-intelligence-index,2026-12-31T21:52:04.611Z
+2026-12-08,Meta,Muse Ember 1.1 (Max),37,Index,false,https://artificialanalysis.ai/evaluations/artificial-analysis-intelligence-index,2026-12-31T21:52:04.611Z
+2026-12-11,OpenAI,GPT-6.3 Astra (Max),61,Index,true,https://artificialanalysis.ai/evaluations/artificial-analysis-intelligence-index,2026-12-31T21:52:04.611Z
+2026-12-18,Google DeepMind,Gemini Helium (Xhigh),55,Index,false,https://artificialanalysis.ai/evaluations/artificial-analysis-intelligence-index,2026-12-31T21:52:04.611Z
+2026-12-18,Meta,Muse Glimmer 1.5 (Xhigh),31,Index,false,https://artificialanalysis.ai/evaluations/artificial-analysis-intelligence-index,2026-12-31T21:52:04.611Z
+2026-12-21,Anthropic,"Claude Opus 5.6 (Max, Default Fallback)",65,Index,true,https://artificialanalysis.ai/evaluations/artificial-analysis-intelligence-index,2026-12-31T21:52:04.611Z
