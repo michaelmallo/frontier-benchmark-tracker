@@ -1,0 +1,6 @@
+date,lab,model_name,score,unit,is_frontier,source_url,retrieved_at
+2025-05-22,Anthropic,Claude 4 Sonnet,36.22,%,true,https://github.com/Beneficial-AI-Foundation/vericoding-benchmark,2026-12-31T06:06:07.438Z
+2025-06-17,Google DeepMind,Gemini 2.5 Pro,32.1,%,true,https://github.com/Beneficial-AI-Foundation/vericoding-benchmark,2026-12-31T06:06:07.438Z
+2025-08-05,Anthropic,Claude 4.1 Opus,35.96,%,false,https://github.com/Beneficial-AI-Foundation/vericoding-benchmark,2026-12-31T06:06:07.438Z
+2025-08-07,OpenAI,GPT-5,40.91,%,true,https://github.com/Beneficial-AI-Foundation/vericoding-benchmark,2026-12-31T06:06:07.438Z
+2025-08-28,SpaceXAI,Grok Code Fast 1,30.42,%,true,https://github.com/Beneficial-AI-Foundation/vericoding-benchmark,2026-12-31T06:06:07.438Z

@@ -1,0 +1,33 @@
+date,lab,model_name,score,unit,is_frontier,source_url,retrieved_at
+2023-03-14,OpenAI,GPT-4 (default),3.99,min,true,https://www.benchleader.com/benchmarks/metr_time_horizon_50,2026-12-31T06:06:07.438Z
+2023-11-06,OpenAI,GPT-4 Turbo (default),3.73,min,false,https://www.benchleader.com/benchmarks/metr_time_horizon_50,2026-12-31T06:06:07.438Z
+2024-02-29,Anthropic,Claude 3 Opus (default),3.95,min,true,https://www.benchleader.com/benchmarks/metr_time_horizon_50,2026-12-31T06:06:07.438Z
+2024-05-13,OpenAI,GPT-4o,7.11,min,true,https://metr.org/blog/2025-03-19-measuring-ai-ability-to-complete-long-tasks/,2026-12-31T06:06:07.438Z
+2024-09-12,OpenAI,o1-preview (default),20.33,min,true,https://www.benchleader.com/benchmarks/metr_time_horizon_50,2026-12-31T06:06:07.438Z
+2024-10-22,Anthropic,Claude 3.5 Sonnet (default),20.52,min,true,https://www.benchleader.com/benchmarks/metr_time_horizon_50,2026-12-31T06:06:07.438Z
+2024-11-20,OpenAI,GPT-4o (default),6.99,min,false,https://www.benchleader.com/benchmarks/metr_time_horizon_50,2026-12-31T06:06:07.438Z
+2024-12-05,OpenAI,o1,35.25,min,true,https://metr.org/blog/2025-03-19-measuring-ai-ability-to-complete-long-tasks/,2026-12-31T06:06:07.438Z
+2024-12-17,OpenAI,o1 (medium),38.83,min,true,https://www.benchleader.com/benchmarks/metr_time_horizon_50,2026-12-31T06:06:07.438Z
+2025-02-24,Anthropic,Claude 3.7 Sonnet (default),60.39,min,true,https://www.benchleader.com/benchmarks/metr_time_horizon_50,2026-12-31T06:06:07.438Z
+2025-04-16,OpenAI,o3 (default),119.73,min,true,https://www.benchleader.com/benchmarks/metr_time_horizon_50,2026-12-31T06:06:07.438Z
+2025-05-22,Anthropic,Claude Opus 4 (default),100.37,min,true,https://www.benchleader.com/benchmarks/metr_time_horizon_50,2026-12-31T06:06:07.438Z
+2025-08-05,Anthropic,Claude Opus 4.1 (default),100.47,min,true,https://www.benchleader.com/benchmarks/metr_time_horizon_50,2026-12-31T06:06:07.438Z
+2025-08-07,OpenAI,GPT-5 (high),203.01,min,true,https://www.benchleader.com/benchmarks/metr_time_horizon_50,2026-12-31T06:06:07.438Z
+2025-11-18,Google DeepMind,Gemini 3 Pro (default),224.33,min,true,https://www.benchleader.com/benchmarks/metr_time_horizon_50,2026-12-31T06:06:07.438Z
+2025-11-19,OpenAI,GPT-5.1-Codex-Max (default),223.71,min,true,https://www.benchleader.com/benchmarks/metr_time_horizon_50,2026-12-31T06:06:07.438Z
+2025-11-24,Anthropic,Claude Opus 4.5 (default),292.99,min,true,https://www.benchleader.com/benchmarks/metr_time_horizon_50,2026-12-31T06:06:07.438Z
+2025-12-11,OpenAI,GPT-5.2 (high),352.25,min,true,https://www.benchleader.com/benchmarks/metr_time_horizon_50,2026-12-31T06:06:07.438Z
+2026-02-05,Anthropic,Claude Opus 4.6 (default),718.81,min,true,https://www.benchleader.com/benchmarks/metr_time_horizon_50,2026-12-31T06:06:07.438Z
+2026-02-05,OpenAI,GPT-5.3-Codex (default),349.53,min,false,https://www.benchleader.com/benchmarks/metr_time_horizon_50,2026-12-31T06:06:07.438Z
+2026-02-19,Google DeepMind,Gemini 3.1 Pro (default),384.15,min,true,https://www.benchleader.com/benchmarks/metr_time_horizon_50,2026-12-31T06:06:07.438Z
+2026-03-05,OpenAI,GPT-5.4,356.67,min,true,https://metr.org/blog/2025-03-19-measuring-ai-ability-to-complete-long-tasks/,2026-12-31T06:06:07.438Z
+2026-04-07,Anthropic,Claude Mythos Preview (Early) (default),1044.78,min,true,https://www.benchleader.com/benchmarks/metr_time_horizon_50,2026-12-31T06:06:07.438Z
+2026-04-16,Anthropic,Claude Opus 4.7,502.97,min,false,https://metr.org/blog/2025-03-19-measuring-ai-ability-to-complete-long-tasks/,2026-12-31T06:06:07.438Z
+2026-04-23,OpenAI,GPT-5.5,664.34,min,true,https://metr.org/blog/2025-03-19-measuring-ai-ability-to-complete-long-tasks/,2026-12-31T06:06:07.438Z
+2026-05-28,Anthropic,Claude Opus 4.8,710.61,min,false,https://metr.org/blog/2025-03-19-measuring-ai-ability-to-complete-long-tasks/,2026-12-31T06:06:07.438Z
+2026-06-09,Anthropic,Claude Fable 5,934.74,min,false,https://metr.org/blog/2025-03-19-measuring-ai-ability-to-complete-long-tasks/,2026-12-31T06:06:07.438Z
+2026-07-09,OpenAI,GPT-5.6 Sol,716.59,min,true,https://metr.org/blog/2025-03-19-measuring-ai-ability-to-complete-long-tasks/,2026-12-31T06:06:07.438Z
+2026-07-24,Anthropic,Claude Opus 5,1194.81,min,true,https://metr.org/blog/2025-03-19-measuring-ai-ability-to-complete-long-tasks/,2026-12-31T06:06:07.438Z
+2026-09-01,Anthropic,Claude Fable 5.1,1812.89,min,true,https://metr.org/blog/2025-03-19-measuring-ai-ability-to-complete-long-tasks/,2026-12-31T06:06:07.438Z
+2026-09-03,OpenAI,GPT-6 Astra,2416.33,min,true,https://metr.org/blog/2025-03-19-measuring-ai-ability-to-complete-long-tasks/,2026-12-31T06:06:07.438Z
+2026-09-22,Anthropic,Claude Opus 5.5,2337.38,min,true,https://metr.org/blog/2025-03-19-measuring-ai-ability-to-complete-long-tasks/,2026-12-31T06:06:07.438Z

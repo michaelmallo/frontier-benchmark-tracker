@@ -49,11 +49,15 @@ const BENCHLM_SLUG_HINTS = {
   'GDP.pdf': ['gdp-pdf'],
   'GDPval-AA v2.1': ['gdpvalaa'],
   "Humanity's Last Exam Diamond": ['hle-diamond', 'scale-hle-diamond'],
+  'KernelBench': ['kernelbench'],
+  LiveCodeBench: ['livecodebench'],
   'MCP Atlas': ['scale-mcp-atlas', 'mcp-atlas'],
   'MMLU-Pro': ['mmlu-pro', 'mmlupro'],
+  'NVIDIA CVDP (Comprehensive Verilog Design Problems)': ['mercorcvdp'],
   ProgramBench: ['programbench', 'valsprogrambench'],
   SlopCodeBench: ['slopcodebench'],
   'SpreadsheetBench 2': ['spreadsheetbench2', 'spreadsheetbench-2'],
+  'SWE-bench Multilingual': ['swe-bench-multilingual'],
   'SWE-Bench Pro': ['swe-bench-pro'],
   'SWE-bench Pro V2 Full': ['scale-swe-bench-pro-public-v2-full'],
   'Tau-Squared-Bench': ['tau2-bench', 'tau-bench'],
@@ -121,7 +125,7 @@ function normalizeLab(raw) {
   if (!raw) return null;
   const s = String(raw).toLowerCase();
   if (s.includes('multi-model')) return null;
-  if (s.includes('openai') || /\bgpt[-\s]?\d|\bo[134](?:[-\s]|$)/.test(s)) return 'OpenAI';
+  if (s.includes('openai') || /\bgpt[-\s]?(?:\d|oss)|\bo[134](?:[-\s]|$)/.test(s)) return 'OpenAI';
   if (s.includes('anthropic') || s.includes('claude') || /\bfable\s*\d/.test(s)) return 'Anthropic';
   if (s.includes('deepmind') || s.includes('google') || s.includes('gemini') || s.includes('gemma')) {
     return 'Google DeepMind';
@@ -1104,7 +1108,8 @@ async function scrapeAutomationBench() {
  * BenchLeader generic leaderboard scraper: https://www.benchleader.com/benchmarks/<slug>
  * Extracts all model configurations from the Next.js RSC payload (`self.__next_f`).
  */
-async function scrapeBenchLeader(slug) {
+async function scrapeBenchLeader(slug, options = {}) {
+  const maxScore = options.maxScore ?? 100;
   const pageUrl = `https://www.benchleader.com/benchmarks/${slug}`;
   const res = await fetch(pageUrl, {
     headers: { 'User-Agent': 'frontier-benchmark-tracker/0.1 (+https://github.com)' },
@@ -1129,7 +1134,7 @@ async function scrapeBenchLeader(slug) {
   for (const m of chunks.matchAll(itemRegex)) {
     const [, , modelId, name, developer, effort, valStr, extrasStr] = m;
     const score = Number(valStr);
-    if (!Number.isFinite(score) || score < 0 || score > 100) continue;
+    if (!Number.isFinite(score) || score < 0 || score > maxScore) continue;
 
     const devNorm = /spacex[sa]i/i.test(developer) ? 'SpaceXAI' : developer;
     const creator = normalizeLab(devNorm) || normalizeLab(name);
@@ -1148,6 +1153,260 @@ async function scrapeBenchLeader(slug) {
       sourceUrl: pageUrl,
     });
   }
+  return rows;
+}
+
+/**
+ * Multi-SWE-bench (ByteDance Seed): aggregates official per-language verified results.json
+ * from https://github.com/multi-swe-bench/experiments across all 7 non-Python languages
+ * (c, c++, go, java, javascript, rust, typescript) and takes the best scaffold per model.
+ */
+async function scrapeMultiSweBench() {
+  const treeUrl =
+    'https://api.github.com/repos/multi-swe-bench/experiments/git/trees/main?recursive=1';
+  const sourceUrl = 'https://multi-swe-bench.github.io/';
+  const headers = { 'User-Agent': 'frontier-benchmark-tracker/0.1 (+https://github.com)' };
+  const res = await fetch(treeUrl, { headers });
+  if (!res.ok) return [];
+  const data = await res.json();
+  const tree = Array.isArray(data?.tree) ? data.tree : [];
+
+  const nonPythonLangs = new Set(['c', 'c++', 'go', 'java', 'javascript', 'rust', 'typescript']);
+  const runFiles = new Map();
+
+  for (const item of tree) {
+    const m = String(item.path || '').match(
+      /^evaluation\/([^/]+)\/verified\/(\d{8})_([^/]+)\/results\/results\.json$/
+    );
+    if (!m) continue;
+    const [, lang, , scaffoldAndModel] = m;
+    if (!nonPythonLangs.has(lang)) continue;
+
+    const parts = scaffoldAndModel.split('_');
+    const rawModel = parts.length > 1 ? parts.slice(1).join('_') : scaffoldAndModel;
+    const creator = normalizeLab(rawModel);
+    if (!creator) continue;
+
+    const runKey = `${m[2]}_${scaffoldAndModel}`;
+    if (!runFiles.has(runKey)) {
+      runFiles.set(runKey, { rawModel, creator, files: [] });
+    }
+    runFiles.get(runKey).files.push(item.path);
+  }
+
+  // Only keep runs evaluated on at least 5 of the 7 non-Python languages for apples-to-apples totals
+  const eligibleRuns = [...runFiles.entries()].filter(([, info]) => info.files.length >= 5);
+  const bestByModel = new Map();
+
+  for (const [, info] of eligibleRuns) {
+    let resolvedSum = 0;
+    let totalSum = 0;
+    await Promise.all(
+      info.files.map(async (filePath) => {
+        try {
+          const r = await fetch(
+            `https://raw.githubusercontent.com/multi-swe-bench/experiments/main/${filePath}`,
+            { headers }
+          );
+          if (!r.ok) return;
+          const j = await r.json();
+          if (typeof j?.resolved_instances === 'number' && typeof j?.total_instances === 'number') {
+            resolvedSum += j.resolved_instances;
+            totalSum += j.total_instances;
+          }
+        } catch {
+          // Ignore transient per-file fetch failures
+        }
+      })
+    );
+    if (totalSum <= 0) continue;
+    const pct = Number(((resolvedSum / totalSum) * 100).toFixed(2));
+    const cleanModel = info.rawModel
+      .replace(/\(Oct\)$/i, '')
+      .replace(/^OpenAI-/i, '')
+      .replace(/-/g, ' ')
+      .trim();
+    const prev = bestByModel.get(cleanModel);
+    if (!prev || pct > prev.score) {
+      bestByModel.set(cleanModel, {
+        model: cleanModel,
+        slug: cleanModel,
+        creator: info.creator,
+        score: pct,
+        date: null,
+        sourceUrl,
+      });
+    }
+  }
+
+  return [...bestByModel.values()];
+}
+
+/**
+ * Vericoding Benchmark (Beneficial AI Foundation & MIT, arXiv:2509.22908):
+ * Aggregates official per-task pass rate across Dafny, Verus/Rust, and Lean 4
+ * from vericoding_results_v1.csv.
+ */
+async function scrapeVericodingBenchmark() {
+  const csvUrl =
+    'https://raw.githubusercontent.com/Beneficial-AI-Foundation/vericoding-benchmark/main/vericoding_results_v1.csv';
+  const sourceUrl = 'https://github.com/Beneficial-AI-Foundation/vericoding-benchmark';
+  const res = await fetch(csvUrl, {
+    headers: { 'User-Agent': 'frontier-benchmark-tracker/0.1 (+https://github.com)' },
+  });
+  if (!res.ok) return [];
+  const text = await res.text();
+  const lines = text.split(/\r?\n/);
+
+  const statsByLlm = new Map();
+  for (let i = 1; i < lines.length; i++) {
+    const line = lines[i];
+    if (!line) continue;
+    const cols = line.split(',');
+    const llm = (cols[1] || '').trim();
+    const ok = Number(cols[2]) === 1 ? 1 : 0;
+    if (!llm) continue;
+    const cur = statsByLlm.get(llm) || { ok: 0, total: 0 };
+    cur.ok += ok;
+    cur.total += 1;
+    statsByLlm.set(llm, cur);
+  }
+
+  const KNOWN_NAMES = {
+    'claude-opus-4.1': { model: 'Claude 4.1 Opus', date: '2025-08-05' },
+    'claude-sonnet-4': { model: 'Claude 4 Sonnet', date: '2025-05-22' },
+    'gemini-2.5-pro': { model: 'Gemini 2.5 Pro', date: '2025-06-17' },
+    'gemini-2.5-flash': { model: 'Gemini 2.5 Flash', date: '2025-06-17' },
+    'gpt-5': { model: 'GPT-5', date: '2025-08-07' },
+    'gpt-5-mini': { model: 'GPT-5 mini', date: '2025-08-07' },
+    'grok-code': { model: 'Grok Code Fast 1', date: '2025-08-28' },
+  };
+
+  const rows = [];
+  for (const [llm, st] of statsByLlm.entries()) {
+    const creator = normalizeLab(llm);
+    if (!creator || st.total === 0) continue;
+    const meta = KNOWN_NAMES[llm.toLowerCase()];
+    rows.push({
+      model: meta?.model || llm,
+      slug: llm,
+      creator,
+      score: Number(((st.ok / st.total) * 100).toFixed(2)),
+      date: meta?.date || null,
+      sourceUrl,
+    });
+  }
+  return rows;
+}
+
+/**
+ * RTLLM v2 via TuRTLe Hardware Leaderboard (HPAI-BSC/TuRTLe-Leaderboard on HF Spaces):
+ * Extracts RTLLM Functionality (FNC %) under Icarus Verilog simulation.
+ */
+async function scrapeTurtleRtllm() {
+  const csvUrl =
+    'https://huggingface.co/spaces/HPAI-BSC/TuRTLe-Leaderboard/resolve/main/src/data/results_icarus_november_2025.csv';
+  const sourceUrl = 'https://huggingface.co/spaces/HPAI-BSC/TuRTLe-Leaderboard';
+  const res = await fetch(csvUrl, {
+    headers: { 'User-Agent': 'frontier-benchmark-tracker/0.1 (+https://github.com)' },
+  });
+  if (!res.ok) return [];
+  const lines = (await res.text()).split(/\r?\n/).slice(2);
+
+  const FALLBACK_DATES = {
+    'gemma-4-31b-it': '2026-04-02',
+    'gemini 2.5 flash (medium)': '2025-06-17',
+    'gpt-oss-120b': '2025-08-05',
+    'gpt-oss-20b': '2025-08-05',
+    'llama 3.1 405b': '2024-07-23',
+    'llama 3.(1-3) 70b': '2024-12-06',
+    'codellama 70b': '2024-01-29',
+  };
+
+  const rows = [];
+  for (const line of lines) {
+    if (!line.trim()) continue;
+    const cols = line.split(',');
+    const rawModel = (cols[0] || '').trim();
+    const fnc = Number(cols[4]);
+    if (!rawModel || !Number.isFinite(fnc) || fnc < 0 || fnc > 100) continue;
+    const creator = normalizeLab(rawModel);
+    if (!creator) continue;
+    rows.push({
+      model: rawModel,
+      slug: rawModel,
+      creator,
+      score: Number(fnc.toFixed(2)),
+      date: FALLBACK_DATES[rawModel.toLowerCase()] || null,
+      sourceUrl,
+    });
+  }
+  return rows;
+}
+
+/**
+ * METR Time Horizon (TH1.1 + TH2): merges official METR benchmark_results_1_1.yaml,
+ * Q4 2026 capability update JSON, and BenchLeader metr_time_horizon_50 (all in minutes).
+ */
+async function scrapeMetrTimeHorizon() {
+  const yamlUrl = 'https://metr.org/assets/benchmark_results_1_1.yaml';
+  const q4JsonUrl =
+    'https://metr.org/assets/images/q4-2026-capability-update/cad6b5d98261f80c.json';
+  const headers = { 'User-Agent': 'frontier-benchmark-tracker/0.1 (+https://github.com)' };
+
+  const [yamlText, q4Data, blRows] = await Promise.all([
+    fetch(yamlUrl, { headers }).then((r) => (r.ok ? r.text() : '')).catch(() => ''),
+    fetch(q4JsonUrl, { headers }).then((r) => (r.ok ? r.json() : null)).catch(() => null),
+    scrapeBenchLeader('metr_time_horizon_50', { maxScore: Infinity }).catch(() => []),
+  ]);
+
+  const rows = [...blRows];
+
+  // Parse METR TH1.1 YAML blocks (model key -> release_date + p50_horizon_length.estimate)
+  if (yamlText) {
+    const blocks = yamlText.split(/\r?\n(?=  [a-zA-Z0-9_.-]+:\s*$)/);
+    for (const block of blocks) {
+      const keyMatch = block.match(/^\s{2}([a-zA-Z0-9_.-]+):/);
+      const dateMatch = block.match(/release_date:\s*['"]?(\d{4}-\d{2}-\d{2})['"]?/);
+      const p50Match = block.match(
+        /p50_horizon_length:[\s\S]*?estimate:\s*([0-9]+(?:\.[0-9]+)?)/
+      );
+      if (!keyMatch || !dateMatch || !p50Match) continue;
+      const rawName = keyMatch[1].replace(/_/g, ' ');
+      const creator = normalizeLab(rawName);
+      const score = Number(p50Match[1]);
+      if (!creator || !Number.isFinite(score) || score <= 0) continue;
+      rows.push({
+        model: rawName,
+        slug: keyMatch[1],
+        creator,
+        score: Number(score.toFixed(2)),
+        date: normalizeDate(dateMatch[1]),
+        sourceUrl: yamlUrl,
+      });
+    }
+  }
+
+  // Parse METR Q4 2026 TH2 JSON panel table
+  const q4Rows = q4Data?.panels?.[0]?.tables?.[0]?.rows;
+  if (Array.isArray(q4Rows)) {
+    for (const item of q4Rows) {
+      const rawName = String(item?.model || '').trim();
+      const creator = normalizeLab(rawName);
+      const score = Number(item?.horizon_minutes);
+      const date = normalizeDate(item?.released);
+      if (!creator || !rawName || !date || !Number.isFinite(score) || score <= 0) continue;
+      rows.push({
+        model: rawName,
+        slug: rawName,
+        creator,
+        score: Number(score.toFixed(2)),
+        date,
+        sourceUrl: 'https://metr.org/blog/2025-03-19-measuring-ai-ability-to-complete-long-tasks/',
+      });
+    }
+  }
+
   return rows;
 }
 
@@ -1361,6 +1620,77 @@ const CUSTOM_BENCHMARK_SOURCES = {
   FACTS: {
     label: 'benchlm:facts',
     fetchRows: async () => (await scrapeBenchLm('facts')).rows,
+    replaceExisting: false,
+  },
+  'SWE-bench Verified': {
+    label: 'benchleader:swe_bench_verified + benchleader:kaggle_swe_bench_verified',
+    fetchRows: async () => {
+      const [official, kaggle] = await Promise.all([
+        scrapeBenchLeader('swe_bench_verified').catch(() => []),
+        scrapeBenchLeader('kaggle_swe_bench_verified').catch(() => []),
+      ]);
+      return [...official, ...kaggle];
+    },
+    replaceExisting: false,
+  },
+  'Multi-SWE-bench': {
+    label: 'github:multi-swe-bench/experiments',
+    fetchRows: scrapeMultiSweBench,
+    replaceExisting: false,
+  },
+  'SWE-bench Multilingual': {
+    label: 'benchlm:swe-bench-multilingual + benchleader',
+    fetchRows: async () => {
+      const [blm, blKaggle, blOfficial] = await Promise.all([
+        scrapeBenchLm('swe-bench-multilingual').catch(() => ({ rows: [] })),
+        scrapeBenchLeader('kaggle_swe_bench_multilingual').catch(() => []),
+        scrapeBenchLeader('swe_bench_multilingual').catch(() => []),
+      ]);
+      return [...(blm?.rows || []), ...blKaggle, ...blOfficial];
+    },
+    replaceExisting: false,
+  },
+  KernelBench: {
+    label: 'benchleader:kernelbench_cuda + benchlm:kernelbench',
+    fetchRows: async () => {
+      const [bl, blm] = await Promise.all([
+        scrapeBenchLeader('kernelbench_cuda').catch(() => []),
+        scrapeBenchLm('kernelbench').catch(() => ({ rows: [] })),
+      ]);
+      return [...bl, ...(blm?.rows || [])];
+    },
+    replaceExisting: false,
+  },
+  LiveCodeBench: {
+    label: 'benchleader:aa_livecodebench + benchleader:vals_livecodebench + benchlm',
+    fetchRows: async () => {
+      const [aa, vals, blm] = await Promise.all([
+        scrapeBenchLeader('aa_livecodebench').catch(() => []),
+        scrapeBenchLeader('vals_livecodebench').catch(() => []),
+        scrapeBenchLm('livecodebench').catch(() => ({ rows: [] })),
+      ]);
+      return [...aa, ...vals, ...(blm?.rows || [])];
+    },
+    replaceExisting: false,
+  },
+  'Vericoding (Dafny / Verus / Lean)': {
+    label: 'github:Beneficial-AI-Foundation/vericoding-benchmark',
+    fetchRows: scrapeVericodingBenchmark,
+    replaceExisting: false,
+  },
+  'NVIDIA CVDP (Comprehensive Verilog Design Problems)': {
+    label: 'benchlm:mercorcvdp',
+    fetchRows: async () => (await scrapeBenchLm('mercorcvdp')).rows,
+    replaceExisting: false,
+  },
+  'RTLLM v2': {
+    label: 'huggingface:HPAI-BSC/TuRTLe-Leaderboard',
+    fetchRows: scrapeTurtleRtllm,
+    replaceExisting: false,
+  },
+  'METR Time Horizon (TH1.1 + TH2)': {
+    label: 'metr.org (TH1.1 YAML + Q4 2026 TH2 JSON) + benchleader:metr_time_horizon_50',
+    fetchRows: scrapeMetrTimeHorizon,
     replaceExisting: false,
   },
 };
@@ -1644,6 +1974,7 @@ async function main() {
     'Artificial Analysis Coding Index': 'Index',
     'Artificial Analysis Engineering Index': 'Index',
     'Artificial Analysis Intelligence Index': 'Index',
+    'METR Time Horizon (TH1.1 + TH2)': 'min',
   };
 
   for (const row of targets) {

@@ -31,6 +31,16 @@ const BENCHLM_BENCHMARK_MAP = {
     unit: '%',
     scaleMode: 'percent',
   },
+  'SWE-bench Multilingual': {
+    url: 'https://benchlm.ai/benchmarks/swe-bench-multilingual',
+    unit: '%',
+    scaleMode: 'percent',
+  },
+  'NVIDIA CVDP (Comprehensive Verilog Design Problems)': {
+    url: 'https://benchlm.ai/benchmarks/mercorcvdp',
+    unit: '%',
+    scaleMode: 'percent',
+  },
 };
 const TRACKED_LABS = ['OpenAI', 'Anthropic', 'Google DeepMind', 'Meta', 'SpaceXAI'];
 

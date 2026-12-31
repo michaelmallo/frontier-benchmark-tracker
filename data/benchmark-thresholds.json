@@ -43,6 +43,10 @@
     "estimatedSaturation": 95,
     "estimatedSaturationSource": "Epoch AI estimated ceiling"
   },
+  "METR Time Horizon (TH1.1 + TH2)": {
+    "minScore": null,
+    "maxScore": null
+  },
   "ZeroBench": {
     "humanBaseline": 30,
     "humanBaselineSource": "ZeroBench published human baseline"
