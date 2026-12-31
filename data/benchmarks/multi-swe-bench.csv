@@ -1,8 +1,0 @@
-date,lab,model_name,score,unit,is_frontier,source_url,retrieved_at
-2024-10-22,Anthropic,Claude 3.5 Sonnet,7.97,%,true,https://multi-swe-bench.github.io/,2026-12-31T06:06:07.438Z
-2024-11-20,OpenAI,GPT 4o 1120,3.8,%,true,https://multi-swe-bench.github.io/,2026-12-31T06:06:07.438Z
-2024-12-05,OpenAI,o1,6.43,%,true,https://multi-swe-bench.github.io/,2026-12-31T06:06:07.438Z
-2025-01-31,OpenAI,o3 mini high,5.27,%,false,https://multi-swe-bench.github.io/,2026-12-31T06:06:07.438Z
-2025-02-24,Anthropic,Claude 3.7 Sonnet,9.27,%,true,https://multi-swe-bench.github.io/,2026-12-31T06:06:07.438Z
-2025-04-05,Meta,Llama 4 Maverick,6.13,%,true,https://multi-swe-bench.github.io/,2026-12-31T06:06:07.438Z
-2025-06-05,Google DeepMind,Gemini 2.5 Pro,14.22,%,true,https://multi-swe-bench.github.io/,2026-12-31T06:06:07.438Z
