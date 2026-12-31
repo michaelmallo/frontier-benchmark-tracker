@@ -18,6 +18,7 @@ date,lab,model_name,score,unit,is_frontier,source_url,retrieved_at
 2026-06-30,Anthropic,Claude Sonnet 5,88.3,%,false,https://benchlm.ai/benchmarks/charxiv,2026-12-29T19:04:00.773Z
 2026-07-09,Meta,Muse Spark 1.1,88.4,%,true,https://benchlm.ai/benchmarks/charxiv,2026-12-29T19:04:00.773Z
 2026-07-15,Thinking Machines,Inkling,82,%,true,https://benchlm.ai/benchmarks/charxiv,2026-12-31T16:09:11.881Z
+2026-07-30,Thinking Machines,Inkling-Small,81.3,%,false,https://benchlm.ai/benchmarks/charxiv,2026-12-31T17:02:29.839Z
 2026-08-10,Meta,Muse Glimmer 30B,78.8,%,false,https://benchlm.ai/benchmarks/charxiv,2026-12-29T20:48:21.098Z
 2026-08-13,Google DeepMind,Gemini 3.7 Flash,88.7,%,true,https://benchlm.ai/benchmarks/charxiv,2026-12-29T19:04:00.773Z
 2026-10-15,Nvidia,Nemotron 3.5 Super VL 120B A12B,80.82,%,true,https://benchlm.ai/benchmarks/charxiv,2026-12-31T16:09:11.881Z

@@ -24,6 +24,7 @@ date,lab,model_name,score,unit,is_frontier,source_url,retrieved_at
 2026-07-15,Thinking Machines,Inkling-Small,24.95,Index,true,https://benchlm.ai/benchmarks/aaagenticindex,2026-12-31T16:09:11.881Z
 2026-07-21,Google DeepMind,Gemini 3.6 Flash,30.15,Index,true,https://benchlm.ai/benchmarks/aaagenticindex,2026-12-29T19:15:05.882Z
 2026-07-24,Anthropic,Claude Opus 5,56.22,Index,true,https://benchlm.ai/benchmarks/aaagenticindex,2026-12-29T19:15:05.882Z
+2026-07-30,Thinking Machines,Inkling-Small,24.95,Index,false,https://benchlm.ai/benchmarks/aaagenticindex,2026-12-31T17:02:29.839Z
 2026-08-05,Meta,Muse Spark 1.2,43.96,Index,true,https://benchlm.ai/benchmarks/aaagenticindex,2026-12-29T19:15:05.882Z
 2026-08-10,Meta,Muse Glimmer 30B,10.46,Index,false,https://benchlm.ai/benchmarks/aaagenticindex,2026-12-31T16:09:11.881Z
 2026-08-11,Nvidia,Nemotron 3.5 Lightning 30B A3B NVFP4,6.14,Index,false,https://benchlm.ai/benchmarks/aaagenticindex,2026-12-31T16:09:11.881Z

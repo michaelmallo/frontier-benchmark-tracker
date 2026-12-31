@@ -1,4 +1,10 @@
 date,lab,model_name,score,unit,is_frontier,source_url,retrieved_at
+2024-07-23,Meta,Llama 3.1 405B,21,%,true,https://arxiv.org/abs/2506.14074,2026-12-31T17:02:00.000Z
+2024-10-22,Anthropic,Claude 3.5 Haiku,20,%,true,https://arxiv.org/abs/2506.14074,2026-12-31T17:02:00.000Z
+2024-12-17,OpenAI,o1,14,%,true,https://arxiv.org/abs/2506.14074,2026-12-31T17:02:00.000Z
+2025-02-24,Anthropic,Claude 3.7 Sonnet,29,%,true,https://arxiv.org/abs/2506.14074,2026-12-31T17:02:00.000Z
+2025-04-14,OpenAI,GPT-4.1,21,%,true,https://arxiv.org/abs/2506.14074,2026-12-31T17:02:00.000Z
+2025-04-16,OpenAI,o4-mini,20,%,false,https://arxiv.org/abs/2506.14074,2026-12-31T17:02:00.000Z
 2026-02-19,Google DeepMind,Gemini 3.1 Pro,51.3,%,true,https://benchlm.ai/benchmarks/mercorcvdp,2026-12-31T06:06:07.438Z
 2026-06-30,Anthropic,Sonnet 5,56.4,%,true,https://benchlm.ai/benchmarks/mercorcvdp,2026-12-31T06:06:07.438Z
 2026-07-09,OpenAI,GPT-5.6 Sol,55.4,%,true,https://benchlm.ai/benchmarks/mercorcvdp,2026-12-31T06:06:07.438Z
