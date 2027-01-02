@@ -1,0 +1,13 @@
+date,lab,model_name,score,unit,is_frontier,source_url,retrieved_at
+2026-09-21,SpaceXAI,Grok 4.7 (xhigh),35.45,%,true,https://deepcve.generalanalysis.com/,2027-01-02T08:17:16.906Z
+2026-09-22,Anthropic,Claude Opus 5.5 (xhigh),37.27,%,true,https://deepcve.generalanalysis.com/,2027-01-02T08:17:16.906Z
+2026-09-22,OpenAI,GPT-6 Sol (max),32.95,%,true,https://deepcve.generalanalysis.com/,2027-01-02T08:17:16.906Z
+2026-09-29,OpenAI,GPT-6.1 Sol (max),38.41,%,true,https://deepcve.generalanalysis.com/,2027-01-02T08:17:16.906Z
+2026-10-12,Meta,Muse Wonder (max),18.18,%,true,https://deepcve.generalanalysis.com/,2027-01-02T08:17:16.906Z
+2026-10-28,Google DeepMind,Gemini 4 Carbon (high),44.55,%,true,https://deepcve.generalanalysis.com/,2027-01-02T08:17:16.906Z
+2026-11-05,Thinking Machines,Inkling 2 small (max),21.21,%,true,https://deepcve.generalanalysis.com/,2027-01-02T08:17:16.906Z
+2026-11-09,Anthropic,Claude Mythos 5.2 (high),41.82,%,true,https://deepcve.generalanalysis.com/,2027-01-02T08:17:16.906Z
+2026-11-10,Google DeepMind,Gemini 4 Carbon (low),36.36,%,false,https://deepcve.generalanalysis.com/,2027-01-02T08:17:16.906Z
+2026-11-12,Google DeepMind,Gemini 4 Hydrogen (xhigh),38.18,%,false,https://deepcve.generalanalysis.com/,2027-01-02T08:17:16.906Z
+2026-11-17,OpenAI,GPT-6.2 Astra (xhigh),57.27,%,true,https://deepcve.generalanalysis.com/,2027-01-02T08:17:16.906Z
+2026-11-18,Google DeepMind,Gemini 4 Neon (xhigh),37.27,%,false,https://deepcve.generalanalysis.com/,2027-01-02T08:17:16.906Z

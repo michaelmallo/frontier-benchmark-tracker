@@ -43,6 +43,7 @@ const BENCHLM_SLUG_HINTS = {
     'aa-omniscience-decision-non-hallucination',
   ],
   "Agents' Last Exam (ALE v1.1)": ['agentslastexam', 'agents-last-exam-linux', 'agentslastexamcli'],
+  'APEX-Agents Pro': ['apex-agents-pro', 'mercor-apex-agents-pro'],
   'ARC-AGI-3': ['arcagi3', 'arc-agi-3'],
   'Artificial Analysis Agentic Index': ['aaagenticindex'],
   'Artificial Analysis Coding Index': ['aacodingindex'],
@@ -50,11 +51,14 @@ const BENCHLM_SLUG_HINTS = {
   BrowseComp: ['browsecomp'],
   CharXiv: ['charxiv', 'charxiv-overall', 'charxiv-no-tools'],
   ClockBench: ['clockbench'],
+  'Cursor CodeBench 4.1': ['cursorbench'],
   CyberGym: ['cybergym', 'aa-cybergym-e2e'],
   'ExploitBench PLUS': ['exploitbench'],
   ExploitGym: ['exploitgym'],
   FACTS: ['facts'],
+  FrontierCode: ['frontiercode'],
   FrontierCyber: ['frontiercyber'],
+  'FrontierSWE v2': ['frontierswev2'],
   'GDP.pdf': ['gdp-pdf'],
   'GDPval-AA v2.1': ['gdpvalaa'],
   "Humanity's Last Exam Diamond": ['hle-diamond', 'scale-hle-diamond'],
@@ -63,6 +67,7 @@ const BENCHLM_SLUG_HINTS = {
   'MCP Atlas': ['scale-mcp-atlas', 'mcp-atlas'],
   'MMLU-Pro': ['mmlu-pro', 'mmlupro'],
   'NVIDIA CVDP (Comprehensive Verilog Design Problems)': ['mercorcvdp'],
+  "Physical-Engineering's Last Exam": ['ple-bench'],
   ProgramBench: ['programbench', 'valsprogrambench'],
   SlopCodeBench: ['slopcodebench'],
   'SpreadsheetBench 2': ['spreadsheetbench2', 'spreadsheetbench-2'],
@@ -167,7 +172,11 @@ function normalizeLab(raw) {
   ) {
     return 'OpenAI';
   }
-  if (s.includes('anthropic') || s.includes('claude') || /\b(?:fable|mythos)\b/.test(s)) {
+  if (
+    s.includes('anthropic') ||
+    s.includes('claude') ||
+    /\b(?:opus|sonnet|haiku|fable|mythos)\b/.test(s)
+  ) {
     return 'Anthropic';
   }
   if (
@@ -1371,6 +1380,62 @@ async function scrapeRtlArenaRtllm() {
 }
 
 /**
+ * DeepCVE (General Analysis, https://deepcve.generalanalysis.com/):
+ * Extracts model pass rates (%) from the Next.js RSC payload (`self.__next_f`).
+ */
+async function scrapeDeepCve() {
+  const pageUrl = 'https://deepcve.generalanalysis.com/';
+  const res = await fetch(pageUrl, {
+    headers: { 'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36' },
+    cache: 'no-store',
+  });
+  if (!res.ok) return [];
+  const html = await res.text();
+  const chunks = [...html.matchAll(/self\.__next_f\.push\(\[1,"([\s\S]*?)"\]\)/g)]
+    .map((m) => {
+      try {
+        return JSON.parse(`"${m[1]}"`);
+      } catch {
+        return '';
+      }
+    })
+    .join('\n');
+
+  const dcRe =
+    /\{"model":"([^"]+)","effort":"([^"]*)","scoredTasks":(\d+),"scoredTrials":(\d+),"reward":([0-9.]+),"rewardStandardError":[0-9.]+,"passRate":([0-9.]+)/g;
+
+  const rows = [];
+  for (const m of chunks.matchAll(dcRe)) {
+    const [, rawModel, effort, , , , passRateStr] = m;
+    const passRate = Number(passRateStr);
+    if (!rawModel || !Number.isFinite(passRate) || passRate < 0 || passRate > 1.01) continue;
+
+    const cleanSlug = rawModel.replace(/-antigravity$/i, '').trim();
+    const creator = normalizeLab(cleanSlug);
+    if (!creator) continue;
+
+    const normalizedName = cleanSlug
+      .replace(/^(opus|sonnet|haiku|fable|mythos)-(.+)$/i, (_, fam, ver) => `Claude ${fam[0].toUpperCase()}${fam.slice(1)} ${ver}`)
+      .replace(/^gpt-([0-9.]+)-([a-z]+)$/i, (_, ver, tier) => `GPT-${ver} ${tier[0].toUpperCase()}${tier.slice(1)}`)
+      .replace(/^gemini-([0-9.]+)-([a-z]+)$/i, (_, ver, tier) => `Gemini ${ver} ${tier[0].toUpperCase()}${tier.slice(1)}`)
+      .replace(/^grok-(.+)$/i, (_, ver) => `Grok ${ver}`)
+      .replace(/^muse-(.+)$/i, (_, tier) => `Muse ${tier[0].toUpperCase()}${tier.slice(1)}`)
+      .replace(/^inkling-(.+)$/i, (_, ver) => `Inkling ${ver.replace(/-/g, ' ')}`);
+
+    const displayModel = effort ? `${normalizedName} (${effort})` : normalizedName;
+    rows.push({
+      model: displayModel,
+      slug: normalizedName,
+      creator,
+      score: Number((passRate * 100).toFixed(2)),
+      date: null,
+      sourceUrl: pageUrl,
+    });
+  }
+  return rows;
+}
+
+/**
  * METR Time Horizon (TH1.1 + TH2): merges official METR benchmark_results_1_1.yaml,
  * Q4 2026 capability update JSON, and BenchLeader metr_time_horizon_50 (all in minutes).
  */
@@ -1734,6 +1799,53 @@ const CUSTOM_BENCHMARK_SOURCES = {
     label: 'metr.org (TH1.1 YAML + Q4 2026 TH2 JSON) + benchleader:metr_time_horizon_50',
     fetchRows: scrapeMetrTimeHorizon,
     replaceExisting: false,
+  },
+  'GDPx - Software Engineering': {
+    label: 'benchleader:gdpx_software_engineering',
+    fetchRows: () => scrapeBenchLeader('gdpx_software_engineering'),
+    replaceExisting: false,
+  },
+  'GDPx - Cybersecurity': {
+    label: 'benchleader:gdpx_cybersecurity',
+    fetchRows: () => scrapeBenchLeader('gdpx_cybersecurity'),
+    replaceExisting: false,
+  },
+  'Cursor CodeBench 4.1': {
+    label: 'benchleader:cursorbench + benchlm:cursorbench',
+    fetchRows: async () => {
+      const [bl, blm] = await Promise.all([
+        scrapeBenchLeader('cursorbench').catch(() => []),
+        scrapeBenchLm('cursorbench').catch(() => ({ rows: [] })),
+      ]);
+      return [...bl, ...(blm?.rows || [])];
+    },
+    replaceExisting: false,
+  },
+  'FrontierSWE v2': {
+    label: 'benchlm:frontierswev2',
+    fetchRows: async () => (await scrapeBenchLm('frontierswev2')).rows,
+    replaceExisting: false,
+  },
+  FrontierCode: {
+    label: 'benchleader:frontiercode + benchlm:frontiercode',
+    fetchRows: async () => {
+      const [bl, blm] = await Promise.all([
+        scrapeBenchLeader('frontiercode').catch(() => []),
+        scrapeBenchLm('frontiercode').catch(() => ({ rows: [] })),
+      ]);
+      return [...bl, ...(blm?.rows || [])];
+    },
+    replaceExisting: false,
+  },
+  "Physical-Engineering's Last Exam": {
+    label: 'benchlm:ple-bench',
+    fetchRows: async () => (await scrapeBenchLm('ple-bench')).rows,
+    replaceExisting: false,
+  },
+  DeepCVE: {
+    label: 'deepcve.generalanalysis.com (Pass Rate %)',
+    fetchRows: scrapeDeepCve,
+    replaceExisting: true,
   },
 };
 
