@@ -1,0 +1,5 @@
+date,lab,model_name,score,unit,is_frontier,source_url,retrieved_at
+2026-11-11,OpenAI,GPT-6.2 Astra (max),65,%,true,https://www.mercor.com/apex/apex-agents-pro-leaderboard/,2027-01-02T08:17:00.000Z
+2026-12-03,Google DeepMind,Gemini 4 Neon (xhigh),59,%,true,https://www.mercor.com/apex/apex-agents-pro-leaderboard/,2027-01-02T08:17:00.000Z
+2026-12-11,OpenAI,GPT-6.3 Astra (max),73.1,%,true,https://www.mercor.com/apex/apex-agents-pro-leaderboard/,2027-01-02T08:17:00.000Z
+2026-12-21,Anthropic,Claude Opus 5.6 (max),67.6,%,true,https://www.mercor.com/apex/apex-agents-pro-leaderboard/,2027-01-02T08:17:00.000Z

@@ -1,11 +1,11 @@
 date,lab,model_name,score,unit,is_frontier,source_url,retrieved_at
-2024-05-13,OpenAI,gpt-4o,22,%,true,https://crust-bench.github.io/,2026-12-31T17:31:23.774Z
-2024-05-14,Google DeepMind,gemini-1.5-pro,14,%,true,https://crust-bench.github.io/,2026-12-31T17:31:23.774Z
-2024-06-20,Anthropic,claude-3.5-sonnet-20240620,24,%,true,https://crust-bench.github.io/,2026-12-31T17:31:23.774Z
-2024-09-12,OpenAI,o1-preview-2024-09-12,37,%,true,https://crust-bench.github.io/,2026-12-31T17:31:23.774Z
-2025-02-24,Anthropic,claude-3.7-sonnet-20250219,32,%,true,https://crust-bench.github.io/,2026-12-31T17:31:23.774Z
-2025-04-16,OpenAI,o3-2025-04-16,48,%,true,https://crust-bench.github.io/,2026-12-31T17:31:23.774Z
-2025-05-22,Anthropic,claude-opus-4-20250514,40,%,true,https://crust-bench.github.io/,2026-12-31T17:31:23.774Z
-2025-08-07,OpenAI,gpt-5 (high),70,%,true,https://crust-bench.github.io/,2026-12-31T17:31:23.774Z
-2025-11-18,Google DeepMind,gemini-3-pro-preview,66,%,true,https://crust-bench.github.io/,2026-12-31T17:31:23.774Z
-2025-11-24,Anthropic,claude-4.5-opus,42,%,true,https://crust-bench.github.io/,2026-12-31T17:31:23.774Z
+2024-05-13,OpenAI,gpt-4o,22,%,true,https://crust-bench.github.io/,2027-01-02T08:17:16.906Z
+2024-05-14,Google DeepMind,gemini-1.5-pro,14,%,true,https://crust-bench.github.io/,2027-01-02T08:17:16.906Z
+2024-06-20,Anthropic,claude-3.5-sonnet-20240620,24,%,true,https://crust-bench.github.io/,2027-01-02T08:17:16.906Z
+2024-09-12,OpenAI,o1-preview-2024-09-12,37,%,true,https://crust-bench.github.io/,2027-01-02T08:17:16.906Z
+2025-02-24,Anthropic,claude-3.7-sonnet-20250219,32,%,true,https://crust-bench.github.io/,2027-01-02T08:17:16.906Z
+2025-04-16,OpenAI,o3-2025-04-16,48,%,true,https://crust-bench.github.io/,2027-01-02T08:17:16.906Z
+2025-05-22,Anthropic,claude-opus-4-20250514,40,%,true,https://crust-bench.github.io/,2027-01-02T08:17:16.906Z
+2025-08-07,OpenAI,gpt-5 (high),70,%,true,https://crust-bench.github.io/,2027-01-02T08:17:16.906Z
+2025-11-18,Google DeepMind,gemini-3-pro-preview,66,%,true,https://crust-bench.github.io/,2027-01-02T08:17:16.906Z
+2025-11-24,Anthropic,claude-4.5-opus,42,%,true,https://crust-bench.github.io/,2027-01-02T08:17:16.906Z

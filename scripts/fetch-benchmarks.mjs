@@ -41,6 +41,16 @@ const BENCHLM_BENCHMARK_MAP = {
     unit: '%',
     scaleMode: 'percent',
   },
+  'FrontierSWE v2': {
+    url: 'https://benchlm.ai/benchmarks/frontierswev2',
+    unit: '%',
+    scaleMode: 'percent',
+  },
+  "Physical-Engineering's Last Exam": {
+    url: 'https://benchlm.ai/benchmarks/ple-bench',
+    unit: '%',
+    scaleMode: 'percent',
+  },
 };
 const TRACKED_LABS = [
   'OpenAI',
@@ -350,7 +360,11 @@ function normalizeLab(orgRaw) {
   ) {
     return 'OpenAI';
   }
-  if (org.includes('anthropic') || org.includes('claude') || /\b(?:fable|mythos)\b/.test(org)) {
+  if (
+    org.includes('anthropic') ||
+    org.includes('claude') ||
+    /\b(?:opus|sonnet|haiku|fable|mythos)\b/.test(org)
+  ) {
     return 'Anthropic';
   }
   if (

@@ -1,0 +1,20 @@
+date,lab,model_name,score,unit,is_frontier,source_url,retrieved_at
+2026-09-01,Anthropic,Claude Fable 5.1 (max),4.4,%,true,https://www.benchleader.com/benchmarks/gdpx_software_engineering,2027-01-02T08:17:16.906Z
+2026-09-03,OpenAI,GPT-6 Astra (max),6.7,%,true,https://www.benchleader.com/benchmarks/gdpx_software_engineering,2027-01-02T08:17:16.906Z
+2026-09-21,SpaceXAI,Grok 4.7 (xhigh),0,%,true,https://www.benchleader.com/benchmarks/gdpx_software_engineering,2027-01-02T08:17:16.906Z
+2026-09-22,Anthropic,Claude Opus 5.5 (max),8.9,%,true,https://www.benchleader.com/benchmarks/gdpx_software_engineering,2027-01-02T08:17:16.906Z
+2026-09-22,OpenAI,GPT-6 Luna (max),0,%,false,https://www.benchleader.com/benchmarks/gdpx_software_engineering,2027-01-02T08:17:16.906Z
+2026-09-28,Anthropic,Claude Sonnet 5.5 (max),11.1,%,true,https://www.benchleader.com/benchmarks/gdpx_software_engineering,2027-01-02T08:17:16.906Z
+2026-09-29,OpenAI,GPT-6.1 Sol (max),8.9,%,true,https://www.benchleader.com/benchmarks/gdpx_software_engineering,2027-01-02T08:17:16.906Z
+2026-09-30,Google DeepMind,Gemini 4 Argon (high),8.9,%,true,https://www.benchleader.com/benchmarks/gdpx_software_engineering,2027-01-02T08:17:16.906Z
+2026-10-07,Anthropic,Claude Haiku 5.5 (max),6.7,%,false,https://www.benchleader.com/benchmarks/gdpx_software_engineering,2027-01-02T08:17:16.906Z
+2026-10-12,Meta,Muse Wonder Full (max),2.2,%,true,https://www.benchleader.com/benchmarks/gdpx_software_engineering,2027-01-02T08:17:16.906Z
+2026-10-15,Meta,Muse Spark Open (xhigh),0,%,false,https://www.benchleader.com/benchmarks/gdpx_software_engineering,2027-01-02T08:17:16.906Z
+2026-10-26,OpenAI,GPT-6.1 Terra (max),11.1,%,true,https://www.benchleader.com/benchmarks/gdpx_software_engineering,2027-01-02T08:17:16.906Z
+2026-10-28,Google DeepMind,Gemini 4 Carbon (high),11.1,%,true,https://www.benchleader.com/benchmarks/gdpx_software_engineering,2027-01-02T08:17:16.906Z
+2026-11-09,Anthropic,Claude Fable 5.2 (max),24.4,%,true,https://www.benchleader.com/benchmarks/gdpx_software_engineering,2027-01-02T08:17:16.906Z
+2026-11-17,OpenAI,GPT-6.2 Sol (max),15.6,%,true,https://www.benchleader.com/benchmarks/gdpx_software_engineering,2027-01-02T08:17:16.906Z
+2026-11-18,Google DeepMind,Gemini 4 Neon (xhigh),4.4,%,false,https://www.benchleader.com/benchmarks/gdpx_software_engineering,2027-01-02T08:17:16.906Z
+2026-12-01,Amazon,Ergo 1.0 (default),2.2,%,true,https://www.benchleader.com/benchmarks/gdpx_software_engineering,2027-01-02T08:17:16.906Z
+2026-12-11,OpenAI,GPT-6.3 Astra (persistent),28.9,%,true,https://www.benchleader.com/benchmarks/gdpx_software_engineering,2027-01-02T08:17:16.906Z
+2026-12-21,Anthropic,Claude Sonnet 5.6 (max),66.7,%,true,https://www.benchleader.com/benchmarks/gdpx_software_engineering,2027-01-02T08:17:16.906Z
